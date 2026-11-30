@@ -2,36 +2,38 @@
 export const OWNER_NAME = "Keegan Yao";
 export const ADVISOR_NAME = "P. K. Agarwal";
 
+export type VenueType = "conference" | "journal" | "workingPaper";
+
 export type Publication = {
   /** URL slug, used by /publications/$publicationId. Keep it stable. */
   id: string;
   title: string;
   /** Canonical link to the paper (publisher, proceedings, or arXiv). */
-  href?: string;
+  href: string;
   authors: string[];
-  venueType: "conference" | "journal" | "workingPaper";
+  venueType: VenueType;
   conference: string;
   year: number;
-  /** Free-form string, e.g. "11240–11253" or "182 pp." */
+  /** Free-form string, e.g. "11240–11253" or "182 pp.". Omit when unavailable. */
   pages?: string;
   /** One or two sentences. Shown on the list page and used for meta description. */
   description: string;
-  abstract?: string;
+  abstract: string;
   bibtex?: string;
   /** Powers the topic filter on the list page. */
   tags: string[];
   /** Extra resources (code, slides, OpenReview, video...). Labels and icons are inferred from the URL. */
-  links?: string[];
+  links: string[];
   featuredOrder?: number;
 };
 
-export const venueClasses = {
+export const venueClasses: Record<VenueType, string> = {
   conference:
     "border-transparent bg-venue-conference-soft text-venue-conference-soft-foreground",
   journal:
     "border-transparent bg-venue-journal-soft text-venue-journal-soft-foreground",
   workingPaper:
-    "border-transparent bg-venue-working-soft text-venue-working-soft-foreground",
+    "border-transparent bg-venue-working-paper-soft text-venue-working-paper-soft-foreground",
 } as const;
 
 const raw: Publication[] = [
@@ -41,19 +43,21 @@ const raw: Publication[] = [
       "Efficient Algorithms for Computing a Partial p-Wasserstein Barycenter in Metric Spaces",
     authors: [ADVISOR_NAME, "S. Raghvendra", OWNER_NAME],
     venueType: "workingPaper",
+    href: "",
     conference: "Under Review",
     year: 2026,
     description:
       "Efficient approximation algorithms for the partial p-Wasserstein barycenter problem.",
     abstract:
-      `Given a collection of $k$ probability distributions over a total of $n$ points in a space $X$ equipped with a pairwise distance function $\dist$, the task of computing an average probability distribution with respect to the optimal transport cost is known in the literature as the Wasserstein barycenter problem. However, like OT plans, Wasserstein barycenters are also sensitive to the presence of outliers in each distribution. The $\\alpha$-partial Wasserstein barycenter problem for $\\alpha \\in (0, 1]$, which addresses this issue, asks to compute a measure of $\\alpha$ mass for which the average unbalanced OT cost from the input distributions to this measure is minimized.
+      `Given a collection of $k$ probability distributions over a total of $n$ points in a space $X$ equipped with a pairwise distance function $\\mathrm{dist}$, the task of computing an average probability distribution with respect to the optimal transport cost is known in the literature as the Wasserstein barycenter problem. However, like OT plans, Wasserstein barycenters are also sensitive to the presence of outliers in each distribution. The $\\alpha$-partial Wasserstein barycenter problem for $\\alpha \\in (0, 1]$, which addresses this issue, asks to compute a measure of $\\alpha$ mass for which the average unbalanced OT cost from the input distributions to this measure is minimized.
     
-      In this paper, we design provably efficient approximation algorithms for the $\alpha$-partial Wasserstein barycenter problem. Our first algorithm computes an approximate fixed-support $\alpha$-partial Wasserstein barycenter in arbitrary spaces in roughly $mn \cdot \delta^{-2}$ time, where $m$ is the size of the fixed support and $\delta$ is a small approximation error in the mass. The second algorithm improves the run time in the free-support setting for metric spaces by a factor of $m$ at the expense of an additional $\varepsilon$ approximation error in the cost of the OT plans.
+      In this paper, we design provably efficient approximation algorithms for the $\\alpha$-partial Wasserstein barycenter problem. Our first algorithm computes an approximate fixed-support $\\alpha$-partial Wasserstein barycenter in arbitrary spaces in roughly $mn \\cdot \\delta^{-2}$ time, where $m$ is the size of the fixed support and $\\delta$ is a small approximation error in the mass. The second algorithm improves the run time in the free-support setting for metric spaces by a factor of $m$ at the expense of an additional $\\varepsilon$ approximation error in the cost of the OT plans.
       
-      We additionally prove that under distance functions where the $p$-centroid can be computed in polynomial time, an exact solution to the $\alpha$-partial Wasserstein barycenter problem with bit complexity $L$ can be computed in roughly $(n^d L)^{O(1)}$ time.
+      We additionally prove that under distance functions where the $p$-centroid can be computed in polynomial time, an exact solution to the $\\alpha$-partial Wasserstein barycenter problem with bit complexity $L$ can be computed in roughly $(n^d L)^{O(1)}$ time.
       `,
     bibtex: "",
     tags: [],
+    links: [],
   },
   {
     id: "wasserstein-coresets-clustering",
@@ -61,10 +65,11 @@ const raw: Publication[] = [
       "Coresets for Centroid-Based Clustering in Wasserstein Space",
     authors: [ADVISOR_NAME, OWNER_NAME],
     venueType: "workingPaper",
+    href: "",
     conference: "Under Review",
     year: 2026,
     description:
-      "First construction of \u03B5-coresets for the (k,p)-clustering problem in Wasserstein space of size independe of the number of distributions and linear in their complexity.",
+      "First construction of \u03B5-coresets for the (k,p)-clustering problem in Wasserstein space of size independent of the number of distributions and linear in their complexity.",
     abstract:
       `A common approach to handling massive amounts of data is by compressing the entire data to a small, representative sample. The notion of coresets makes the trade-off between size of the sample and amount of preserved information more precise. When applied to Wasserstein spaces, one has a very large collection of $m$ distributions with spread $\\Delta$, each over $n$ points in $\\mathbb{R}^d$, and wishes to significantly decrease the number of distributions while preserving a desired objective up to a $(1+\\varepsilon)$-factor. In this paper, we discuss the construction of coresets for the $k$-means and $k$-medians clustering objectives under the Wasserstein distance.
       
@@ -72,6 +77,7 @@ const raw: Publication[] = [
       `,
     bibtex: "",
     tags: [],
+    links: [],
   },
   {
     id: "fast-alg-cont-ot-histograms",
@@ -79,7 +85,7 @@ const raw: Publication[] = [
       "Fast Algorithms for Continuous Optimal Transport between Histograms",
     authors: [ADVISOR_NAME, "S. Raghvendra", OWNER_NAME],
     venueType: "conference",
-    href: "https://drops.dagstuhl.de/storage/00lipics/lipics-vol388-esa2026/LIPIcs.ESA.2026.123/LIPIcs.ESA.2026.123.pdf",
+    href: "https://proceedings.neurips.cc/paper_files/paper/2025/file/3e8f3ca5a82f5511370af7ed0efcad0f-Paper-Conference.pdf",
     conference: "ESA",
     year: 2026,
     pages: "pp. 123:1–123:23",
@@ -102,7 +108,7 @@ const raw: Publication[] = [
       "https://www.proceedings.com/085713-1469.html",
       "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESA.2026.123",
     ],
-    featuredOrder: 3
+    featuredOrder: 3,
   },
   {
     id: "scalable-const-approx-alg-for-wp-ot",
@@ -155,7 +161,7 @@ const raw: Publication[] = [
       `,
     tags: [],
     links: ["https://www.proceedings.com/085713-1469.html"],
-    featuredOrder: 2
+    featuredOrder: 2,
   },
   {
     id: "eff-approx-alg-wasserstein-barycenter-euclidean-metric",
@@ -178,7 +184,7 @@ const raw: Publication[] = [
       `,
     tags: [],
     links: ["https://epubs.siam.org/doi/10.1137/1.9781611978322.163"],
-    featuredOrder: 1
+    featuredOrder: 1,
   },
   {
     id: "comb-algo-semi-disc-ot",
@@ -246,7 +252,7 @@ const raw: Publication[] = [
       `,
     tags: [],
     links: ["https://epubs.siam.org/doi/10.1137/1.9781611977912.159"],
-    featuredOrder: 4
+    featuredOrder: 4,
   },
   {
     id: "quant-samp-fin-key-rates-hi-dim-quant-crypto",
@@ -342,10 +348,60 @@ export function matchesQuery(p: Publication, query: string): boolean {
 
 export function formatCitation(p: Publication): string {
   const venuePart =
-    p.venueType === "working-paper"
+    p.venueType === "workingPaper"
       ? `${p.conference} (${p.year})`
       : `${p.conference} ${p.year}${p.pages ? `, ${p.pages}` : ""}`;
   return `${p.authors.join(", ")}. ${p.title}. ${venuePart}.`;
+}
+
+export function getBibtex(p: Publication): string {
+  if (p.bibtex?.trim()) {
+    return p.bibtex.trim();
+  }
+
+  const firstAuthorLast =
+    p.authors[0]
+      ?.trim()
+      .split(/\s+/)
+      .pop()
+      ?.toLowerCase()
+      .replace(/[^a-z0-9]/g, "") || "paper";
+  const slugKey = p.id.replace(/[^a-zA-Z0-9]/g, "").slice(0, 12);
+  const key = `${firstAuthorLast}${p.year}${slugKey}`;
+  const authors = p.authors.join(" and ");
+
+  if (p.venueType === "conference") {
+    return [
+      `@inproceedings{${key},`,
+      `  title     = {${p.title}},`,
+      `  author    = {${authors}},`,
+      `  booktitle = {${p.conference}},`,
+      `  year      = {${p.year}},`,
+      ...(p.pages ? [`  pages     = {${p.pages}},`] : []),
+      `}`,
+    ].join("\n");
+  }
+
+  if (p.venueType === "journal") {
+    return [
+      `@article{${key},`,
+      `  title   = {${p.title}},`,
+      `  author  = {${authors}},`,
+      `  journal = {${p.conference}},`,
+      `  year    = {${p.year}},`,
+      ...(p.pages ? [`  pages   = {${p.pages}},`] : []),
+      `}`,
+    ].join("\n");
+  }
+
+  return [
+    `@unpublished{${key},`,
+    `  title  = {${p.title}},`,
+    `  author = {${authors}},`,
+    `  note   = {Working paper (${p.conference})},`,
+    `  year   = {${p.year}},`,
+    `}`,
+  ].join("\n");
 }
 
 export type LinkKind = "code" | "pdf" | "external";
