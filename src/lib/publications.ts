@@ -85,7 +85,7 @@ const raw: Publication[] = [
       "Fast Algorithms for Continuous Optimal Transport between Histograms",
     authors: [ADVISOR_NAME, "S. Raghvendra", OWNER_NAME],
     venueType: "conference",
-    href: "https://proceedings.neurips.cc/paper_files/paper/2025/file/3e8f3ca5a82f5511370af7ed0efcad0f-Paper-Conference.pdf",
+    href: "https://drops.dagstuhl.de/storage/00lipics/lipics-vol388-esa2026/LIPIcs.ESA.2026.123/LIPIcs.ESA.2026.123.pdf",
     conference: "ESA",
     year: 2026,
     pages: "pp. 123:1–123:23",
@@ -104,10 +104,7 @@ const raw: Publication[] = [
       `,
     bibtex: "",
     tags: [],
-    links: [
-      "https://www.proceedings.com/085713-1469.html",
-      "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESA.2026.123",
-    ],
+    links: ["https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESA.2026.123"],
     featuredOrder: 3,
   },
   {
