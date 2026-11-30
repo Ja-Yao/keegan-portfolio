@@ -314,6 +314,24 @@ export const venues: string[] = [
   ...new Set(allPublications.map((p) => p.conference)),
 ];
 
+const FULL_VENUE_NAMES: Record<string, string> = {
+  ESA: "European Symposium on Algorithms",
+  ICLR: "International Conference on Learning Representations",
+  NeurIPS: "Conference on Neural Information Processing Systems",
+  SODA: "ACM-SIAM Symposium on Discrete Algorithms",
+  "IEEE Trans. Inf. Theory": "IEEE Transactions on Information Theory",
+  CPM: "Annual Symposium on Combinatorial Pattern Matching",
+};
+
+export function formatVenueFullName(p: Publication): string {
+  if (p.venueType === "workingPaper") {
+    return p.conference === "Under Review"
+      ? "Under Review (Working Paper)"
+      : `${p.conference} (Working Paper)`;
+  }
+  return FULL_VENUE_NAMES[p.conference] ?? p.conference;
+}
+
 export function getPublication(id: string): Publication | undefined {
   return allPublications.find((p) => p.id === id);
 }
