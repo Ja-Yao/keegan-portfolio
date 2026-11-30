@@ -9,19 +9,20 @@ export type Publication = {
   /** Canonical link to the paper (publisher, proceedings, or arXiv). */
   href: string;
   authors: string[];
-  venueType: "conference" | "journal";
+  venueType: "conference" | "journal" | "workingPaper";
   conference: string;
   year: number;
   /** Free-form string, e.g. "11240–11253" or "182 pp." */
-  pages: string;
+  pages?: string;
   /** One or two sentences. Shown on the list page and used for meta description. */
   description: string;
-  abstract: string;
+  abstract?: string;
   bibtex?: string;
   /** Powers the topic filter on the list page. */
   tags: string[];
   /** Extra resources (code, slides, OpenReview, video...). Labels and icons are inferred from the URL. */
   links: string[];
+  featuredOrder?: number;
 };
 
 export const venueClasses = {
@@ -29,6 +30,8 @@ export const venueClasses = {
     "border-transparent bg-venue-conference-soft text-venue-conference-soft-foreground",
   journal:
     "border-transparent bg-venue-journal-soft text-venue-journal-soft-foreground",
+  workingPaper:
+    "border-transparent bg-venue-working-soft text-venue-working-soft-foreground",
 } as const;
 
 const raw: Publication[] = [
@@ -300,7 +303,11 @@ export function matchesQuery(p: Publication, query: string): boolean {
 }
 
 export function formatCitation(p: Publication): string {
-  return `${p.authors.join(", ")}. ${p.title}. ${p.conference} ${p.year}, pp. ${p.pages}.`;
+  const venuePart =
+    p.venueType === "working-paper"
+      ? `${p.conference} (${p.year})`
+      : `${p.conference} ${p.year}${p.pages ? `, ${p.pages}` : ""}`;
+  return `${p.authors.join(", ")}. ${p.title}. ${venuePart}.`;
 }
 
 export type LinkKind = "code" | "pdf" | "external";
