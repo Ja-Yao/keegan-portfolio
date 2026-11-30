@@ -12,6 +12,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import type { Publication } from "@/lib/publications";
 import {
   formatCitation,
+  formatVenueFullName,
   getAdjacent,
   getBibtex,
   getPublication,
@@ -197,7 +198,7 @@ function PublicationPage() {
 function DetailList({ p }: { p: Publication }) {
   const rows: [string, string | undefined][] = [
     ["Type", p.venueType === "workingPaper" ? "Working paper" : undefined],
-    ["Venue", p.conference],
+    ["Venue", formatVenueFullName(p)],
     ["Year", String(p.year)],
     ["Pages", p.pages || undefined],
   ];
