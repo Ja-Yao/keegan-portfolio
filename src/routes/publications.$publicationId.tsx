@@ -13,7 +13,9 @@ import type { Publication } from "@/lib/publications";
 import {
   formatCitation,
   getAdjacent,
+  getBibtex,
   getPublication,
+  venueClasses,
 } from "@/lib/publications";
 import {
   createFileRoute,
@@ -47,10 +49,6 @@ export const Route = createFileRoute("/publications/$publicationId")({
   component: PublicationPage,
 });
 
-const conferenceStyles =
-  "bg-(--venue-conference-soft) text-(--venue-conference-soft-foreground) text-md" as const;
-const journalStyles = buttonVariants({ variant: "destructive" });
-
 function Abstract({ content }: { content: string }) {
   const text = content.replace(/^[ \t]+/gm, "").trim();
   return (
@@ -65,10 +63,12 @@ function Abstract({ content }: { content: string }) {
 function PublicationPage() {
   const { publication: p, newer, older } = Route.useLoaderData();
   const [copied, setCopied] = React.useState(false);
+  const [showBibtex, setShowBibtex] = React.useState(false);
+  const bibtex = getBibtex(p);
 
-  async function copyCitation() {
+  async function copyText(textToCopy: string) {
     try {
-      await navigator.clipboard.writeText(formatCitation(p));
+      await navigator.clipboard.writeText(textToCopy);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -95,11 +95,7 @@ function PublicationPage() {
       </Breadcrumb>
 
       <header className="mt-8 max-w-7xl">
-        <Badge
-          className={
-            p.venueType === "conference" ? conferenceStyles : journalStyles
-          }
-        >
+        <Badge className={`${venueClasses[p.venueType]} text-md`}>
           {p.conference} {p.year}
         </Badge>
         <h1 className="mt-4 font-serif text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-4xl md:text-7xl">
@@ -123,18 +119,47 @@ function PublicationPage() {
             Read the paper
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
-          <Button variant="outline" onClick={copyCitation}>
-            {copied ? (
-              <Check aria-hidden="true" />
-            ) : (
-              <Copy aria-hidden="true" />
-            )}
-            {copied ? "Copied" : p.bibtex ? "Copy BibTeX" : "Copy citation"}
+          <Button variant="outline" onClick={() => copyText(formatCitation(p))}>
+            {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
+            {copied ? "Copied" : "Copy citation"}
+          </Button>
+          <Button
+            type="button"
+            variant="ghost"
+            onClick={() => setShowBibtex((prev) => !prev)}
+            aria-expanded={showBibtex}
+            aria-controls="bibtex-block"
+          >
+            {showBibtex ? "Hide BibTeX" : "Show BibTeX"}
           </Button>
           <span role="status" className="sr-only">
             {copied ? "Citation copied to clipboard" : ""}
           </span>
         </div>
+
+        {showBibtex && (
+          <div
+            id="bibtex-block"
+            className="mt-6 max-w-3xl rounded-lg border bg-muted/50 p-4"
+          >
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <span className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+                BibTeX
+              </span>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => copyText(bibtex)}
+              >
+                {copied ? "Copied" : "Copy BibTeX"}
+              </Button>
+            </div>
+            <pre className="overflow-x-auto text-sm leading-relaxed">
+              <code>{bibtex}</code>
+            </pre>
+          </div>
+        )}
       </header>
 
       <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-16">
@@ -168,29 +193,27 @@ function PublicationPage() {
 }
 
 function DetailList({ p }: { p: Publication }) {
-  const rows = [
+  const rows: [string, string | undefined][] = [
+    ["Type", p.venueType === "working-paper" ? "Working paper" : undefined],
     ["Venue", p.conference],
     ["Year", String(p.year)],
-    ["Pages", p.pages],
-  ] as const;
+    ["Pages", p.pages || undefined],
+  ];
+
   return (
     <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 border-t pt-4 text-sm">
-      {rows.map(([label, value]) => (
-        <React.Fragment key={label}>
-          <dt className="text-md text-muted-foreground">{label}</dt>
-          <dd className="tabular-nums">
-            <Badge
-              variant="ghost"
-              className="text-md"
-              // className={
-              //   p.venueType === "conference" ? conferenceStyles : journalStyles
-              // }
-            >
-              {value}
-            </Badge>
-          </dd>
-        </React.Fragment>
-      ))}
+      {rows
+        .filter((entry): entry is [string, string] => Boolean(entry[1]))
+        .map(([label, value]) => (
+          <React.Fragment key={label}>
+            <dt className="text-md text-muted-foreground">{label}</dt>
+            <dd className="tabular-nums">
+              <Badge variant="ghost" className="text-md">
+                {value}
+              </Badge>
+            </dd>
+          </React.Fragment>
+        ))}
     </dl>
   );
 }
