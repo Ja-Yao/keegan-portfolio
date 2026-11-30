@@ -31,7 +31,7 @@ import { useState } from "react";
 const VENUE_TYPES: { value: VenueType; label: string }[] = [
   { value: "conference", label: "Conference" },
   { value: "journal", label: "Journal" },
-  { value: "working-paper", label: "Working Paper" },
+  { value: "workingPaper", label: "Working Paper" },
 ];
 
 type PublicationsSearch = {
