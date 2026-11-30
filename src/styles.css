@@ -88,8 +88,8 @@
     --venue-conference-soft-foreground: oklch(0.38 0.12 250);
     --venue-journal-soft: oklch(0.92 0.065 65);
     --venue-journal-soft-foreground: oklch(0.36 0.12 45);
-    --venue-working-soft: oklch(0.94 0.04 145);
-    --venue-working-soft-foreground: oklch(0.35 0.08 145);
+    --venue-working-paper-soft: oklch(0.94 0.04 145);
+    --venue-working-paper-soft-foreground: oklch(0.35 0.08 145);
 }
 
 .dark {
@@ -128,8 +128,8 @@
     --venue-conference-soft-foreground: oklch(0.88 0.09 250);
     --venue-journal-soft: oklch(0.30 0.07 52);
     --venue-journal-soft-foreground: oklch(0.90 0.11 70);
-    --venue-working-soft: oklch(0.28 0.06 145);
-    --venue-working-soft-foreground: oklch(0.90 0.04 145);
+    --venue-working-paper-soft: oklch(0.28 0.06 145);
+    --venue-working-paper-soft-foreground: oklch(0.90 0.04 145);
 }
 
 .typeset-docs {
