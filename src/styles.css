@@ -49,6 +49,12 @@
     --radius-2xl: calc(var(--radius) * 1.8);
     --radius-3xl: calc(var(--radius) * 2.2);
     --radius-4xl: calc(var(--radius) * 2.6);
+    --color-venue-conference-soft: var(--venue-conference-soft);
+    --color-venue-conference-soft-foreground: var(--venue-conference-soft-foreground);
+    --color-venue-journal-soft: var(--venue-journal-soft);
+    --color-venue-journal-soft-foreground: var(--venue-journal-soft-foreground);
+    --color-venue-working-paper-soft: var(--venue-working-paper-soft);
+    --color-venue-working-paper-soft-foreground: var(--venue-working-paper-soft-foreground);
 }
 
 :root {
