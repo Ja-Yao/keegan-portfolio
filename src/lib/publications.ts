@@ -7,7 +7,7 @@ export type Publication = {
   id: string;
   title: string;
   /** Canonical link to the paper (publisher, proceedings, or arXiv). */
-  href: string;
+  href?: string;
   authors: string[];
   venueType: "conference" | "journal" | "workingPaper";
   conference: string;
@@ -21,7 +21,7 @@ export type Publication = {
   /** Powers the topic filter on the list page. */
   tags: string[];
   /** Extra resources (code, slides, OpenReview, video...). Labels and icons are inferred from the URL. */
-  links: string[];
+  links?: string[];
   featuredOrder?: number;
 };
 
@@ -36,12 +36,50 @@ export const venueClasses = {
 
 const raw: Publication[] = [
   {
+    id: "partial-barycenter",
+    title:
+      "Efficient Algorithms for Computing a Partial p-Wasserstein Barycenter in Metric Spaces",
+    authors: [ADVISOR_NAME, "S. Raghvendra", OWNER_NAME],
+    venueType: "workingPaper",
+    conference: "Under Review",
+    year: 2026,
+    description:
+      "Efficient approximation algorithms for the partial p-Wasserstein barycenter problem.",
+    abstract:
+      `Given a collection of $k$ probability distributions over a total of $n$ points in a space $X$ equipped with a pairwise distance function $\dist$, the task of computing an average probability distribution with respect to the optimal transport cost is known in the literature as the Wasserstein barycenter problem. However, like OT plans, Wasserstein barycenters are also sensitive to the presence of outliers in each distribution. The $\\alpha$-partial Wasserstein barycenter problem for $\\alpha \\in (0, 1]$, which addresses this issue, asks to compute a measure of $\\alpha$ mass for which the average unbalanced OT cost from the input distributions to this measure is minimized.
+    
+      In this paper, we design provably efficient approximation algorithms for the $\alpha$-partial Wasserstein barycenter problem. Our first algorithm computes an approximate fixed-support $\alpha$-partial Wasserstein barycenter in arbitrary spaces in roughly $mn \cdot \delta^{-2}$ time, where $m$ is the size of the fixed support and $\delta$ is a small approximation error in the mass. The second algorithm improves the run time in the free-support setting for metric spaces by a factor of $m$ at the expense of an additional $\varepsilon$ approximation error in the cost of the OT plans.
+      
+      We additionally prove that under distance functions where the $p$-centroid can be computed in polynomial time, an exact solution to the $\alpha$-partial Wasserstein barycenter problem with bit complexity $L$ can be computed in roughly $(n^d L)^{O(1)}$ time.
+      `,
+    bibtex: "",
+    tags: [],
+  },
+  {
+    id: "wasserstein-coresets-clustering",
+    title:
+      "Coresets for Centroid-Based Clustering in Wasserstein Space",
+    authors: [ADVISOR_NAME, OWNER_NAME],
+    venueType: "workingPaper",
+    conference: "Under Review",
+    year: 2026,
+    description:
+      "First construction of \u03B5-coresets for the (k,p)-clustering problem in Wasserstein space of size independe of the number of distributions and linear in their complexity.",
+    abstract:
+      `A common approach to handling massive amounts of data is by compressing the entire data to a small, representative sample. The notion of coresets makes the trade-off between size of the sample and amount of preserved information more precise. When applied to Wasserstein spaces, one has a very large collection of $m$ distributions with spread $\\Delta$, each over $n$ points in $\\mathbb{R}^d$, and wishes to significantly decrease the number of distributions while preserving a desired objective up to a $(1+\\varepsilon)$-factor. In this paper, we discuss the construction of coresets for the $k$-means and $k$-medians clustering objectives under the Wasserstein distance.
+      
+      We first show that an $\\varepsilon$-coreset of size $kn\\varepsilon^{-d-2-o(1)} \\log^2 \\Delta$ always exists and can be constructed in polynomial time for both the $k$-means and $k$-medians objectives. If we are given a fixed support set for the cluster centers of size $N = o(n \\varepsilon^{-d} \\log \\Delta)$ in advance, then we alternatively construct an $\\varepsilon$-coreset for the restricted problem of size $kN \\varepsilon^{-2-o(1)} \\log\\Delta$. We then couple this coreset construction with a lower bound that in the worst case, an $\\varepsilon$-coreset for $k$-means clustering may need to be of size at least $\\Omega(\\min\\{m, k \\varepsilon^{-2} \\log n \\})$. That is, in contrast to $k$-means clustering in Euclidean space, where it is known that the size of a coreset is independent of its input size and dimension, coresets for $k$-means clustering under the Wasserstein metric in Euclidean space must have some dependence on either the input size or complexity.
+      `,
+    bibtex: "",
+    tags: [],
+  },
+  {
     id: "fast-alg-cont-ot-histograms",
     title:
       "Fast Algorithms for Continuous Optimal Transport between Histograms",
     authors: [ADVISOR_NAME, "S. Raghvendra", OWNER_NAME],
     venueType: "conference",
-    href: "https://proceedings.neurips.cc/paper_files/paper/2025/file/3e8f3ca5a82f5511370af7ed0efcad0f-Paper-Conference.pdf",
+    href: "https://drops.dagstuhl.de/storage/00lipics/lipics-vol388-esa2026/LIPIcs.ESA.2026.123/LIPIcs.ESA.2026.123.pdf",
     conference: "ESA",
     year: 2026,
     pages: "pp. 123:1–123:23",
