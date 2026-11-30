@@ -109,16 +109,18 @@ function PublicationPage() {
         </p>
 
         <div className="mt-6 flex flex-wrap gap-3">
-          <a
-            href={p.href}
-            target="_blank"
-            rel="noreferrer"
-            className={buttonVariants({ variant: "default" })}
-          >
-            <FileText aria-hidden="true" />
-            Read the paper
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
+          {p.href && (
+            <a
+              href={p.href}
+              target="_blank"
+              rel="noreferrer"
+              className={buttonVariants({ variant: "default" })}
+            >
+              <FileText aria-hidden="true" />
+              Read the paper
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          )}
           <Button variant="outline" onClick={() => copyText(formatCitation(p))}>
             {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
             {copied ? "Copied" : "Copy citation"}
@@ -194,7 +196,7 @@ function PublicationPage() {
 
 function DetailList({ p }: { p: Publication }) {
   const rows: [string, string | undefined][] = [
-    ["Type", p.venueType === "working-paper" ? "Working paper" : undefined],
+    ["Type", p.venueType === "workingPaper" ? "Working paper" : undefined],
     ["Venue", p.conference],
     ["Year", String(p.year)],
     ["Pages", p.pages || undefined],
