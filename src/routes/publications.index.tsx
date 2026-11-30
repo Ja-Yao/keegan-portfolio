@@ -18,29 +18,55 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { allPublications, matchesQuery, venues } from "@/lib/publications";
+import {
+  allPublications,
+  matchesQuery,
+  venueClasses,
+  venues,
+  type VenueType,
+} from "@/lib/publications";
 import { cn } from "cn";
 import { useState } from "react";
+
+const VENUE_TYPES: { value: VenueType; label: string }[] = [
+  { value: "conference", label: "Conference" },
+  { value: "journal", label: "Journal" },
+  { value: "working-paper", label: "Working Paper" },
+];
 
 type PublicationsSearch = {
   q?: string;
   venue?: string[];
+  type?: VenueType[];
 };
 
 export const Route = createFileRoute("/publications/")({
   // Filters live in the URL so a filtered view can be shared or bookmarked.
   validateSearch: (search: Record<string, unknown>): PublicationsSearch => {
-    const raw = Array.isArray(search.venue)
+    const rawVenues = Array.isArray(search.venue)
       ? search.venue
       : typeof search.venue === "string"
         ? [search.venue]
         : [];
-    const valid = raw.filter(
+    const validVenues = rawVenues.filter(
       (v): v is string => typeof v === "string" && venues.includes(v)
     );
+
+    const rawTypes = Array.isArray(search.type)
+      ? search.type
+      : typeof search.type === "string"
+        ? [search.type]
+        : [];
+    const validTypes = rawTypes.filter(
+      (t): t is VenueType =>
+        typeof t === "string" &&
+        VENUE_TYPES.some((item) => item.value === t)
+    );
+
     return {
       q: typeof search.q === "string" && search.q ? search.q : undefined,
-      venue: valid.length ? valid : undefined,
+      venue: validVenues.length ? validVenues : undefined,
+      type: validTypes.length ? validTypes : undefined,
     };
   },
   head: () => ({
@@ -56,19 +82,20 @@ export const Route = createFileRoute("/publications/")({
   component: PublicationsPage,
 });
 
-const conferenceStyles =
-  "bg-(--venue-conference-soft) text-(--venue-conference-soft-foreground) text-md" as const;
-const journalStyles = buttonVariants({ variant: "destructive" });
-
 function PublicationsPage() {
   const { theme } = useTheme();
-  const { q, venue: selected = [] } = Route.useSearch();
+  const {
+    q,
+    venue: selected = [],
+    type: selectedTypes = [],
+  } = Route.useSearch();
   const navigate = Route.useNavigate();
   const [query, setQuery] = useState(q ?? "");
 
   const results = allPublications.filter(
     (p) =>
       (selected.length === 0 || selected.includes(p.conference)) &&
+      (selectedTypes.length === 0 || selectedTypes.includes(p.venueType)) &&
       matchesQuery(p, query)
   );
 
@@ -80,7 +107,8 @@ function PublicationsPage() {
     return [...groups.entries()];
   })();
 
-  const hasFilters = Boolean(query || selected.length);
+  const activeFilterCount = selected.length + selectedTypes.length;
+  const hasFilters = Boolean(query || activeFilterCount);
 
   function updateQuery(value: string) {
     setQuery(value);
@@ -99,6 +127,19 @@ function PublicationsPage() {
 
   function toggleVenue(v: string, checked: boolean) {
     updateVenues(checked ? [...selected, v] : selected.filter((x) => x !== v));
+  }
+
+  function updateTypes(next: VenueType[]) {
+    navigate({
+      search: (prev) => ({ ...prev, type: next.length ? next : undefined }),
+      replace: true,
+    });
+  }
+
+  function toggleType(t: VenueType, checked: boolean) {
+    updateTypes(
+      checked ? [...selectedTypes, t] : selectedTypes.filter((x) => x !== t)
+    );
   }
 
   function clearFilters() {
@@ -165,7 +206,7 @@ function PublicationsPage() {
             <DropdownMenuTrigger
               className={cn(
                 buttonVariants({
-                  variant: selected.length ? "default" : "outline",
+                  variant: activeFilterCount ? "default" : "outline",
                   size: "lg",
                 }),
                 "h-11 shrink-0 rounded-full"
@@ -173,11 +214,24 @@ function PublicationsPage() {
             >
               <ListFilter aria-hidden="true" />
               Filters
-              {selected.length > 0 && (
-                <span className="tabular-nums">({selected.length})</span>
+              {activeFilterCount > 0 && (
+                <span className="tabular-nums">({activeFilterCount})</span>
               )}
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56">
+              <DropdownMenuGroup>
+                <DropdownMenuLabel>Type</DropdownMenuLabel>
+                {VENUE_TYPES.map((item) => (
+                  <DropdownMenuCheckboxItem
+                    key={item.value}
+                    checked={selectedTypes.includes(item.value)}
+                    onCheckedChange={(checked) => toggleType(item.value, checked)}
+                  >
+                    {item.label}
+                  </DropdownMenuCheckboxItem>
+                ))}
+              </DropdownMenuGroup>
+              <DropdownMenuSeparator />
               <DropdownMenuGroup>
                 <DropdownMenuLabel>Venue</DropdownMenuLabel>
                 {venues.map((v) => (
@@ -192,10 +246,13 @@ function PublicationsPage() {
               </DropdownMenuGroup>
               <DropdownMenuSeparator />
               <DropdownMenuItem
-                disabled={selected.length === 0}
-                onClick={() => updateVenues([])}
+                disabled={activeFilterCount === 0}
+                onClick={() => {
+                  updateVenues([]);
+                  updateTypes([]);
+                }}
               >
-                Clear venues
+                Clear filters
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -207,6 +264,23 @@ function PublicationsPage() {
               {results.length}{" "}
               {results.length === 1 ? "publication" : "publications"}
             </p>
+            {selectedTypes.map((t) => {
+              const label =
+                VENUE_TYPES.find((item) => item.value === t)?.label ?? t;
+              return (
+                <Button
+                  key={t}
+                  variant="secondary"
+                  size="sm"
+                  aria-label={`Remove ${label} filter`}
+                  onClick={() => toggleType(t, false)}
+                  className="rounded-full"
+                >
+                  {label}
+                  <X aria-hidden="true" />
+                </Button>
+              );
+            })}
             {selected.map((v) => (
               <Button
                 key={v}
@@ -232,7 +306,7 @@ function PublicationsPage() {
         <div className="py-20 text-center">
           <h2 className="text-2xl">No publications found</h2>
           <p className="mx-auto mt-2 max-w-sm text-muted-foreground">
-            Try a different search term or remove the venue filter.
+            Try a different search term or remove a filter.
           </p>
           <Button variant="outline" className="mt-6" onClick={clearFilters}>
             Clear filters
@@ -275,7 +349,9 @@ function PublicationsPage() {
                               {index > 0 && ", "}
                               <span
                                 className={
-                                  author === "Keegan Yao" ? "font-medium text-foreground" : undefined
+                                  author === "Keegan Yao"
+                                    ? "font-medium text-foreground"
+                                    : undefined
                                 }
                               >
                                 {author}
@@ -290,18 +366,14 @@ function PublicationsPage() {
                     </div>
                     <div className="flex flex-col gap-3 lg:items-start lg:pt-1">
                       <p className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-                        <Badge
-                          className={
-                            p.venueType === "conference"
-                              ? conferenceStyles
-                              : journalStyles
-                          }
-                        >
+                        <Badge className={`${venueClasses[p.venueType]} text-md`}>
                           {p.conference}
                         </Badge>
-                        <Badge variant="outline" className="text-md">
-                          {p.pages}
-                        </Badge>
+                        {p.pages && (
+                          <Badge variant="outline" className="text-md">
+                            {p.pages}
+                          </Badge>
+                        )}
                       </p>
                       {/* relative + z-10 lifts external links above the row's stretched link */}
                       <PublicationLinks
