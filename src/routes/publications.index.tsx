@@ -249,6 +249,23 @@ function PublicationsPage() {
               )}
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-60">
+              {topics.length > 0 && (
+                <>
+                  <DropdownMenuGroup>
+                    <DropdownMenuLabel>Topics</DropdownMenuLabel>
+                    {topics.map((topic) => (
+                      <DropdownMenuCheckboxItem
+                        key={topic}
+                        checked={selectedTopics.includes(topic)}
+                        onCheckedChange={(checked) => toggleTopic(topic, checked)}
+                      >
+                        {topic}
+                      </DropdownMenuCheckboxItem>
+                    ))}
+                  </DropdownMenuGroup>
+                  <DropdownMenuSeparator />
+                </>
+              )}
               <DropdownMenuGroup>
                 <DropdownMenuLabel>Type</DropdownMenuLabel>
                 {VENUE_TYPES.map((item) => (
@@ -274,25 +291,6 @@ function PublicationsPage() {
                   </DropdownMenuCheckboxItem>
                 ))}
               </DropdownMenuGroup>
-              {topics.length > 0 && (
-                <>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuGroup>
-                    <DropdownMenuLabel>Topics</DropdownMenuLabel>
-                    {topics.map((topic) => (
-                      <DropdownMenuCheckboxItem
-                        key={topic}
-                        checked={selectedTopics.includes(topic)}
-                        onCheckedChange={(checked) =>
-                          toggleTopic(topic, checked)
-                        }
-                      >
-                        {topic}
-                      </DropdownMenuCheckboxItem>
-                    ))}
-                  </DropdownMenuGroup>
-                </>
-              )}
               <DropdownMenuSeparator />
               <DropdownMenuItem
                 disabled={activeFilterCount === 0}
