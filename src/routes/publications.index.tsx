@@ -21,6 +21,7 @@ import {
 import {
   allPublications,
   matchesQuery,
+  topics,
   venueClasses,
   venues,
   type VenueType,
@@ -63,10 +64,20 @@ export const Route = createFileRoute("/publications/")({
         VENUE_TYPES.some((item) => item.value === t)
     );
 
+    const rawTopics = Array.isArray(search.topic)
+      ? search.topic
+      : typeof search.topic === "string"
+        ? [search.topic]
+        : [];
+    const validTopics = rawTopics.filter(
+      (t): t is string => typeof t === "string" && topics.includes(t)
+    );
+
     return {
       q: typeof search.q === "string" && search.q ? search.q : undefined,
       venue: validVenues.length ? validVenues : undefined,
       type: validTypes.length ? validTypes : undefined,
+      topic: validTopics.length ? validTopics : undefined,
     };
   },
   head: () => ({
@@ -88,6 +99,7 @@ function PublicationsPage() {
     q,
     venue: selected = [],
     type: selectedTypes = [],
+    topic: selectedTopics = [],
   } = Route.useSearch();
   const navigate = Route.useNavigate();
   const [query, setQuery] = useState(q ?? "");
@@ -96,6 +108,8 @@ function PublicationsPage() {
     (p) =>
       (selected.length === 0 || selected.includes(p.conference)) &&
       (selectedTypes.length === 0 || selectedTypes.includes(p.venueType)) &&
+      (selectedTopics.length === 0 ||
+        selectedTopics.every((t) => p.tags.includes(t))) &&
       matchesQuery(p, query)
   );
 
@@ -107,8 +121,24 @@ function PublicationsPage() {
     return [...groups.entries()];
   })();
 
-  const activeFilterCount = selected.length + selectedTypes.length;
+  const activeFilterCount =
+    selected.length + selectedTypes.length + selectedTopics.length;
   const hasFilters = Boolean(query || activeFilterCount);
+
+  function updateTopics(next: string[]) {
+    navigate({
+      search: (prev) => ({ ...prev, topic: next.length ? next : undefined }),
+      replace: true,
+    });
+  }
+
+  function toggleTopic(topic: string, checked: boolean) {
+    updateTopics(
+      checked
+        ? [...selectedTopics, topic]
+        : selectedTopics.filter((x) => x !== topic)
+    );
+  }
 
   function updateQuery(value: string) {
     setQuery(value);
@@ -218,7 +248,7 @@ function PublicationsPage() {
                 <span className="tabular-nums">({activeFilterCount})</span>
               )}
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-56">
+            <DropdownMenuContent align="end" className="w-60">
               <DropdownMenuGroup>
                 <DropdownMenuLabel>Type</DropdownMenuLabel>
                 {VENUE_TYPES.map((item) => (
@@ -244,12 +274,32 @@ function PublicationsPage() {
                   </DropdownMenuCheckboxItem>
                 ))}
               </DropdownMenuGroup>
+              {topics.length > 0 && (
+                <>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuGroup>
+                    <DropdownMenuLabel>Topics</DropdownMenuLabel>
+                    {topics.map((topic) => (
+                      <DropdownMenuCheckboxItem
+                        key={topic}
+                        checked={selectedTopics.includes(topic)}
+                        onCheckedChange={(checked) =>
+                          toggleTopic(topic, checked)
+                        }
+                      >
+                        {topic}
+                      </DropdownMenuCheckboxItem>
+                    ))}
+                  </DropdownMenuGroup>
+                </>
+              )}
               <DropdownMenuSeparator />
               <DropdownMenuItem
                 disabled={activeFilterCount === 0}
                 onClick={() => {
                   updateVenues([]);
                   updateTypes([]);
+                  updateTopics([]);
                 }}
               >
                 Clear filters
@@ -264,6 +314,19 @@ function PublicationsPage() {
               {results.length}{" "}
               {results.length === 1 ? "publication" : "publications"}
             </p>
+            {selectedTopics.map((topic) => (
+              <Button
+                key={topic}
+                variant="secondary"
+                size="sm"
+                aria-label={`Remove ${topic} topic filter`}
+                onClick={() => toggleTopic(topic, false)}
+                className="rounded-full"
+              >
+                {topic}
+                <X aria-hidden="true" />
+              </Button>
+            ))}
             {selectedTypes.map((t) => {
               const label =
                 VENUE_TYPES.find((item) => item.value === t)?.label ?? t;
