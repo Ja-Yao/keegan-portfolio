@@ -76,7 +76,7 @@ const raw: Publication[] = [
       We first show that an $\\varepsilon$-coreset of size $kn\\varepsilon^{-d-2-o(1)} \\log^2 \\Delta$ always exists and can be constructed in polynomial time for both the $k$-means and $k$-medians objectives. If we are given a fixed support set for the cluster centers of size $N = o(n \\varepsilon^{-d} \\log \\Delta)$ in advance, then we alternatively construct an $\\varepsilon$-coreset for the restricted problem of size $kN \\varepsilon^{-2-o(1)} \\log\\Delta$. We then couple this coreset construction with a lower bound that in the worst case, an $\\varepsilon$-coreset for $k$-means clustering may need to be of size at least $\\Omega(\\min\\{m, k \\varepsilon^{-2} \\log n \\})$. That is, in contrast to $k$-means clustering in Euclidean space, where it is known that the size of a coreset is independent of its input size and dimension, coresets for $k$-means clustering under the Wasserstein metric in Euclidean space must have some dependence on either the input size or complexity.
       `,
     bibtex: "",
-    tags: ["Optimal Transport", "Clustering"],
+    tags: ["Optimal Transport", "Clustering", "Sampling"],
     links: [],
   },
   {
@@ -265,7 +265,7 @@ const raw: Publication[] = [
       "Strengthening entropic uncertainty relations via quantum sampling, with applications in quantum cryptography.",
     abstract:
       `It has been shown recently that the framework of quantum sampling, as introduced by Bouman and Fehr, can lead to new entropic uncertainty relations highly applicable to finite-key cryptographic analyses. Here we revisit these so-called sampling-based entropic uncertainty relations, deriving newer, more powerful, relations and applying them to source-independent quantum random number generators and high-dimensional quantum key distribution protocols.  Along the way, we prove several interesting results in the asymptotic case for our entropic uncertainty relations. These sampling-based approaches to entropic uncertainty, and their application to quantum cryptography, hold great potential for deriving proofs of security for quantum cryptographic systems, and the approaches we use here may be applicable to an even wider range of scenarios.`,
-    tags: ["Other"],
+    tags: ["Sampling", "Other"],
     links: ["https://ieeexplore.ieee.org/document/9676613"],
   },
   {
@@ -293,7 +293,7 @@ const raw: Publication[] = [
       
       Our results hold for both rooted and unrooted binary trees.
       `,
-    tags: ["Other"],
+    tags: ["Approximation Algorithms", "Other"],
     links: [
       "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.CPM.2021.25",
     ],
