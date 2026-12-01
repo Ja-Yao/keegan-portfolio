@@ -56,7 +56,7 @@ const raw: Publication[] = [
       We additionally prove that under distance functions where the $p$-centroid can be computed in polynomial time, an exact solution to the $\\alpha$-partial Wasserstein barycenter problem with bit complexity $L$ can be computed in roughly $(n^d L)^{O(1)}$ time.
       `,
     bibtex: "",
-    tags: [],
+    tags: ["Optimal Transport", "Approximation Algorithms", "Clustering", "Outlier Robustness"],
     links: [],
   },
   {
@@ -76,7 +76,7 @@ const raw: Publication[] = [
       We first show that an $\\varepsilon$-coreset of size $kn\\varepsilon^{-d-2-o(1)} \\log^2 \\Delta$ always exists and can be constructed in polynomial time for both the $k$-means and $k$-medians objectives. If we are given a fixed support set for the cluster centers of size $N = o(n \\varepsilon^{-d} \\log \\Delta)$ in advance, then we alternatively construct an $\\varepsilon$-coreset for the restricted problem of size $kN \\varepsilon^{-2-o(1)} \\log\\Delta$. We then couple this coreset construction with a lower bound that in the worst case, an $\\varepsilon$-coreset for $k$-means clustering may need to be of size at least $\\Omega(\\min\\{m, k \\varepsilon^{-2} \\log n \\})$. That is, in contrast to $k$-means clustering in Euclidean space, where it is known that the size of a coreset is independent of its input size and dimension, coresets for $k$-means clustering under the Wasserstein metric in Euclidean space must have some dependence on either the input size or complexity.
       `,
     bibtex: "",
-    tags: [],
+    tags: ["Optimal Transport", "Clustering"],
     links: [],
   },
   {
@@ -103,7 +103,7 @@ const raw: Publication[] = [
       We additionally provide near-linear time algorithms with either weaker approximation guarantees or restrictions on the input histograms.
       `,
     bibtex: "",
-    tags: [],
+    tags: ["Optimal Transport", "Approximation Algorithms", "Continuous Optimal Transport"],
     links: ["https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESA.2026.123"],
     featuredOrder: 3,
   },
@@ -130,7 +130,7 @@ const raw: Publication[] = [
       
       Finally, for $p = \\infty$, we show that obtaining a relative approximation factor better than 2 in $O(n^2)$ time would resolve the long-standing open problem of computing a perfect matching in an arbitrary bipartite graph in quadratic time.
       `,
-    tags: [],
+    tags: ["Optimal Transport", "Approximation Algorithms", "High-Dimensional Geometry"],
     links: ["https://iclr.cc/virtual/2026/poster/10009496"],
   },
   {
@@ -156,7 +156,7 @@ const raw: Publication[] = [
       
       Finally, we present an $n^{1+o(1)}\\varepsilon^{-O(d)}$-time approximation algorithm for the above variants of OT.
       `,
-    tags: [],
+    tags: ["Optimal Transport", "Approximation Algorithms", "Outlier Robustness", "Semi-Discrete Optimal Transport"],
     links: ["https://www.proceedings.com/085713-1469.html"],
     featuredOrder: 2,
   },
@@ -179,7 +179,7 @@ const raw: Publication[] = [
       
       To obtain our results, we first present a near-linear-time dynamic-programming-based primal-dual algorithm to compute an optimal Wasserstein barycenter under a tree metric. We then combine our tree-based algorithms with the boosting framework to obtain a $(1+\\varepsilon)$-approximation in near-linear time.
       `,
-    tags: [],
+    tags: ["Optimal Transport", "Approximation Algorithms", "Clustering"],
     links: ["https://epubs.siam.org/doi/10.1137/1.9781611978322.163"],
     featuredOrder: 1,
   },
@@ -211,7 +211,7 @@ const raw: Publication[] = [
         Our algorithm and data structure extend to higher dimensions as well as to the $p$-Wasserstein problem for any $p \\geq 1$.
         `,
     bibtex: "",
-    tags: [],
+    tags: ["Optimal Transport", "Approximation Algorithms", "Semi-Discrete Optimal Transport"],
     links: ["https://www.proceedings.com/079017-0812.html"],
   },
   {
@@ -247,7 +247,7 @@ const raw: Publication[] = [
       
       under any $L_p$-norm in $n\\log(n)\\cdot(\\varepsilon^{-1}\\log\\log n)^{O(d)}$ time. Here, $\\tau^*$ is an optimal transport plan, and we assume that the spread of the supports of $\\mu$ and $\\nu$ is polynomially bounded.
       `,
-    tags: [],
+    tags: ["Optimal Transport", "Approximation Algorithms", "Semi-Discrete Optimal Transport"],
     links: ["https://epubs.siam.org/doi/10.1137/1.9781611977912.159"],
     featuredOrder: 4,
   },
@@ -265,7 +265,7 @@ const raw: Publication[] = [
       "Strengthening entropic uncertainty relations via quantum sampling, with applications in quantum cryptography.",
     abstract:
       `It has been shown recently that the framework of quantum sampling, as introduced by Bouman and Fehr, can lead to new entropic uncertainty relations highly applicable to finite-key cryptographic analyses. Here we revisit these so-called sampling-based entropic uncertainty relations, deriving newer, more powerful, relations and applying them to source-independent quantum random number generators and high-dimensional quantum key distribution protocols.  Along the way, we prove several interesting results in the asymptotic case for our entropic uncertainty relations. These sampling-based approaches to entropic uncertainty, and their application to quantum cryptography, hold great potential for deriving proofs of security for quantum cryptographic systems, and the approaches we use here may be applicable to an even wider range of scenarios.`,
-    tags: [],
+    tags: ["Other"],
     links: ["https://ieeexplore.ieee.org/document/9676613"],
   },
   {
@@ -293,7 +293,7 @@ const raw: Publication[] = [
       
       Our results hold for both rooted and unrooted binary trees.
       `,
-    tags: [],
+    tags: ["Other"],
     links: [
       "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.CPM.2021.25",
     ],
@@ -313,6 +313,10 @@ export const allPublications: Publication[] = [...publications].sort(
 export const venues: string[] = [
   ...new Set(allPublications.map((p) => p.conference)),
 ];
+
+export const topics: string[] = [
+  ...new Set(allPublications.flatMap((p) => p.tags)),
+].sort();
 
 const FULL_VENUE_NAMES: Record<string, string> = {
   ESA: "European Symposium on Algorithms",
@@ -355,6 +359,7 @@ export function matchesQuery(p: Publication, query: string): boolean {
     p.conference,
     String(p.year),
     ...p.authors,
+    ...p.tags,
   ]
     .join(" ")
     .toLowerCase()
