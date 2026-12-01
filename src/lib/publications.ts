@@ -314,9 +314,31 @@ export const venues: string[] = [
   ...new Set(allPublications.map((p) => p.conference)),
 ];
 
+export const PINNED_TOPICS = [
+  "Optimal Transport",
+  "Approximation Algorithms",
+  "Clustering",
+  "Outlier Robustness",
+  "Semi-Discrete Optimal Transport",
+  "Continuous Optimal Transport",
+  "Computational Geometry",
+] as const;
+
+export const TRAILING_TOPICS = ["Other"] as const;
+
+const pinnedSet = new Set<string>(PINNED_TOPICS);
+const trailingSet = new Set<string>(TRAILING_TOPICS);
+const usedTopics = new Set(allPublications.flatMap((p) => p.tags));
+
+const middleTopics = [...usedTopics]
+  .filter((t) => !pinnedSet.has(t) && !trailingSet.has(t))
+  .sort((a, b) => a.localeCompare(b));
+
 export const topics: string[] = [
-  ...new Set(allPublications.flatMap((p) => p.tags)),
-].sort();
+  ...PINNED_TOPICS.filter((t) => usedTopics.has(t)),
+  ...middleTopics,
+  ...TRAILING_TOPICS.filter((t) => usedTopics.has(t)),
+];
 
 const FULL_VENUE_NAMES: Record<string, string> = {
   ESA: "European Symposium on Algorithms",
