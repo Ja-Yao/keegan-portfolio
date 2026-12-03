@@ -62,7 +62,7 @@ const raw: Publication[] = [
   {
     id: "wasserstein-coresets-clustering",
     title:
-      "Coresets for Centroid-Based Clustering in Wasserstein Space",
+      "Coresets for Clustering in Wasserstein Space",
     authors: [ADVISOR_NAME, OWNER_NAME],
     venueType: "workingPaper",
     href: "",
