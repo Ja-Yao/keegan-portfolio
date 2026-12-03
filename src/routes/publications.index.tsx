@@ -24,6 +24,7 @@ import {
   topics,
   venueClasses,
   venues,
+  venueSwatchClasses,
   type VenueType,
 } from "@/lib/publications";
 import { cn } from "cn";
@@ -273,8 +274,16 @@ function PublicationsPage() {
                     key={item.value}
                     checked={selectedTypes.includes(item.value)}
                     onCheckedChange={(checked) => toggleType(item.value, checked)}
+                    className="flex items-center gap-2"
                   >
-                    {item.label}
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "size-2.5 shrink-0 rounded-[3px]",
+                        venueSwatchClasses[item.value]
+                      )}
+                    />
+                    <span>{item.label}</span>
                   </DropdownMenuCheckboxItem>
                 ))}
               </DropdownMenuGroup>
