@@ -36,6 +36,12 @@ export const venueClasses: Record<VenueType, string> = {
     "border-transparent bg-venue-working-paper-soft text-venue-working-paper-soft-foreground",
 } as const;
 
+export const venueSwatchClasses: Record<VenueType, string> = {
+  conference: "bg-venue-conference-soft-foreground",
+  journal: "bg-venue-journal-soft-foreground",
+  workingPaper: "bg-venue-working-paper-soft-foreground",
+} as const;
+
 const raw: Publication[] = [
   {
     id: "partial-barycenter",
