@@ -40,7 +40,7 @@ function App() {
             Keegan Yao
           </BentoHeadline>
           <BentoBody className="max-w-[68ch] text-2xl">
-            My research uses simple geometric and combinatorial primitives to accelerate and structure numerical optimization. I have primarily developed this perspective through computational optimal transport, and my current work applies it to broader machine learning and data analysis, including clustering over distributions, dynamic and high-dimensional data, robustness to noisy data, and flow-based generative modeling.
+            I design simple geometric and combinatorial primitives to structure and accelerate numerical optimization. This perspective has been shaped through computational optimal transport (OT). My work today exploits OT insights for broader machine learning and data analysis challenges, powering advances in clustering over distributions, processing of dynamic and high-dimensional data, robustness to noisy data, and flow-based generative modeling.
           </BentoBody>
           <BentoLabel className="mt-auto text-[clamp(1rem,1.6cqw,1.5rem)]">
             Computer Science Researcher
