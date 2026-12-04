@@ -368,7 +368,7 @@ function AboutPage() {
         {/* ----------------------- Alternating sections ---------------------- */}
         <Row
           id="phd"
-          title="Five years into a very long question"
+          title="Ph.D. work"
           figure={
             <Figure
               src="https://commons.wikimedia.org/wiki/Special:FilePath/Duke_Chapel,_West_Campus,_Duke_University,_Durham,_NC_(48960364438).jpg"
@@ -398,7 +398,7 @@ function AboutPage() {
 
         <Row
           id="undergrad"
-          title="Where it started"
+          title="Undergraduate foundation"
           flip
           figure={
             <Figure
@@ -423,8 +423,9 @@ function AboutPage() {
           title="Away from the whiteboard"
           figure={
             <Figure
+              src="https://www.nps.gov/common/uploads/cropped_image/primary/7C67FBA0-FB00-979F-F9EC5DF39A4A905C.jpg?width=1300&quality=90&mode=crop"
               alt="Photo of a hobby: running, baking, hiking"
-              caption="Mile 20 of a very optimistic training plan."
+              caption="Charlie's Bunion. Photo from National Park Service"
             />
           }
         >
