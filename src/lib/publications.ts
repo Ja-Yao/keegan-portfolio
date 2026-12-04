@@ -37,9 +37,9 @@ export const venueClasses: Record<VenueType, string> = {
 } as const;
 
 export const venueSwatchClasses: Record<VenueType, string> = {
-  conference: "bg-venue-conference-soft-foreground",
-  journal: "bg-venue-journal-soft-foreground",
-  workingPaper: "bg-venue-working-paper-soft-foreground",
+  conference: "bg-venue-conference-swatch",
+  journal: "bg-venue-journal-swatch",
+  workingPaper: "bg-venue-working-paper-swatch",
 } as const;
 
 const raw: Publication[] = [
