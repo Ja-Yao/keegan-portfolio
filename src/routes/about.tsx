@@ -125,7 +125,7 @@ function AboutPage() {
           />
           <div className="mx-auto max-w-4xl px-6 pt-24 pb-20 text-center sm:pt-32">
             <h1 className="text-5xl font-bold tracking-tight text-balance sm:text-7xl">
-              Lifting pointwise geometry to dataset geometry.
+              Lifting pointwise geometry to dataset geometry
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-balance text-muted-foreground sm:text-xl">
               I'm Keegan, a recent Ph.D. graduate in computer science from Duke
@@ -172,7 +172,7 @@ function AboutPage() {
               className="relative overflow-hidden"
             >
               <BentoHeadline size="lg" className="z-10">
-                Scalable optimal transport for geometric data
+                Efficient Algorithms for Optimal Transport in Geometric Settings
               </BentoHeadline>
               <div className="h-100 w-full mask-[linear-gradient(to_right,transparent,black_15%,black_85%,transparent),linear-gradient(to_bottom,transparent,black_15%,black_85%,transparent)] mask-intersect">
                 <Particles
@@ -445,8 +445,7 @@ function AboutPage() {
             Let's talk
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-lg text-muted-foreground">
-            Open to research collaborations or questions about Optimal
-            Transport. Please reach out via email or connect below.
+            Open to research collaborations or questions about optimal transport, geometric algorithms and machine learning. Please reach out via email or connect below.
           </p>
           <ul className="mt-8 flex flex-wrap justify-center gap-3">
             <li key={socials[0].label}>
