@@ -40,10 +40,7 @@ function App() {
             Keegan Yao
           </BentoHeadline>
           <BentoBody className="max-w-[68ch] text-2xl">
-            I develop scalable algorithms for Optimal Transport (OT) by
-            leveraging the geometric and structural properties of its solutions.
-            My research combines continuous and combinatorial optimization to
-            advance machine learning and data science.
+            My research uses simple geometric and combinatorial primitives to accelerate and structure numerical optimization. I have primarily developed this perspective through computational optimal transport, and my current work applies it to broader machine learning and data analysis, including clustering over distributions, dynamic and high-dimensional data, robustness to noisy data, and flow-based generative modeling.
           </BentoBody>
           <BentoLabel className="mt-auto text-[clamp(1rem,1.6cqw,1.5rem)]">
             Computer Science Researcher
