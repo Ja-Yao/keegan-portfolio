@@ -423,9 +423,9 @@ function AboutPage() {
           title="Away from the whiteboard"
           figure={
             <Figure
-              src="https://www.nps.gov/common/uploads/cropped_image/primary/7C67FBA0-FB00-979F-F9EC5DF39A4A905C.jpg?width=1300&quality=90&mode=crop"
+              src="https://www.pigeonforge.com/wp-content/uploads/charlie-og.jpg"
               alt="Photo of a hobby: running, baking, hiking"
-              caption="Charlie's Bunion. Photo from National Park Service"
+              caption="Charlie's Bunion. Photo by Up 'N Adam Adventures from Pigeonforge"
             />
           }
         >
