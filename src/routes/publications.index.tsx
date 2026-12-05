@@ -469,6 +469,88 @@ function PublicationsPage() {
               </ul>
             </section>
           ))}
+          {dissertation && (
+            <section
+              aria-labelledby="dissertation-heading"
+              className="mt-12 border-t border-border pt-10"
+            >
+              <div className="mb-5">
+                <h2
+                  id="dissertation-heading"
+                  className="text-lg font-semibold tracking-tight"
+                >
+                  Ph.D. Dissertation
+                </h2>
+              </div>
+          
+              <div className="py-2">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <span className="font-medium text-foreground">
+                    {dissertation.title}
+                  </span>
+                  <span className="text-xs text-muted-foreground">
+                    {dissertation.institution} · {dissertation.year}
+                  </span>
+                </div>
+          
+                {dissertation.authors.length > 0 && (
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    {dissertation.authors.map((author, index) => (
+                      <span key={author}>
+                        {index > 0 && ", "}
+                        <span
+                          className={
+                            author === OWNER_NAME
+                              ? "font-medium text-foreground"
+                              : undefined
+                          }
+                        >
+                          {formatShortAuthor(author)}
+                        </span>
+                      </span>
+                    ))}
+                    {dissertation.alphabeticalAuthors && (
+                      <span
+                        title="Authors are ordered alphabetically by last name"
+                        className="ml-1.5 text-xs text-muted-foreground/80"
+                      >
+                        (α-β)
+                      </span>
+                    )}
+                  </p>
+                )}
+          
+                {dissertation.description && (
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    {dissertation.description}
+                  </p>
+                )}
+          
+                {dissertation.links && dissertation.links.length > 0 && (
+                  <div className="mt-3 flex flex-wrap gap-3">
+                    {dissertation.links.map((link) => (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-xs underline underline-offset-4 text-muted-foreground hover:text-foreground"
+                      >
+                        {link.label}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </section>
+          )}
+          
+          <NonPublishedSection
+            id="other-manuscripts-heading"
+            title="Other Manuscripts"
+            subtitle="Preprints and drafts outside refereed proceedings or journals."
+            items={otherManuscripts}
+          />
         </div>
       )}
     </div>
