@@ -320,6 +320,11 @@ function PublicationsPage() {
             <p role="status" aria-live="polite" className="mr-1">
               {results.length}{" "}
               {results.length === 1 ? "publication" : "publications"}
+              {results.some((p) => p.alphabeticalAuthors) && (
+                <span className="ml-2 text-muted-foreground/80">
+                  · (α-β) indicates alphabetical author order
+                </span>
+              )}
             </p>
             {selectedTopics.map((topic) => (
               <Button
@@ -428,6 +433,14 @@ function PublicationsPage() {
                               </span>
                             </span>
                           ))}
+                          {p.alphabeticalAuthors && (
+                            <span
+                              title="Authors are ordered alphabetically by last name"
+                              className="ml-1.5 text-xs text-muted-foreground/80"
+                            >
+                              (α-β)
+                            </span>
+                          )}
                         </p>
                       )}
                       <p className="mt-2 line-clamp-2 max-w-[68ch] text-muted-foreground">
