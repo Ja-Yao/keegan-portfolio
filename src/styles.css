@@ -58,6 +58,9 @@
     --color-venue-working-paper-soft: var(--venue-working-paper-soft);
     --color-venue-working-paper-soft-foreground: var(--venue-working-paper-soft-foreground);
     --color-venue-working-paper-swatch: var(--venue-working-paper-swatch);
+    --color-thesis-soft: var(--thesis-soft);
+    --color-thesis-soft-foreground: var(--thesis-soft-foreground);
+    --color-thesis-swatch: var(--thesis-swatch);
 }
 
 :root {
