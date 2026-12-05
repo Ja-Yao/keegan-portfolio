@@ -289,6 +289,75 @@ const raw: Publication[] = [
   },
 ];
 
+export type NonPublishedKind = "thesis" | "manuscript";
+
+export type NonPublishedWork = {
+  id: string;
+  kind: NonPublishedKind;
+  title: string;
+  authors: string[];
+  alphabeticalAuthors?: boolean;
+  year: number;
+  /** E.g. "Ph.D. Dissertation, Duke University", "arXiv Preprint", "Submitted" */
+  venueOrNote: string;
+  description?: string;
+  institution?: string;
+  abstract?: string;
+  tags?: string[];
+  links?: PublicationLink[]; // Reuse your existing link type (pdf, arxiv, code, slides, etc.)
+};
+
+export type DissertationEntry = {
+  id: string;
+  title: string;
+  authors: string[];
+  alphabeticalAuthors?: boolean;
+  year: number;
+  institution: string; // e.g., "Duke University"
+  advisor?: string; // e.g., "Pankaj K. Agarwal"
+  description?: string;
+  abstract?: string;
+  links?: PublicationLink[];
+};
+
+export const dissertation: DissertationEntry = {
+  id: "phd-dissertation-duke",
+  title: "Efficient Algorithms for Optimal Transport in Geometric Settings",
+  authors: [OWNER_NAME],
+  year: 2026,
+  institution: "Duke University",
+  advisor: ADVISOR_NAME,
+  description: "Advised by Pankaj K. Agarwal.",
+  links: [
+    { label: "duke.edu", href: "https://dukespace.lib.duke.edu/items/d2944dbc-d56f-482d-88dc-8725bea50976" },
+  ],
+};
+
+export const otherManuscripts: NonPublishedWork[] = [
+  {
+    id: "manuscript-title-slug",
+    kind: "thesis",
+    title: "Existence of the Ricci Flow under Curvature Lower Bounds",
+    authors: [OWNER_NAME],
+    year: 2021,
+    institution: "University of Connecticut",
+    venueOrNote: "Undergraduate Honors Thesis",
+    description: "Expository paper on local perturbations of manifolds with curvature lower bounds using the Ricci flow.",
+  },
+  {
+    id: "manifolds-nonnegative-sectional-curvature",
+    kind: "manuscript",
+    title: "Complete Manifolds with Nonnegative Sectional Curvature",
+    authors: [OWNER_NAME],
+    year: 2019,
+    venueOrNote: "Manuscript / Preprint",
+    description: "Expository paper from the University of Chicago's Mathematics REU program on splitting theorems under nonnegative sectional curvature.",
+    links: [
+      { label: "math.uchicago.edu", href: "https://math.uchicago.edu/~may/REU2019/REUPapers/Yao,Keegan.pdf" },
+    ],
+  },
+];
+
 /** Newest first. Ties keep the order written above. */
 export const publications: Publication[] = [...raw].sort(
   (a, b) => b.year - a.year
