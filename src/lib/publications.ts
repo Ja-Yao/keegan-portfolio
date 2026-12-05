@@ -11,6 +11,7 @@ export type Publication = {
   /** Canonical link to the paper (publisher, proceedings, or arXiv). */
   href: string;
   authors: string[];
+  alphabeticalAuthors?: boolean;
   venueType: VenueType;
   conference: string;
   year: number;
@@ -48,6 +49,7 @@ const raw: Publication[] = [
     title:
       "Efficient Algorithms for Computing a Partial p-Wasserstein Barycenter in Metric Spaces",
     authors: [ADVISOR_NAME, "Sharath Raghvendra", OWNER_NAME],
+    alphabeticalAuthors: true,
     venueType: "workingPaper",
     href: "",
     conference: "Under Review",
@@ -88,6 +90,7 @@ const raw: Publication[] = [
     title:
       "Fast Algorithms for Continuous Optimal Transport between Histograms",
     authors: [ADVISOR_NAME, "Sharath Raghvendra", OWNER_NAME],
+    alphabeticalAuthors: true,
     venueType: "conference",
     href: "https://drops.dagstuhl.de/storage/00lipics/lipics-vol388-esa2026/LIPIcs.ESA.2026.123/LIPIcs.ESA.2026.123.pdf",
     conference: "ESA",
@@ -112,6 +115,7 @@ const raw: Publication[] = [
     title:
       "A Scalable Constant-Factor Approximation Algorithm for Wp Optimal Transport",
     authors: [ADVISOR_NAME, "Oliver Chubet", "Sharath Raghvendra", OWNER_NAME],
+    alphabeticalAuthors: true,
     venueType: "conference",
     href: "https://proceedings.iclr.cc/paper_files/paper/2026/file/55a117a6df437f29b286ff8e8094e145-Paper-Conference.pdf",
     conference: "ICLR",
@@ -134,6 +138,7 @@ const raw: Publication[] = [
     title:
       "Efficient Algorithms for Robust and Partial Semi-Discrete Optimal Transport",
     authors: [ADVISOR_NAME, "Sharath Raghvendra", "Pouyan Shirzadian", OWNER_NAME],
+    alphabeticalAuthors: true,
     venueType: "conference",
     href: "https://proceedings.neurips.cc/paper_files/paper/2025/file/3e8f3ca5a82f5511370af7ed0efcad0f-Paper-Conference.pdf",
     conference: "NeurIPS",
@@ -157,6 +162,7 @@ const raw: Publication[] = [
     title:
       "Efficient Approximation Algorithm for Computing Wasserstein Barycenter under Euclidean Metric",
     authors: [ADVISOR_NAME, "Sharath Raghvendra", "Pouyan Shirzadian", OWNER_NAME],
+    alphabeticalAuthors: true,
     venueType: "conference",
     href: "https://par.nsf.gov/servlets/purl/10594268",
     conference: "SODA",
@@ -178,6 +184,7 @@ const raw: Publication[] = [
     title:
       "A Combinatorial Algorithm for the Semi-Discrete Optimal Transport Problem",
     authors: [ADVISOR_NAME, "Sharath Raghvendra", "Pouyan Shirzadian", OWNER_NAME],
+    alphabeticalAuthors: true,
     venueType: "conference",
     href: "https://proceedings.neurips.cc/paper_files/paper/2024/file/2d950a2cfd8a75124c178a89545b97fd-Paper-Conference.pdf",
     conference: "NeurIPS",
@@ -203,6 +210,7 @@ const raw: Publication[] = [
     title:
       "Fast and Accurate Approximations of the Optimal Transport in Semi-Discrete and Discrete Settings",
     authors: [ADVISOR_NAME, "Sharath Raghvendra", "Pouyan Shirzadian", OWNER_NAME],
+    alphabeticalAuthors: true,
     venueType: "conference",
     href: "https://par.nsf.gov/servlets/purl/10513306",
     conference: "SODA",
