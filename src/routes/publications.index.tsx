@@ -20,7 +20,9 @@ import {
 } from "@/components/ui/dropdown-menu";
 import {
   allPublications,
+  dissertation,
   matchesQuery,
+  otherManuscripts,
   topics,
   venueClasses,
   venues,
@@ -474,14 +476,12 @@ function PublicationsPage() {
               aria-labelledby="dissertation-heading"
               className="mt-12 border-t border-border pt-10"
             >
-              <div className="mb-5">
-                <h2
-                  id="dissertation-heading"
-                  className="text-lg font-semibold tracking-tight"
-                >
-                  Ph.D. Dissertation
-                </h2>
-              </div>
+              <h2
+                id="dissertation-heading"
+                className="mb-5 text-lg font-semibold tracking-tight"
+              >
+                Ph.D. Dissertation
+              </h2>
           
               <div className="py-2">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -509,14 +509,6 @@ function PublicationsPage() {
                         </span>
                       </span>
                     ))}
-                    {dissertation.alphabeticalAuthors && (
-                      <span
-                        title="Authors are ordered alphabetically by last name"
-                        className="ml-1.5 text-xs text-muted-foreground/80"
-                      >
-                        (α-β)
-                      </span>
-                    )}
                   </p>
                 )}
           
@@ -526,31 +518,79 @@ function PublicationsPage() {
                   </p>
                 )}
           
-                {dissertation.links && dissertation.links.length > 0 && (
-                  <div className="mt-3 flex flex-wrap gap-3">
-                    {dissertation.links.map((link) => (
-                      <a
-                        key={link.href}
-                        href={link.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-xs underline underline-offset-4 text-muted-foreground hover:text-foreground"
-                      >
-                        {link.label}
-                      </a>
-                    ))}
-                  </div>
+                {dissertation.links && (
+                  <PublicationLinks p={dissertation} className="mt-3" />
                 )}
               </div>
             </section>
           )}
           
-          <NonPublishedSection
-            id="other-manuscripts-heading"
-            title="Other Manuscripts"
-            subtitle="Preprints and drafts outside refereed proceedings or journals."
-            items={otherManuscripts}
-          />
+          {otherManuscripts.length > 0 && (
+            <section
+              aria-labelledby="other-manuscripts-heading"
+              className="mt-12 border-t border-border pt-10"
+            >
+              <div className="mb-5">
+                <h2
+                  id="other-manuscripts-heading"
+                  className="text-lg font-semibold tracking-tight"
+                >
+                  Other Manuscripts
+                </h2>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Preprints and drafts outside refereed proceedings or journals.
+                </p>
+              </div>
+          
+              <ul className="divide-y divide-border">
+                {otherManuscripts.map((item) => (
+                  <li key={item.id} className="py-4 first:pt-0 last:pb-0">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <span className="font-medium text-foreground">{item.title}</span>
+                      <span className="text-xs text-muted-foreground">
+                        {item.venueOrNote} · {item.year}
+                      </span>
+                    </div>
+          
+                    {item.authors.length > 0 && (
+                      <p className="mt-1 text-sm text-muted-foreground">
+                        {item.authors.map((author, index) => (
+                          <span key={author}>
+                            {index > 0 && ", "}
+                            <span
+                              className={
+                                author === OWNER_NAME
+                                  ? "font-medium text-foreground"
+                                  : undefined
+                              }
+                            >
+                              {formatShortAuthor(author)}
+                            </span>
+                          </span>
+                        ))}
+                        {item.alphabeticalAuthors && (
+                          <span
+                            title="Authors are ordered alphabetically by last name"
+                            className="ml-1.5 text-xs text-muted-foreground/80"
+                          >
+                            (α-β)
+                          </span>
+                        )}
+                      </p>
+                    )}
+          
+                    {item.description && (
+                      <p className="mt-2 text-sm text-muted-foreground">
+                        {item.description}
+                      </p>
+                    )}
+          
+                    {item.links && <PublicationLinks p={item} className="mt-3" />}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </div>
       )}
     </div>
