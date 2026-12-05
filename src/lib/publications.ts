@@ -1,6 +1,6 @@
 /** Used to emphasize the site owner in author lists. Must match the strings in `authors`. */
 export const OWNER_NAME = "Keegan Yao";
-export const ADVISOR_NAME = "P. K. Agarwal";
+export const ADVISOR_NAME = "Pankaj K. Agarwal";
 
 export type VenueType = "conference" | "journal" | "workingPaper";
 
@@ -47,7 +47,7 @@ const raw: Publication[] = [
     id: "partial-barycenter",
     title:
       "Efficient Algorithms for Computing a Partial p-Wasserstein Barycenter in Metric Spaces",
-    authors: [ADVISOR_NAME, "S. Raghvendra", OWNER_NAME],
+    authors: [ADVISOR_NAME, "Sharath Raghvendra", OWNER_NAME],
     venueType: "workingPaper",
     href: "",
     conference: "Under Review",
@@ -89,7 +89,7 @@ const raw: Publication[] = [
     id: "fast-alg-cont-ot-histograms",
     title:
       "Fast Algorithms for Continuous Optimal Transport between Histograms",
-    authors: [ADVISOR_NAME, "S. Raghvendra", OWNER_NAME],
+    authors: [ADVISOR_NAME, "Sharath Raghvendra", OWNER_NAME],
     venueType: "conference",
     href: "https://drops.dagstuhl.de/storage/00lipics/lipics-vol388-esa2026/LIPIcs.ESA.2026.123/LIPIcs.ESA.2026.123.pdf",
     conference: "ESA",
@@ -117,7 +117,7 @@ const raw: Publication[] = [
     id: "scalable-const-approx-alg-for-wp-ot",
     title:
       "A Scalable Constant-Factor Approximation Algorithm for Wp Optimal Transport",
-    authors: [ADVISOR_NAME, "O. Chubet", "S. Raghvendra", OWNER_NAME],
+    authors: [ADVISOR_NAME, "Oliver Chubet", "Sharath Raghvendra", OWNER_NAME],
     venueType: "conference",
     href: "https://proceedings.iclr.cc/paper_files/paper/2026/file/55a117a6df437f29b286ff8e8094e145-Paper-Conference.pdf",
     conference: "ICLR",
@@ -143,7 +143,7 @@ const raw: Publication[] = [
     id: "eff-alg-robust-partial-semi-discrete-ot",
     title:
       "Efficient Algorithms for Robust and Partial Semi-Discrete Optimal Transport",
-    authors: [ADVISOR_NAME, "S. Raghvendra", "P. Shirzadian", OWNER_NAME],
+    authors: [ADVISOR_NAME, "Sharath Raghvendra", "Pouyan Shirzadian", OWNER_NAME],
     venueType: "conference",
     href: "https://proceedings.neurips.cc/paper_files/paper/2025/file/3e8f3ca5a82f5511370af7ed0efcad0f-Paper-Conference.pdf",
     conference: "NeurIPS",
@@ -170,7 +170,7 @@ const raw: Publication[] = [
     id: "eff-approx-alg-wasserstein-barycenter-euclidean-metric",
     title:
       "Efficient Approximation Algorithm for Computing Wasserstein Barycenter under Euclidean Metric",
-    authors: [ADVISOR_NAME, "S. Raghvendra", "P. Shirzadian", OWNER_NAME],
+    authors: [ADVISOR_NAME, "Sharath Raghvendra", "Pouyan Shirzadian", OWNER_NAME],
     venueType: "conference",
     href: "https://par.nsf.gov/servlets/purl/10594268",
     conference: "SODA",
@@ -193,7 +193,7 @@ const raw: Publication[] = [
     id: "comb-algo-semi-disc-ot",
     title:
       "A Combinatorial Algorithm for the Semi-Discrete Optimal Transport Problem",
-    authors: [ADVISOR_NAME, "S. Raghvendra", "P. Shirzadian", OWNER_NAME],
+    authors: [ADVISOR_NAME, "Sharath Raghvendra", "Pouyan Shirzadian", OWNER_NAME],
     venueType: "conference",
     href: "https://proceedings.neurips.cc/paper_files/paper/2024/file/2d950a2cfd8a75124c178a89545b97fd-Paper-Conference.pdf",
     conference: "NeurIPS",
@@ -224,7 +224,7 @@ const raw: Publication[] = [
     id: "fast-acc-approx-ot-semi-disc-and-disc-set",
     title:
       "Fast and Accurate Approximations of the Optimal Transport in Semi-Discrete and Discrete Settings",
-    authors: [ADVISOR_NAME, "S. Raghvendra", "P. Shirzadian", OWNER_NAME],
+    authors: [ADVISOR_NAME, "Sharath Raghvendra", "Pouyan Shirzadian", OWNER_NAME],
     venueType: "conference",
     href: "https://par.nsf.gov/servlets/purl/10513306",
     conference: "SODA",
@@ -261,10 +261,10 @@ const raw: Publication[] = [
     id: "quant-samp-fin-key-rates-hi-dim-quant-crypto",
     title:
       "Quantum Sampling for Finite Key Rates in High Dimensional Quantum Cryptography",
-    authors: [OWNER_NAME, "W. O. Krawec", "J. Zhu"],
+    authors: [OWNER_NAME, "Walter O. Krawec", "Jiadong Zhu"],
     venueType: "journal",
     href: "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9676613",
-    conference: "IEEE Trans. Inf. Theory",
+    conference: "Trans. Inf. Theory",
     year: 2022,
     pages: "pp. 44053–44108",
     description:
@@ -278,7 +278,7 @@ const raw: Publication[] = [
     id: "optimal-compl-comp-incompl-phylogenetic-tree-under-robinson-foulds-distance",
     title:
       "Optimal Completion and Comparison of Incomplete Phylogenetic Trees under Robinson-Foulds Distance",
-    authors: [OWNER_NAME, "M. S. Bansal"],
+    authors: [OWNER_NAME, "Mukul S. Bansal"],
     venueType: "conference",
     href: "https://drops.dagstuhl.de/storage/00lipics/lipics-vol191-cpm2021/LIPIcs.CPM.2021.25/LIPIcs.CPM.2021.25.pdf",
     conference: "CPM",
@@ -346,20 +346,89 @@ export const topics: string[] = [
   ...TRAILING_TOPICS.filter((t) => usedTopics.has(t)),
 ];
 
+export function formatShortAuthor(
+  fullName: string,
+  { keepOwnerFull = true }: { keepOwnerFull?: boolean } = {}
+): string {
+  const trimmed = fullName.trim();
+  if (keepOwnerFull && trimmed === OWNER_NAME) {
+    return trimmed;
+  }
+
+  const parts = trimmed.split(/\s+/);
+  if (parts.length <= 1) return trimmed;
+
+  const lastName = parts[parts.length - 1];
+  const initials = parts
+    .slice(0, -1)
+    .map((part) => `${part.replace(/\.$/, "")[0]}.`)
+    .join(" ");
+
+  return `${initials} ${lastName}`;
+}
+
 const FULL_VENUE_NAMES: Record<string, string> = {
   ESA: "European Symposium on Algorithms",
   ICLR: "International Conference on Learning Representations",
   NeurIPS: "Conference on Neural Information Processing Systems",
   SODA: "ACM-SIAM Symposium on Discrete Algorithms",
-  "IEEE Trans. Inf. Theory": "IEEE Transactions on Information Theory",
+  "Trans. Inf. Theory": "IEEE Transactions on Information Theory",
   CPM: "Annual Symposium on Combinatorial Pattern Matching",
 };
+
+type ConferenceProceedingsSpec = {
+  title: string;
+  yearOffset: number;
+  editionOverrides?: Record<number, number>;
+};
+
+const CONFERENCE_PROCEEDINGS: Record<string, ConferenceProceedingsSpec> = {
+  ESA: {
+    title: "European Symposium on Algorithms",
+    yearOffset: 1992,
+  },
+  ICLR: {
+    title: "International Conference on Learning Representations",
+    yearOffset: 2012,
+  },
+  NeurIPS: {
+    title: "Conference on Neural Information Processing Systems",
+    yearOffset: 1986,
+  },
+  SODA: {
+    title: "ACM-SIAM Symposium on Discrete Algorithms",
+    yearOffset: 1989,
+  },
+  CPM: {
+    title: "Annual Symposium on Combinatorial Pattern Matching",
+    yearOffset: 1989,
+  },
+};
+
+const JOURNAL_NAMES: Record<string, string> = {
+  "IEEE Trans. Inf. Theory": "IEEE Transactions on Information Theory",
+};
+
+function formatOrdinal(n: number): string {
+  const mod100 = n % 100;
+  if (mod100 >= 11 && mod100 <= 13) return `${n}th`;
+  switch (n % 10) {
+    case 1:
+      return `${n}st`;
+    case 2:
+      return `${n}nd`;
+    case 3:
+      return `${n}rd`;
+    default:
+      return `${n}th`;
+  }
+}
 
 export function formatVenueFullName(p: Publication): string {
   if (p.venueType === "workingPaper") {
     return p.conference === "Under Review"
-      ? "Under Review (Working Paper)"
-      : `${p.conference} (Working Paper)`;
+      ? "Under Review"
+      : `${p.conference}`;
   }
   return FULL_VENUE_NAMES[p.conference] ?? p.conference;
 }
@@ -402,6 +471,24 @@ export function formatCitation(p: Publication): string {
   return `${p.authors.join(", ")}. ${p.title}. ${venuePart}.`;
 }
 
+function formatBibtexVenue(p: Publication): string {
+  if (p.venueType === "conference") {
+    const spec = CONFERENCE_PROCEEDINGS[p.conference];
+    if (spec) {
+      const edition = spec.editionOverrides?.[p.year] ?? p.year - spec.yearOffset;
+      return `Proceedings of the ${formatOrdinal(edition)} ${spec.title}`;
+    }
+    return `Proceedings of the ${formatVenueFullName(p)}`;
+  }
+
+  return JOURNAL_NAMES[p.conference] ?? formatVenueFullName(p);
+}
+
+function formatBibtexPages(pages?: string): string | undefined {
+  if (!pages) return undefined;
+  return pages.replace(/^pp\.\s*/i, "").trim();
+}
+
 export function getBibtex(p: Publication): string {
   if (p.bibtex?.trim()) {
     return p.bibtex.trim();
@@ -417,37 +504,28 @@ export function getBibtex(p: Publication): string {
   const slugKey = p.id.replace(/[^a-zA-Z0-9]/g, "").slice(0, 12);
   const key = `${firstAuthorLast}${p.year}${slugKey}`;
   const authors = p.authors.join(" and ");
+  const venue = formatBibtexVenue(p);
+  const pages = formatBibtexPages(p.pages);
 
   if (p.venueType === "conference") {
     return [
       `@inproceedings{${key},`,
       `  title     = {${p.title}},`,
       `  author    = {${authors}},`,
-      `  booktitle = {${p.conference}},`,
+      `  booktitle = {${venue}},`,
       `  year      = {${p.year}},`,
-      ...(p.pages ? [`  pages     = {${p.pages}},`] : []),
-      `}`,
-    ].join("\n");
-  }
-
-  if (p.venueType === "journal") {
-    return [
-      `@article{${key},`,
-      `  title   = {${p.title}},`,
-      `  author  = {${authors}},`,
-      `  journal = {${p.conference}},`,
-      `  year    = {${p.year}},`,
-      ...(p.pages ? [`  pages   = {${p.pages}},`] : []),
+      ...(pages ? [`  pages     = {${pages}},`] : []),
       `}`,
     ].join("\n");
   }
 
   return [
-    `@unpublished{${key},`,
-    `  title  = {${p.title}},`,
-    `  author = {${authors}},`,
-    `  note   = {Working paper (${p.conference})},`,
-    `  year   = {${p.year}},`,
+    `@article{${key},`,
+    `  title   = {${p.title}},`,
+    `  author  = {${authors}},`,
+    `  journal = {${venue}},`,
+    `  year    = {${p.year}},`,
+    ...(pages ? [`  pages   = {${pages}},`] : []),
     `}`,
   ].join("\n");
 }
