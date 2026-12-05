@@ -102,6 +102,9 @@
     --venue-working-paper-soft: oklch(0.94 0.04 145);
     --venue-working-paper-soft-foreground: oklch(0.35 0.08 145);
     --venue-working-paper-swatch: oklch(0.52 0.13 150);
+    --thesis-soft: oklch(0.8828 0.1811 94.46);
+    --thesis-soft-foreground: oklch(0.20 0.025 95);
+    --thesis-swatch: oklch(0.8828 0.1811 94.46);
 }
 
 .dark {
@@ -145,6 +148,9 @@
     --venue-working-paper-soft: oklch(0.28 0.06 145);
     --venue-working-paper-soft-foreground: oklch(0.90 0.04 145);
     --venue-working-paper-swatch: oklch(0.66 0.14 150);
+    --thesis-soft: oklch(0.8828 0.1811 94.46);
+    --thesis-soft-foreground: oklch(0.16 0.02 95);
+    --thesis-swatch: oklch(0.8828 0.1811 94.46);
 }
 
 .typeset-docs {
