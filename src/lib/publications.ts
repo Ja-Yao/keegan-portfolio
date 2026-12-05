@@ -70,6 +70,7 @@ const raw: Publication[] = [
     title:
       "Coresets for Clustering in Wasserstein Space",
     authors: [ADVISOR_NAME, OWNER_NAME],
+    alphabeticalAuthors: true,
     venueType: "workingPaper",
     href: "",
     conference: "Under Review",
