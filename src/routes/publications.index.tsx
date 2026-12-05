@@ -503,96 +503,29 @@ function PublicationsPage() {
           {dissertation && (
             <section
               aria-labelledby="dissertation-heading"
-              className="mt-12 border-t border-border pt-10"
+              className="border-t border-border py-8"
             >
               <h2
                 id="dissertation-heading"
-                className="mb-5 text-lg font-semibold tracking-tight"
+                className="mb-4 text-lg font-semibold tracking-tight"
               >
                 Ph.D. Dissertation
               </h2>
           
-              <div className="py-2">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="font-medium text-foreground">
-                    {dissertation.title}
-                  </span>
-                  <span className="text-xs text-muted-foreground">
-                    {dissertation.institution} · {dissertation.year}
-                  </span>
-                </div>
-          
-                {dissertation.authors.length > 0 && (
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    {dissertation.authors.map((author, index) => (
-                      <span key={author}>
-                        {index > 0 && ", "}
-                        <span
-                          className={
-                            author === OWNER_NAME
-                              ? "font-medium text-foreground"
-                              : undefined
-                          }
-                        >
-                          {formatShortAuthor(author)}
-                        </span>
-                      </span>
-                    ))}
-                    {dissertation.alphabeticalAuthors && (
-                      <span
-                        title="Authors are ordered alphabetically by last name"
-                        className="ml-1.5 text-xs text-muted-foreground/80"
-                      >
-                        (α-β)
-                      </span>
-                    )}
-                  </p>
-                )}
-          
-                {dissertation.description && (
-                  <p className="mt-2 text-sm text-muted-foreground">
-                    {dissertation.description}
-                  </p>
-                )}
-          
-                <EntryLinks links={dissertation.links} className="mt-3" />
-              </div>
-            </section>
-          )}
-          
-          {otherManuscripts.length > 0 && (
-            <section
-              aria-labelledby="other-manuscripts-heading"
-              className="mt-12 border-t border-border pt-10"
-            >
-              <div className="mb-5">
-                <h2
-                  id="other-manuscripts-heading"
-                  className="text-lg font-semibold tracking-tight"
-                >
-                  Other Manuscripts
-                </h2>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  Theses, preprints, and expository manuscripts outside refereed
-                  publications.
+              <div className="grid gap-2 md:grid-cols-[7rem_minmax(0,1fr)] md:gap-8">
+                <p className="text-2xl text-muted-foreground tabular-nums md:sticky md:top-6 md:self-start">
+                  {dissertation.year}
                 </p>
-              </div>
           
-              <ul className="divide-y divide-border">
-                {otherManuscripts.map((item) => (
-                  <li key={item.id} className="py-4 first:pt-0 last:pb-0">
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <span className="font-medium text-foreground">{item.title}</span>
-                      <span className="text-xs text-muted-foreground">
-                        {[item.venueOrNote, item.institution, item.year]
-                          .filter(Boolean)
-                          .join(" · ")}
-                      </span>
-                    </div>
+                <div className="relative -mx-3 grid gap-3 rounded-lg px-3 py-4 transition-colors hover:bg-muted/60 lg:grid-cols-[minmax(0,1fr)_13rem] lg:gap-10">
+                  <div>
+                    <h3 className="text-xl leading-snug font-medium text-balance">
+                      {dissertation.title}
+                    </h3>
           
-                    {item.authors.length > 0 && (
+                    {dissertation.authors.length > 0 && (
                       <p className="mt-1 text-sm text-muted-foreground">
-                        {item.authors.map((author, index) => (
+                        {dissertation.authors.map((author, index) => (
                           <span key={author}>
                             {index > 0 && ", "}
                             <span
@@ -606,7 +539,7 @@ function PublicationsPage() {
                             </span>
                           </span>
                         ))}
-                        {item.alphabeticalAuthors && (
+                        {dissertation.alphabeticalAuthors && (
                           <span
                             title="Authors are ordered alphabetically by last name"
                             className="ml-1.5 text-xs text-muted-foreground/80"
@@ -617,16 +550,110 @@ function PublicationsPage() {
                       </p>
                     )}
           
-                    {item.description && (
-                      <p className="mt-2 text-sm text-muted-foreground">
-                        {item.description}
+                    {dissertation.description && (
+                      <p className="mt-2 max-w-[68ch] text-muted-foreground">
+                        {dissertation.description}
                       </p>
                     )}
+                  </div>
           
-                    <EntryLinks links={item.links} className="mt-3" />
-                  </li>
+                  <div className="flex flex-col gap-3 lg:items-start lg:pt-1">
+                    {dissertation.institution && (
+                      <Badge variant="outline" className="text-md">
+                        {dissertation.institution}
+                      </Badge>
+                    )}
+                    <EntryLinks links={dissertation.links} className="relative z-10" />
+                  </div>
+                </div>
+              </div>
+            </section>
+          )}
+          
+          {otherManuscripts.length > 0 && (
+            <section
+              aria-labelledby="other-manuscripts-heading"
+              className="border-t border-border py-8"
+            >
+              <div className="mb-4">
+                <h2
+                  id="other-manuscripts-heading"
+                  className="text-lg font-semibold tracking-tight"
+                >
+                  Other Manuscripts
+                </h2>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Theses, preprints, and expository manuscripts outside refereed
+                  publications.
+                </p>
+              </div>
+          
+              <div className="divide-y divide-border">
+                {otherManuscripts.map((item) => (
+                  <div
+                    key={item.id}
+                    className="grid gap-2 py-6 first:pt-2 last:pb-0 md:grid-cols-[7rem_minmax(0,1fr)] md:gap-8"
+                  >
+                    <p className="text-2xl text-muted-foreground tabular-nums md:sticky md:top-6 md:self-start">
+                      {item.year}
+                    </p>
+          
+                    <div className="relative -mx-3 grid gap-3 rounded-lg px-3 py-2 transition-colors hover:bg-muted/60 lg:grid-cols-[minmax(0,1fr)_13rem] lg:gap-10">
+                      <div>
+                        <h3 className="text-xl leading-snug font-medium text-balance">
+                          {item.title}
+                        </h3>
+          
+                        {item.authors.length > 0 && (
+                          <p className="mt-1 text-sm text-muted-foreground">
+                            {item.authors.map((author, index) => (
+                              <span key={author}>
+                                {index > 0 && ", "}
+                                <span
+                                  className={
+                                    author === OWNER_NAME
+                                      ? "font-medium text-foreground"
+                                      : undefined
+                                  }
+                                >
+                                  {formatShortAuthor(author)}
+                                </span>
+                              </span>
+                            ))}
+                            {item.alphabeticalAuthors && (
+                              <span
+                                title="Authors are ordered alphabetically by last name"
+                                className="ml-1.5 text-xs text-muted-foreground/80"
+                              >
+                                (α-β)
+                              </span>
+                            )}
+                          </p>
+                        )}
+          
+                        <p className="mt-1 text-xs text-muted-foreground">
+                          {item.venueOrNote}
+                        </p>
+          
+                        {item.description && (
+                          <p className="mt-2 max-w-[68ch] text-muted-foreground">
+                            {item.description}
+                          </p>
+                        )}
+                      </div>
+          
+                      <div className="flex flex-col gap-3 lg:items-start lg:pt-1">
+                        {item.institution && (
+                          <Badge variant="outline" className="text-md">
+                            {item.institution}
+                          </Badge>
+                        )}
+                        <EntryLinks links={item.links} className="relative z-10" />
+                      </div>
+                    </div>
+                  </div>
                 ))}
-              </ul>
+              </div>
             </section>
           )}
         </div>
