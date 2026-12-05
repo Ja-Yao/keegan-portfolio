@@ -21,12 +21,15 @@ import {
 import {
   allPublications,
   dissertation,
+  formatShortAuthor,
   matchesQuery,
   otherManuscripts,
+  OWNER_NAME,
   topics,
   venueClasses,
   venues,
   venueSwatchClasses,
+  type PublicationLink,
   type VenueType,
 } from "@/lib/publications";
 import { cn } from "cn";
@@ -95,6 +98,32 @@ export const Route = createFileRoute("/publications/")({
   }),
   component: PublicationsPage,
 });
+
+function EntryLinks({
+  links,
+  className,
+}: {
+  links?: PublicationLink[];
+  className?: string;
+}) {
+  if (!links || links.length === 0) return null;
+
+  return (
+    <div className={cn("flex flex-wrap items-center gap-3", className)}>
+      {links.map((link) => (
+        <a
+          key={link.href}
+          href={link.href}
+          target="_blank"
+          rel="noreferrer"
+          className="text-xs underline underline-offset-4 text-muted-foreground hover:text-foreground"
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
+  );
+}
 
 function PublicationsPage() {
   const { theme } = useTheme();
@@ -509,6 +538,14 @@ function PublicationsPage() {
                         </span>
                       </span>
                     ))}
+                    {dissertation.alphabeticalAuthors && (
+                      <span
+                        title="Authors are ordered alphabetically by last name"
+                        className="ml-1.5 text-xs text-muted-foreground/80"
+                      >
+                        (α-β)
+                      </span>
+                    )}
                   </p>
                 )}
           
@@ -518,9 +555,7 @@ function PublicationsPage() {
                   </p>
                 )}
           
-                {dissertation.links && (
-                  <PublicationLinks p={dissertation} className="mt-3" />
-                )}
+                <EntryLinks links={dissertation.links} className="mt-3" />
               </div>
             </section>
           )}
@@ -538,7 +573,8 @@ function PublicationsPage() {
                   Other Manuscripts
                 </h2>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Preprints and drafts outside refereed proceedings or journals.
+                  Theses, preprints, and expository manuscripts outside refereed
+                  publications.
                 </p>
               </div>
           
@@ -548,7 +584,9 @@ function PublicationsPage() {
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <span className="font-medium text-foreground">{item.title}</span>
                       <span className="text-xs text-muted-foreground">
-                        {item.venueOrNote} · {item.year}
+                        {[item.venueOrNote, item.institution, item.year]
+                          .filter(Boolean)
+                          .join(" · ")}
                       </span>
                     </div>
           
@@ -585,7 +623,7 @@ function PublicationsPage() {
                       </p>
                     )}
           
-                    {item.links && <PublicationLinks p={item} className="mt-3" />}
+                    <EntryLinks links={item.links} className="mt-3" />
                   </li>
                 ))}
               </ul>
