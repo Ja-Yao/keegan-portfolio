@@ -515,6 +515,33 @@ export function matchesQuery(p: Publication, query: string): boolean {
     .includes(q);
 }
 
+export type FilterableEntry = {
+  title: string;
+  authors: string[];
+  description?: string;
+  institution?: string;
+  advisor?: string;
+  venueOrNote?: string;
+  topics?: Topic[];
+};
+
+export function matchesEntryFilters(
+  entry: FilterableEntry,
+  {
+    query,
+    topic,
+  }: {
+    query: string;
+    topic: Topic | "all";
+  }
+): boolean {
+  if (topic !== "all" && (!entry.topics || !entry.topics.includes(topic))) {
+    return false;
+  }
+
+  return matchesQuery(entry, query);
+}
+
 export function formatCitation(p: Publication): string {
   const venuePart =
     p.venueType === "workingPaper"
