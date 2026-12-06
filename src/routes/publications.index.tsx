@@ -101,28 +101,40 @@ export const Route = createFileRoute("/publications/")({
 
 function EntryLinks({
   links,
+  stacked,
   className,
 }: {
   links?: PublicationLink[];
+  stacked?: boolean;
   className?: string;
 }) {
   if (!links || links.length === 0) return null;
 
   return (
-    <div className={cn("flex flex-wrap items-center gap-2", className)}>
+    <ul
+      className={cn(
+        "flex gap-2",
+        stacked ? "flex-col" : "flex-wrap",
+        className
+      )}
+    >
       {links.map((link) => (
-        <Badge
-          key={link.href}
-          variant="outline"
-          asChild
-          className="transition-colors hover:bg-muted"
-        >
-          <a href={link.href} target="_blank" rel="noreferrer">
+        <li key={link.href}>
+          <a
+            href={link.href}
+            target="_blank"
+            rel="noreferrer"
+            className={cn(
+              buttonVariants({ variant: "outline" }),
+              stacked ? "w-full justify-start" : "h-7 gap-1.5 px-2.5 text-xs"
+            )}
+          >
             {link.label}
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
-        </Badge>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }
 
