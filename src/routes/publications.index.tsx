@@ -109,17 +109,18 @@ function EntryLinks({
   if (!links || links.length === 0) return null;
 
   return (
-    <div className={cn("flex flex-wrap items-center gap-3", className)}>
+    <div className={cn("flex flex-wrap items-center gap-2", className)}>
       {links.map((link) => (
-        <a
+        <Badge
           key={link.href}
-          href={link.href}
-          target="_blank"
-          rel="noreferrer"
-          className="text-xs underline underline-offset-4 text-muted-foreground hover:text-foreground"
+          variant="outline"
+          asChild
+          className="transition-colors hover:bg-muted"
         >
-          {link.label}
-        </a>
+          <a href={link.href} target="_blank" rel="noreferrer">
+            {link.label}
+          </a>
+        </Badge>
       ))}
     </div>
   );
@@ -559,7 +560,7 @@ function PublicationsPage() {
           
                   <div className="flex flex-col gap-3 lg:items-start lg:pt-1">
                     {dissertation.institution && (
-                      <Badge variant="outline" className="text-md">
+                      <Badge className="border-transparent bg-thesis-soft text-md text-thesis-soft-foreground">
                         {dissertation.institution}
                       </Badge>
                     )}
@@ -644,7 +645,14 @@ function PublicationsPage() {
           
                       <div className="flex flex-col gap-3 lg:items-start lg:pt-1">
                         {item.institution && (
-                          <Badge variant="outline" className="text-md">
+                          <Badge
+                            variant={item.kind === "thesis" ? "default" : "outline"}
+                            className={cn(
+                              "text-md",
+                              item.kind === "thesis" &&
+                                "border-transparent bg-thesis-soft text-thesis-soft-foreground"
+                            )}
+                          >
                             {item.institution}
                           </Badge>
                         )}
