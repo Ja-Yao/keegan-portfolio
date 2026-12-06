@@ -105,8 +105,8 @@
     --venue-working-paper-soft: oklch(0.94 0.04 145);
     --venue-working-paper-soft-foreground: oklch(0.35 0.08 145);
     --venue-working-paper-swatch: oklch(0.52 0.13 150);
-    --thesis-soft: oklch(0.835 0.165 97);
-    --thesis-soft-foreground: oklch(0.22 0.03 98);
+    --thesis-soft: oklch(0.935 0.055 96);
+    --thesis-soft-foreground: oklch(0.39 0.11 88);
     --thesis-swatch: oklch(0.8828 0.1811 94.46);
 }
 
