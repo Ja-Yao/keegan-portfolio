@@ -4,6 +4,11 @@ export const ADVISOR_NAME = "Pankaj K. Agarwal";
 
 export type VenueType = "conference" | "journal" | "workingPaper";
 
+export type PublicationLink = {
+  label: string;
+  href: string;
+};
+
 export type Publication = {
   /** URL slug, used by /publications/$publicationId. Keep it stable. */
   id: string;
@@ -304,7 +309,7 @@ export type NonPublishedWork = {
   institution?: string;
   abstract?: string;
   tags?: string[];
-  links?: PublicationLink[]; // Reuse your existing link type (pdf, arxiv, code, slides, etc.)
+  links?: PublicationLink[];
 };
 
 export type DissertationEntry = {
@@ -317,6 +322,7 @@ export type DissertationEntry = {
   advisor?: string; // e.g., "Pankaj K. Agarwal"
   description?: string;
   abstract?: string;
+  tags?: string[];
   links?: PublicationLink[];
 };
 
@@ -328,6 +334,7 @@ export const dissertation: DissertationEntry = {
   institution: "Duke University",
   advisor: ADVISOR_NAME,
   description: "Advised by Pankaj K. Agarwal.",
+  tags: ["Optimal Transport", "Approximation Algorithms"],
   links: [
     { label: "duke.edu", href: "https://dukespace.lib.duke.edu/items/d2944dbc-d56f-482d-88dc-8725bea50976" },
   ],
@@ -343,6 +350,7 @@ export const otherManuscripts: NonPublishedWork[] = [
     institution: "University of Connecticut",
     venueOrNote: "Undergraduate Honors Thesis",
     description: "Expository paper on local perturbations of manifolds with curvature lower bounds using the Ricci flow.",
+    tags: ["Other"],
   },
   {
     id: "manifolds-nonnegative-sectional-curvature",
@@ -352,6 +360,7 @@ export const otherManuscripts: NonPublishedWork[] = [
     year: 2019,
     venueOrNote: "Manuscript / Preprint",
     description: "Expository paper from the University of Chicago's Mathematics REU program on splitting theorems under nonnegative sectional curvature.",
+    tags: ["Other"],
     links: [
       { label: "math.uchicago.edu", href: "https://math.uchicago.edu/~may/REU2019/REUPapers/Yao,Keegan.pdf" },
     ],
@@ -498,44 +507,56 @@ export function getAdjacent(id: string) {
   };
 }
 
-export function matchesQuery(p: Publication, query: string): boolean {
+export type SearchableEntry = {
+  title: string;
+  authors: string[];
+  year: number;
+  description?: string;
+  abstract?: string;
+  conference?: string;
+  institution?: string;
+  advisor?: string;
+  venueOrNote?: string;
+  kind?: NonPublishedKind;
+  tags?: string[];
+};
+
+export function matchesQuery(entry: SearchableEntry, query: string): boolean {
   const q = query.trim().toLowerCase();
   if (!q) return true;
   return [
-    p.title,
-    p.description,
-    p.abstract,
-    p.conference,
-    String(p.year),
-    ...p.authors,
-    ...p.tags,
+    entry.title,
+    entry.description,
+    entry.abstract,
+    entry.conference,
+    entry.institution,
+    entry.advisor,
+    entry.venueOrNote,
+    entry.kind,
+    String(entry.year),
+    ...entry.authors,
+    ...(entry.tags ?? []),
   ]
+    .filter((v): v is string => Boolean(v))
     .join(" ")
     .toLowerCase()
     .includes(q);
 }
 
-export type FilterableEntry = {
-  title: string;
-  authors: string[];
-  description?: string;
-  institution?: string;
-  advisor?: string;
-  venueOrNote?: string;
-  topics?: Topic[];
-};
-
 export function matchesEntryFilters(
-  entry: FilterableEntry,
+  entry: SearchableEntry,
   {
     query,
-    topic,
+    selectedTopics,
   }: {
     query: string;
-    topic: Topic | "all";
+    selectedTopics: string[];
   }
 ): boolean {
-  if (topic !== "all" && (!entry.topics || !entry.topics.includes(topic))) {
+  if (
+    selectedTopics.length > 0 &&
+    (!entry.tags || !selectedTopics.every((t) => entry.tags!.includes(t)))
+  ) {
     return false;
   }
 
