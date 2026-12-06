@@ -22,6 +22,7 @@ import {
   allPublications,
   dissertation,
   formatShortAuthor,
+  matchesEntryFilters,
   matchesQuery,
   otherManuscripts,
   OWNER_NAME,
@@ -45,6 +46,7 @@ type PublicationsSearch = {
   q?: string;
   venue?: string[];
   type?: VenueType[];
+  topic?: string[];
 };
 
 export const Route = createFileRoute("/publications/")({
@@ -165,6 +167,36 @@ function PublicationsPage() {
     }
     return [...groups.entries()];
   })();
+
+  const hasVenueOrTypeFilter = selected.length > 0 || selectedTypes.length > 0;
+
+  const filteredDissertation =
+    dissertation &&
+    !hasVenueOrTypeFilter &&
+    matchesEntryFilters(dissertation, { query, selectedTopics })
+      ? dissertation
+      : null;
+
+  const filteredManuscripts = hasVenueOrTypeFilter
+    ? []
+    : otherManuscripts.filter((item) =>
+        matchesEntryFilters(item, { query, selectedTopics })
+      );
+
+  const hasAnyResults =
+    results.length > 0 ||
+    filteredDissertation !== null ||
+    filteredManuscripts.length > 0;
+
+  const totalMatchCount =
+    results.length +
+    (filteredDissertation ? 1 : 0) +
+    filteredManuscripts.length;
+
+  const hasAlphabeticalMatch =
+    results.some((p) => p.alphabeticalAuthors) ||
+    Boolean(filteredDissertation?.alphabeticalAuthors) ||
+    filteredManuscripts.some((item) => item.alphabeticalAuthors);
 
   const activeFilterCount =
     selected.length + selectedTypes.length + selectedTopics.length;
@@ -362,9 +394,9 @@ function PublicationsPage() {
         <div className="flex min-h-8 items-center justify-between text-sm text-muted-foreground">
           <div className="flex flex-wrap items-center gap-2">
             <p role="status" aria-live="polite" className="mr-1">
-              {results.length}{" "}
-              {results.length === 1 ? "publication" : "publications"}
-              {results.some((p) => p.alphabeticalAuthors) && (
+              {totalMatchCount}{" "}
+              {totalMatchCount === 1 ? "entry" : "entries"}
+              {hasAlphabeticalMatch && (
                 <span className="ml-2 text-muted-foreground/80">
                   · (α-β) indicates alphabetical author order
                 </span>
@@ -421,7 +453,7 @@ function PublicationsPage() {
           )}
         </div>
       </div>
-      {results.length === 0 ? (
+      {!hasAnyResults ? (
         <div className="py-20 text-center">
           <h2 className="text-2xl">No publications found</h2>
           <p className="mx-auto mt-2 max-w-sm text-muted-foreground">
@@ -468,7 +500,7 @@ function PublicationsPage() {
                               {index > 0 && ", "}
                               <span
                                 className={
-                                  author === "Keegan Yao"
+                                  author === OWNER_NAME
                                     ? "font-medium text-foreground"
                                     : undefined
                                 }
@@ -513,7 +545,7 @@ function PublicationsPage() {
               </ul>
             </section>
           ))}
-          {dissertation && (
+          {filteredDissertation && (
             <section
               aria-labelledby="dissertation-heading"
               className="border-t border-border py-8"
@@ -524,21 +556,21 @@ function PublicationsPage() {
               >
                 Ph.D. Dissertation
               </h2>
-          
+
               <div className="grid gap-2 md:grid-cols-[7rem_minmax(0,1fr)] md:gap-8">
                 <p className="text-2xl text-muted-foreground tabular-nums md:sticky md:top-6 md:self-start">
-                  {dissertation.year}
+                  {filteredDissertation.year}
                 </p>
-          
+
                 <div className="relative -mx-3 grid gap-3 rounded-lg px-3 py-4 transition-colors hover:bg-muted/60 lg:grid-cols-[minmax(0,1fr)_13rem] lg:gap-10">
                   <div>
                     <h3 className="text-xl leading-snug font-medium text-balance">
-                      {dissertation.title}
+                      {filteredDissertation.title}
                     </h3>
-          
-                    {dissertation.authors.length > 0 && (
+
+                    {filteredDissertation.authors.length > 0 && (
                       <p className="mt-1 text-sm text-muted-foreground">
-                        {dissertation.authors.map((author, index) => (
+                        {filteredDissertation.authors.map((author, index) => (
                           <span key={author}>
                             {index > 0 && ", "}
                             <span
@@ -552,7 +584,7 @@ function PublicationsPage() {
                             </span>
                           </span>
                         ))}
-                        {dissertation.alphabeticalAuthors && (
+                        {filteredDissertation.alphabeticalAuthors && (
                           <span
                             title="Authors are ordered alphabetically by last name"
                             className="ml-1.5 text-xs text-muted-foreground/80"
@@ -562,28 +594,31 @@ function PublicationsPage() {
                         )}
                       </p>
                     )}
-          
-                    {dissertation.description && (
+
+                    {filteredDissertation.description && (
                       <p className="mt-2 max-w-[68ch] text-muted-foreground">
-                        {dissertation.description}
+                        {filteredDissertation.description}
                       </p>
                     )}
                   </div>
-          
+
                   <div className="flex flex-col gap-3 lg:items-start lg:pt-1">
-                    {dissertation.institution && (
+                    {filteredDissertation.institution && (
                       <Badge className="border-transparent bg-thesis-soft text-md text-thesis-soft-foreground">
-                        {dissertation.institution}
+                        {filteredDissertation.institution}
                       </Badge>
                     )}
-                    <EntryLinks links={dissertation.links} className="relative z-10" />
+                    <EntryLinks
+                      links={filteredDissertation.links}
+                      className="relative z-10"
+                    />
                   </div>
                 </div>
               </div>
             </section>
           )}
-          
-          {otherManuscripts.length > 0 && (
+
+          {filteredManuscripts.length > 0 && (
             <section
               aria-labelledby="other-manuscripts-heading"
               className="border-t border-border py-8"
@@ -600,9 +635,9 @@ function PublicationsPage() {
                   publications.
                 </p>
               </div>
-          
+
               <div className="divide-y divide-border">
-                {otherManuscripts.map((item) => (
+                {filteredManuscripts.map((item) => (
                   <div
                     key={item.id}
                     className="grid gap-2 py-6 first:pt-2 last:pb-0 md:grid-cols-[7rem_minmax(0,1fr)] md:gap-8"
@@ -610,13 +645,13 @@ function PublicationsPage() {
                     <p className="text-2xl text-muted-foreground tabular-nums md:sticky md:top-6 md:self-start">
                       {item.year}
                     </p>
-          
+
                     <div className="relative -mx-3 grid gap-3 rounded-lg px-3 py-2 transition-colors hover:bg-muted/60 lg:grid-cols-[minmax(0,1fr)_13rem] lg:gap-10">
                       <div>
                         <h3 className="text-xl leading-snug font-medium text-balance">
                           {item.title}
                         </h3>
-          
+
                         {item.authors.length > 0 && (
                           <p className="mt-1 text-sm text-muted-foreground">
                             {item.authors.map((author, index) => (
@@ -643,18 +678,18 @@ function PublicationsPage() {
                             )}
                           </p>
                         )}
-          
+
                         <p className="mt-1 text-xs text-muted-foreground">
                           {item.venueOrNote}
                         </p>
-          
+
                         {item.description && (
                           <p className="mt-2 max-w-[68ch] text-muted-foreground">
                             {item.description}
                           </p>
                         )}
                       </div>
-          
+
                       <div className="flex flex-col gap-3 lg:items-start lg:pt-1">
                         {item.institution && (
                           <Badge
