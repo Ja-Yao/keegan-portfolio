@@ -432,87 +432,95 @@ function PublicationsPage() {
           </Button>
         </div>
       ) : (
-        <div className="divide-y">
-          {byYear.map(([year, items]) => (
-            <section
-              key={year}
-              aria-labelledby={`year-${year}`}
-              className="grid gap-2 py-8 md:grid-cols-[7rem_minmax(0,1fr)] md:gap-8"
-            >
-              <h2
-                id={`year-${year}`}
-                className="text-2xl text-muted-foreground tabular-nums md:sticky md:top-6 md:self-start"
+        <section aria-labelledby="publications-heading" className="pb-8">
+          <h2
+            id="publications-heading"
+            className="mb-4 text-lg font-semibold tracking-tight"
+          >
+            Conference and Journal Papers
+          </h2>
+          <div className="divide-y">
+            {byYear.map(([year, items]) => (
+              <section
+                key={year}
+                aria-labelledby={`year-${year}`}
+                className="grid gap-2 py-8 md:grid-cols-[7rem_minmax(0,1fr)] md:gap-8"
               >
-                {year}
-              </h2>
-              <ul className="flex flex-col gap-1">
-                {items.map((p) => (
-                  <li
-                    key={p.id}
-                    className="relative -mx-3 grid gap-3 rounded-lg px-3 py-4 transition-colors hover:bg-muted/60 lg:grid-cols-[minmax(0,1fr)_13rem] lg:gap-10"
-                  >
-                    <div>
-                      <h3 className="text-xl leading-snug font-medium text-balance">
-                        <Link
-                          to="/publications/$publicationId"
-                          params={{ publicationId: p.id }}
-                          className="rounded-lg outline-none after:absolute after:inset-0 after:rounded-lg focus-visible:after:ring-2 focus-visible:after:ring-ring"
-                        >
-                          {p.title}
-                        </Link>
-                      </h3>
-                      {p.authors?.length > 0 && (
-                        <p className="mt-1 text-sm text-muted-foreground">
-                          {p.authors.map((author, index) => (
-                            <span key={author}>
-                              {index > 0 && ", "}
-                              <span
-                                className={
-                                  author === "Keegan Yao"
-                                    ? "font-medium text-foreground"
-                                    : undefined
-                                }
-                              >
-                                {author}
+                <h2
+                  id={`year-${year}`}
+                  className="text-2xl text-muted-foreground tabular-nums md:sticky md:top-6 md:self-start"
+                >
+                  {year}
+                </h2>
+                <ul className="flex flex-col gap-1">
+                  {items.map((p) => (
+                    <li
+                      key={p.id}
+                      className="relative -mx-3 grid gap-3 rounded-lg px-3 py-4 transition-colors hover:bg-muted/60 lg:grid-cols-[minmax(0,1fr)_13rem] lg:gap-10"
+                    >
+                      <div>
+                        <h3 className="text-xl leading-snug font-medium text-balance">
+                          <Link
+                            to="/publications/$publicationId"
+                            params={{ publicationId: p.id }}
+                            className="rounded-lg outline-none after:absolute after:inset-0 after:rounded-lg focus-visible:after:ring-2 focus-visible:after:ring-ring"
+                          >
+                            {p.title}
+                          </Link>
+                        </h3>
+                        {p.authors?.length > 0 && (
+                          <p className="mt-1 text-sm text-muted-foreground">
+                            {p.authors.map((author, index) => (
+                              <span key={author}>
+                                {index > 0 && ", "}
+                                <span
+                                  className={
+                                    author === "Keegan Yao"
+                                      ? "font-medium text-foreground"
+                                      : undefined
+                                  }
+                                >
+                                  {author}
+                                </span>
                               </span>
-                            </span>
-                          ))}
-                          {p.alphabeticalAuthors && (
-                            <span
-                              title="Authors are ordered alphabetically by last name"
-                              className="ml-1.5 text-xs text-muted-foreground/80"
-                            >
-                              (α-β)
-                            </span>
+                            ))}
+                            {p.alphabeticalAuthors && (
+                              <span
+                                title="Authors are ordered alphabetically by last name"
+                                className="ml-1.5 text-xs text-muted-foreground/80"
+                              >
+                                (α-β)
+                              </span>
+                            )}
+                          </p>
+                        )}
+                        <p className="mt-2 line-clamp-2 max-w-[68ch] text-muted-foreground">
+                          {p.description}
+                        </p>
+                      </div>
+                      <div className="flex flex-col gap-3 lg:items-start lg:pt-1">
+                        <p className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+                          <Badge className={`${venueClasses[p.venueType]} text-md`}>
+                            {p.conference}
+                          </Badge>
+                          {p.pages && (
+                            <Badge variant="outline" className="text-md">
+                              {p.pages}
+                            </Badge>
                           )}
                         </p>
-                      )}
-                      <p className="mt-2 line-clamp-2 max-w-[68ch] text-muted-foreground">
-                        {p.description}
-                      </p>
-                    </div>
-                    <div className="flex flex-col gap-3 lg:items-start lg:pt-1">
-                      <p className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-                        <Badge className={`${venueClasses[p.venueType]} text-md`}>
-                          {p.conference}
-                        </Badge>
-                        {p.pages && (
-                          <Badge variant="outline" className="text-md">
-                            {p.pages}
-                          </Badge>
-                        )}
-                      </p>
-                      {/* relative + z-10 lifts external links above the row's stretched link */}
-                      <PublicationLinks
-                        links={p.links}
-                        className="relative z-10"
-                      />
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
+                        {/* relative + z-10 lifts external links above the row's stretched link */}
+                        <PublicationLinks
+                          links={p.links}
+                          className="relative z-10"
+                        />
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </section>
           {dissertation && (
             <section
               aria-labelledby="dissertation-heading"
