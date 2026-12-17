@@ -76,10 +76,10 @@ const raw: Publication[] = [
       "Coresets for Clustering in Wasserstein Space",
     authors: [ADVISOR_NAME, OWNER_NAME],
     alphabeticalAuthors: true,
-    venueType: "workingPaper",
+    venueType: "conference",
     href: "",
-    conference: "Under Review",
-    year: 2026,
+    conference: "ICLR",
+    year: 2027,
     description:
       "First construction of \u03B5-coresets for the (k,p)-clustering problem in Wasserstein space of size independent of the number of distributions and linear in their complexity.",
     abstract:
@@ -89,7 +89,7 @@ const raw: Publication[] = [
       `,
     bibtex: "",
     tags: ["Optimal Transport", "Clustering", "Sampling"],
-    links: [],
+    links: ["https://openreview.net/pdf?id=jn2ZqqccCF"],
   },
   {
     id: "fast-alg-cont-ot-histograms",
