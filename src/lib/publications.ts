@@ -57,8 +57,8 @@ const raw: Publication[] = [
     alphabeticalAuthors: true,
     venueType: "workingPaper",
     href: "",
-    conference: "Under Review",
-    year: 2026,
+    conference: "ICLR",
+    year: 2027,
     description:
       "Efficient approximation algorithms for the partial p-Wasserstein barycenter problem.",
     abstract:
@@ -68,7 +68,7 @@ const raw: Publication[] = [
       `,
     bibtex: "",
     tags: ["Optimal Transport", "Approximation Algorithms", "Clustering", "Outlier Robustness"],
-    links: [],
+    links: ["https://openreview.net/pdf?id=jn2ZqqccCF"],
   },
   {
     id: "wasserstein-coresets-clustering",
@@ -78,8 +78,8 @@ const raw: Publication[] = [
     alphabeticalAuthors: true,
     venueType: "conference",
     href: "",
-    conference: "ICLR",
-    year: 2027,
+    conference: "Under Review",
+    year: 2026,
     description:
       "First construction of \u03B5-coresets for the (k,p)-clustering problem in Wasserstein space of size independent of the number of distributions and linear in their complexity.",
     abstract:
@@ -89,7 +89,7 @@ const raw: Publication[] = [
       `,
     bibtex: "",
     tags: ["Optimal Transport", "Clustering", "Sampling"],
-    links: ["https://openreview.net/pdf?id=jn2ZqqccCF"],
+    links: [],
   },
   {
     id: "fast-alg-cont-ot-histograms",
