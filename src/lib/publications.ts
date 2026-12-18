@@ -221,7 +221,7 @@ const raw: Publication[] = [
     href: "https://par.nsf.gov/servlets/purl/10513306",
     conference: "SODA",
     year: 2024,
-    pages: "pp. 52080–52100",
+    pages: "pp. 4514-4529",
     description:
       "First \u03B5-approximation algorithms for semi-discrete optimal transport achieving either log\u03B5 dependence, or near-linear dependence in n, plus an improved discrete OT algorithm.",
     abstract:
@@ -258,7 +258,7 @@ const raw: Publication[] = [
     href: "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9676613",
     conference: "Trans. Inf. Theory",
     year: 2022,
-    pages: "pp. 44053–44108",
+    pages: "pp. 3144-3163",
     description:
       "Strengthening entropic uncertainty relations via quantum sampling, with applications in quantum cryptography.",
     abstract:
@@ -275,7 +275,7 @@ const raw: Publication[] = [
     href: "https://drops.dagstuhl.de/storage/00lipics/lipics-vol191-cpm2021/LIPIcs.CPM.2021.25/LIPIcs.CPM.2021.25.pdf",
     conference: "CPM",
     year: 2021,
-    pages: "pp. 4809–4826",
+    pages: "pp. 25:1-25:23",
     description:
       "Efficiently computing the completion of two trees with minimum Robinson-Foulds distance, and a near-linear time 2-approximation.",
     abstract:
