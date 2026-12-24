@@ -66,10 +66,10 @@ export function PublicationLinks({
               rel="noreferrer"
               className={cn(
                 buttonVariants({ variant: "outline" }),
-                stacked ? "w-full justify-start" : "h-7 gap-1.5 px-2.5"
+                stacked ? "w-full justify-start" : "h-8 gap-1.5 px-2.5 text-xs"
               )}
             >
-              <Icon aria-hidden="true" />
+              <Icon data-icon="inline-start" aria-hidden="true" />
               {label}
               <span className="sr-only"> (opens in a new tab)</span>
             </a>

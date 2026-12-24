@@ -7,7 +7,7 @@ import {
   BentoHeadline,
   BentoLabel,
 } from "@/components/ui/bento";
-import { publications } from "@/lib/publications";
+import { publications, venueClasses } from "@/lib/publications";
 import { socials } from "@/lib/constants";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BookOpen, Mail } from "lucide-react";
@@ -20,14 +20,14 @@ function App() {
     .sort((a, b) => a.featuredOrder! - b.featuredOrder!);
 
   return (
-    <main className="mx-auto h-fit w-full max-w-350 px-4 pt-4 pb-16 sm:px-6 sm:py-6 2xl:max-w-[1760px]">
+    <div className="w-full">
       {/*
         Desktop (6 cols) relies on grid-flow-dense auto-placement, so the DOM
         order is: name, photo, contact, papers. That resolves to
           name    (4x2) | photo (2x2)
           contact (2x2) | papers (4x2)
       */}
-      <BentoGrid className="@3xl:auto-rows-[minmax(clamp(7rem,max(14cqw,calc((100svh-10rem)/4)),22rem),auto)]">
+      <BentoGrid className="gap-4 sm:gap-5 @3xl:auto-rows-[minmax(clamp(7rem,max(14cqw,calc((100svh-8rem)/4)),22rem),auto)]">
         {/* Name */}
         <BentoCard colSpan={4} rowSpan={2} tone="pastel">
           {/* pb-[0.1em] keeps the "g" descender clear of the bio below */}
@@ -35,14 +35,14 @@ function App() {
             role="heading"
             aria-level={1}
             size="lg"
-            className="pb-[0.1em] text-[clamp(2.75rem,7.5cqw,9rem)] leading-[0.9] tracking-tighter"
+            className="pb-[0.1em] text-[clamp(2.75rem,7cqw,6rem)] leading-[0.92] tracking-tighter"
           >
             Keegan Yao
           </BentoHeadline>
-          <BentoBody className="max-w-[68ch] text-2xl">
+          <BentoBody className="max-w-[65ch] text-base leading-relaxed text-on-surface-variant sm:text-lg">
             I design simple geometric and combinatorial primitives to structure and accelerate numerical optimization. This perspective has been shaped through computational optimal transport (OT). My work today exploits OT insights for broader machine learning and data analysis challenges, powering advances in clustering over distributions, processing of dynamic and high-dimensional data, robustness to noisy data, and flow-based generative modeling.
           </BentoBody>
-          <BentoLabel className="mt-auto text-[clamp(1rem,1.6cqw,1.5rem)]">
+          <BentoLabel className="mt-auto text-sm font-semibold text-on-surface-variant sm:text-base">
             Computer Science Researcher
           </BentoLabel>
         </BentoCard>
@@ -71,18 +71,18 @@ function App() {
           title="Contact"
           icon={Mail}
         >
-          <BentoBody className="text-2xl">
+          <BentoBody className="text-base leading-relaxed text-on-primary-container/90">
             Open to research collaborations or questions about Optimal
             Transport. Please reach out via email or connect below.
           </BentoBody>
-          <ul className="mt-auto flex flex-col gap-1">
+          <ul className="mt-auto flex flex-col gap-1.5">
             {socials.map((s) => (
               <li key={s.label}>
                 <a
                   href={s.href}
-                  className="inline-flex w-full items-center gap-3 text-[clamp(1rem,1.7cqw,1.5rem)] font-medium underline-offset-4 hover:underline"
+                  className="inline-flex w-full items-center gap-3 text-base font-semibold underline-offset-4 hover:underline sm:text-lg"
                 >
-                  <span className="[&>svg]:size-[0.9em]" aria-hidden="true">
+                  <span className="[&>svg]:size-[1em]" aria-hidden="true">
                     {s.icon}
                   </span>
                   {s.label}
@@ -98,31 +98,24 @@ function App() {
           rowSpan={2}
           title="Selected work"
           icon={BookOpen}
-          className="order-1 @3xl:order-0"
         >
-          <ul className="flex flex-1 flex-col divide-y divide-foreground/10">
+          <ul className="flex flex-1 flex-col divide-y divide-outline-variant">
             {featured.map((item) => (
               <li key={item.id} className="flex flex-1">
                 <Link
                   to="/publications/$publicationId"
                   params={{ publicationId: item.id }}
-                  className="flex w-full flex-col items-start justify-center gap-2 px-4 py-3 transition-colors hover:bg-muted"
+                  className="flex w-full flex-col items-start justify-center gap-2 rounded-sm px-2 py-3 transition-colors duration-(--dur-effects-fast) ease-(--ease-spring-effects-fast) hover:bg-surface-container-high"
                 >
-                  <div className="flex w-full flex-row justify-between align-middle">
-                    <span className="line-clamp-3 leading-snug font-medium">
+                  <div className="flex w-full flex-row items-start justify-between gap-3">
+                    <span className="line-clamp-3 leading-snug font-semibold text-on-surface">
                       {item.title}
                     </span>
-                    <Badge
-                      className={
-                        item.venueType === "conference"
-                          ? "bg-(--venue-conference-soft) text-(--venue-conference-soft-foreground)"
-                          : "bg-(--venue-journal-soft) text-(--venue-journal-soft-foreground)"
-                      }
-                    >
+                    <Badge className={venueClasses[item.venueType]}>
                       {item.conference}
                     </Badge>
                   </div>
-                  <span className="line-clamp-3 text-sm leading-snug text-muted-foreground">
+                  <span className="line-clamp-3 text-sm leading-snug text-on-surface-variant">
                     {item.description}
                   </span>
                 </Link>
@@ -131,12 +124,12 @@ function App() {
           </ul>
           <Link
             to="/publications"
-            className="self-start text-sm underline-offset-4 opacity-70 hover:underline hover:opacity-100"
+            className="self-start text-sm font-medium text-primary underline underline-offset-4 transition-colors duration-(--dur-effects-fast) ease-(--ease-spring-effects-fast) hover:text-primary/80"
           >
             View all publications
           </Link>
         </BentoCard>
       </BentoGrid>
-    </main>
+    </div>
   );
 }

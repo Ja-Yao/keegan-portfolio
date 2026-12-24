@@ -1,5 +1,4 @@
 import { AuthorHoverCard } from "@/components/author-hover-card";
-import Particles from "@/components/Particles";
 import { Badge } from "@/components/ui/badge";
 import {
   BentoBody,
@@ -11,9 +10,16 @@ import {
 import { buttonVariants } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { posters, socials, talks, teaching } from "@/lib/constants";
+import { dissertation } from "@/lib/publications";
 import { cn } from "@/lib/utils";
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowDown, Download, FlaskConical, ImageIcon } from "lucide-react";
+import {
+  ArrowDown,
+  Download,
+  ExternalLink,
+  FlaskConical,
+  ImageIcon,
+} from "lucide-react";
 import type { ReactNode } from "react";
 
 export const Route = createFileRoute("/about")({
@@ -37,19 +43,19 @@ function Figure({
 }) {
   return (
     <figure className={cn("w-full", className)}>
-      <div className="relative aspect-4/3 overflow-hidden rounded-2xl border bg-muted shadow-sm ring-1 ring-foreground/5">
+      <div className="relative aspect-4/3 overflow-hidden rounded-[16px] bg-pane-supporting">
         {src ? (
           <img
             src={src}
             alt={alt}
-            className="size-full object-fill"
+            className="size-full object-cover"
             loading="lazy"
           />
         ) : (
           <div
             role="img"
             aria-label={alt}
-            className="flex size-full flex-col items-center justify-center gap-2 bg-linear-to-br from-primary/15 via-muted to-muted text-muted-foreground"
+            className="flex size-full flex-col items-center justify-center gap-2 bg-surface-container text-on-surface-variant"
           >
             <ImageIcon className="size-8" aria-hidden />
             <span className="max-w-[16rem] text-center text-sm">{alt}</span>
@@ -57,7 +63,7 @@ function Figure({
         )}
       </div>
       {caption && (
-        <figcaption className="mt-3 text-sm text-muted-foreground">
+        <figcaption className="mt-3 text-sm text-on-surface-variant">
           {caption}
         </figcaption>
       )}
@@ -87,16 +93,16 @@ function Row({
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className="mx-auto grid max-w-6xl scroll-mt-20 items-center gap-10 px-6 py-16 md:grid-cols-2 md:gap-16 md:py-24"
+      className="grid scroll-mt-20 items-center gap-8 rounded-[24px] bg-pane-primary p-6 sm:p-10 md:grid-cols-2 md:gap-12"
     >
-      <div className={cn("space-y-5", flip && "md:order-2")}>
+      <div className={cn("flex flex-col gap-5", flip && "md:order-2")}>
         <h2
           id={`${id}-title`}
-          className="text-3xl font-semibold tracking-tight sm:text-4xl"
+          className="font-heading text-3xl font-bold tracking-tight text-on-surface sm:text-4xl"
         >
           {title}
         </h2>
-        <div className="typeset max-w-prose text-[1.125rem] text-muted-foreground [&_strong]:text-foreground">
+        <div className="typeset max-w-prose text-base text-on-surface-variant sm:text-lg [&_strong]:text-on-surface">
           {children}
         </div>
       </div>
@@ -115,104 +121,106 @@ function AboutPage() {
   );
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <div id="top">
+    <div className="flex flex-col gap-5">
+      <div id="top" className="flex flex-col gap-5">
         {/* ------------------------------ Hero ------------------------------ */}
-        <section className="relative isolate overflow-hidden">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute top-0 left-1/2 -z-10 h-112 w-4xl -translate-x-1/2 rounded-full bg-primary/20 blur-3xl"
-          />
-          <div className="mx-auto max-w-4xl px-6 pt-24 pb-20 text-center sm:pt-32">
-            <h1 className="text-5xl font-bold tracking-tight text-balance sm:text-7xl">
+        <section className="rounded-[24px] bg-pane-primary p-6 sm:p-10 lg:p-12">
+          <div className="max-w-4xl">
+            <h1 className="font-heading text-4xl font-bold tracking-tight text-balance text-on-surface sm:text-6xl lg:text-7xl">
               Lifting pointwise geometry to dataset geometry
             </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-balance text-muted-foreground sm:text-xl">
+            <p className="mt-6 max-w-2xl text-lg leading-8 text-balance text-on-surface-variant sm:text-xl">
               I'm Keegan, a recent Ph.D. graduate in computer science from Duke
               University.
             </p>
 
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href="/cv.pdf"
                 className={buttonVariants({ variant: "default", size: "lg" })}
               >
-                <Download aria-hidden /> Download CV
+                <Download data-icon="inline-start" aria-hidden /> Download CV
               </a>
               <a
                 href="#phd"
-                className={buttonVariants({ size: "lg", variant: "ghost" })}
+                className={buttonVariants({ size: "lg", variant: "outline" })}
               >
-                Read my story <ArrowDown aria-hidden />
+                Read my story
+                <ArrowDown data-icon="inline-end" aria-hidden />
               </a>
             </div>
           </div>
         </section>
-        <Separator />
+
         {/* ------------------------------ Bento Grid ------------------------------ */}
         <section
           id="glance"
           aria-labelledby="glance-title"
-          className="mx-auto max-w-384 scroll-mt-20 border-x border-border px-6 py-12 md:py-16"
+          className="scroll-mt-20"
         >
           <h2
             id="glance-title"
-            className="mb-8 text-3xl font-semibold tracking-tight sm:text-4xl"
+            className="mb-4 px-1 font-heading text-2xl font-bold tracking-tight text-on-surface sm:text-3xl"
           >
             The short version
           </h2>
-          <BentoGrid>
+          <BentoGrid className="gap-4 sm:gap-5">
             {/* ── Dissertation (4 cols, 2 rows) + Education + Links stacked beside it ── */}
             <BentoCard
               title="Dissertation"
               icon={FlaskConical}
               colSpan={4}
               rowSpan={2}
-              tone="pastel"
-              className="relative overflow-hidden"
+              tone="accent"
             >
-              <BentoHeadline size="lg" className="z-10">
+              <BentoHeadline size="lg">
                 Efficient Algorithms for Optimal Transport in Geometric Settings
               </BentoHeadline>
-              <div className="h-100 w-full mask-[linear-gradient(to_right,transparent,black_15%,black_85%,transparent),linear-gradient(to_bottom,transparent,black_15%,black_85%,transparent)] mask-intersect">
-                <Particles
-                  particleColors={["#fff", "#fff", "#c86d2d"]}
-                  particleCount={2660}
-                  particleSpread={12}
-                  speed={0.025}
-                  particleBaseSize={100}
-                  glow={0.4}
-                  twinkle={0.2}
-                  moveParticlesOnHover={false}
-                  sizeRandomness={1.5}
-                  shape="circle"
-                  drift="none"
-                  driftSpeed={1}
-                  alphaParticles
-                  cameraDistance={20}
-                  disableRotation
-                  variation={6}
-                  opacity={1}
-                  clickBurst={false}
-                  intro
-                />
+              <div className="mt-auto flex flex-col gap-3">
+                <p className="text-sm font-medium text-on-primary-container/90 sm:text-base">
+                  Duke University — Advised by {dissertation.advisor} (
+                  <span className="tabular-nums">{dissertation.year}</span>)
+                </p>
+                {dissertation.links?.[0] && (
+                  <a
+                    href={dissertation.links[0].href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={cn(
+                      buttonVariants({ variant: "outline", size: "sm" }),
+                      "w-fit border-on-primary-container/40 text-on-primary-container hover:bg-on-primary-container/10"
+                    )}
+                  >
+                    Read on {dissertation.links[0].label}
+                    <ExternalLink data-icon="inline-end" aria-hidden />
+                  </a>
+                )}
               </div>
             </BentoCard>
 
             <BentoCard aria-label="Education" colSpan={2}>
               <BentoHeadline>Education</BentoHeadline>
-              <ul className="mt-auto space-y-3">
-                <li>
-                  <p className="font-semibold">PhD, Computer Science</p>
-                  <BentoBody>Duke University · 2026</BentoBody>
+              <ul className="mt-auto flex flex-col gap-3">
+                <li className="flex flex-col gap-0.5">
+                  <p className="font-semibold text-on-surface">
+                    PhD, Computer Science
+                  </p>
+                  <BentoBody className="flex items-baseline justify-between gap-2 text-on-surface-variant">
+                    <span>Duke University</span>
+                    <span className="tabular-nums">2026</span>
+                  </BentoBody>
                 </li>
-                <li>
-                  <p className="font-semibold">
+                <li className="flex flex-col gap-0.5">
+                  <p className="font-semibold text-on-surface">
                     BSc, Computer Science &amp; Mathematics
                   </p>
-                  <BentoBody>
-                    University of Connecticut · 2021, Summa Cum Laude
+                  <BentoBody className="flex items-baseline justify-between gap-2 text-on-surface-variant">
+                    <span>University of Connecticut</span>
+                    <span className="tabular-nums">2021</span>
                   </BentoBody>
+                  <span className="text-xs text-on-surface-variant">
+                    Summa Cum Laude
+                  </span>
                 </li>
               </ul>
             </BentoCard>
@@ -226,60 +234,65 @@ function AboutPage() {
                       href={social.href}
                       aria-label={social.label}
                       title={social.label}
-                      className="grid size-11 place-items-center rounded-full bg-foreground/10 transition-colors hover:bg-foreground/20 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                      className="grid size-11 place-items-center rounded-full border border-outline-variant bg-surface-container-low text-on-surface transition-colors duration-(--dur-effects-fast) ease-(--ease-spring-effects-fast) hover:bg-secondary-container hover:text-on-secondary-container focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                     >
                       {social.icon}
                     </a>
                   </li>
                 ))}
               </ul>
-              <BentoBody>Based in Burlington, VT</BentoBody>
+              <BentoBody className="text-on-surface-variant">
+                Based in Burlington, VT
+              </BentoBody>
             </BentoCard>
 
-            {/* ── Talks (2 cols, 3 rows) + Posters + Teaching + Topics ── */}
+            {/* ── Talks (3 cols, 2 rows) + Posters (3 cols, 1 row) + Teaching (3 cols, 1 row) ── */}
             <BentoCard
               aria-label="Talks"
-              colSpan={2}
-              rowSpan={3}
-              tone="accent"
-              className="@xl:row-span-2"
+              colSpan={3}
+              rowSpan={2}
+              tone="pastel"
             >
               <div className="flex flex-wrap items-baseline justify-between gap-x-2">
                 <BentoHeadline>Talks</BentoHeadline>
-                <span className="text-xs whitespace-nowrap opacity-75">
-                  8 invited &amp; conference
+                <span className="text-xs whitespace-nowrap text-on-surface-variant tabular-nums">
+                  {talks.length} invited &amp; conference
                 </span>
               </div>
               <ul className="mt-3 flex flex-1 flex-col justify-between gap-2.5">
                 {talks.map((talk) => (
                   <li
                     key={`${talk.title}-${talk.venue}`}
-                    className="border-b border-current/15 pb-2 last:border-none last:pb-0"
+                    className="border-b border-outline-variant pb-2 last:border-none last:pb-0"
                   >
-                    <p className="text-sm leading-snug">{talk.title}</p>
-                    <span className="text-xs font-semibold">{talk.venue}</span>
+                    <p className="text-sm leading-snug text-on-surface">
+                      {talk.title}
+                    </p>
+                    <span className="text-xs font-semibold text-on-surface-variant tabular-nums">
+                      {talk.venue}
+                    </span>
                   </li>
                 ))}
               </ul>
             </BentoCard>
 
-            <BentoCard aria-label="Posters" colSpan={2} rowSpan={2}>
+            <BentoCard aria-label="Posters" colSpan={3} rowSpan={1}>
               <div className="flex flex-wrap items-baseline justify-between gap-x-2">
                 <BentoHeadline>Posters</BentoHeadline>
-                <span className="text-xs whitespace-nowrap text-muted-foreground">
-                  3 presented
+                <span className="text-xs whitespace-nowrap text-on-surface-variant tabular-nums">
+                  {posters.length} presented
                 </span>
               </div>
               <ul className="mt-3 flex flex-col gap-3">
                 {posters.map((poster) => (
                   <li
                     key={`${poster.title}-${poster.venue}`}
-                    className="border-b border-border/60 pb-3 last:border-none last:pb-0"
+                    className="border-b border-outline-variant pb-3 last:border-none last:pb-0"
                   >
-                    <p className="text-sm font-medium text-pretty">
+                    <p className="text-sm font-medium text-pretty text-on-surface">
                       {poster.title}
                     </p>
-                    <span className="text-xs text-muted-foreground">
+                    <span className="text-xs text-on-surface-variant tabular-nums">
                       {poster.venue}
                     </span>
                   </li>
@@ -289,38 +302,38 @@ function AboutPage() {
 
             <BentoCard
               aria-label="Teaching Assistant"
-              colSpan={2}
-              rowSpan={2}
+              colSpan={3}
+              rowSpan={1}
               tone="muted"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <BentoHeadline>Teaching Assistant</BentoHeadline>
-                <Badge variant="outline" className="shrink-0">
+                <Badge variant="outline" className="shrink-0 tabular-nums">
                   {termCount} terms
                 </Badge>
               </div>
 
               <div className="flex flex-1 flex-col justify-evenly gap-3">
-                {teaching.map((group, _) => (
+                {teaching.map((group) => (
                   <div key={group.institution}>
                     <div className="flex items-baseline justify-between gap-2">
-                      <BentoLabel className="opacity-100">
+                      <BentoLabel className="text-on-surface">
                         {group.institution}
                       </BentoLabel>
-                      <span className="shrink-0 text-xs whitespace-nowrap text-muted-foreground">
+                      <span className="shrink-0 text-xs whitespace-nowrap text-on-surface-variant tabular-nums">
                         {group.courses.length} courses
                       </span>
                     </div>
-                    <ul className="mt-2 space-y-1.5 text-sm">
+                    <ul className="mt-2 flex flex-col gap-1.5 text-sm">
                       {group.courses.map((course) => (
                         <li
                           key={`${course.name}-${course.term}`}
                           className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5"
                         >
-                          <span className="text-muted-foreground">
+                          <span className="text-on-surface-variant">
                             {course.name}
                           </span>
-                          <span className="ml-auto shrink-0 text-xs text-muted-foreground/80 tabular-nums">
+                          <span className="ml-auto shrink-0 text-xs text-on-surface-variant tabular-nums">
                             {termsOf(course.term).join(", ")}
                           </span>
                         </li>
@@ -331,11 +344,13 @@ function AboutPage() {
               </div>
             </BentoCard>
 
-            <BentoCard aria-label="Topics and Tools" colSpan={4}>
+            <BentoCard aria-label="Topics and Tools" colSpan={6}>
               <BentoHeadline>Topics &amp; Tools</BentoHeadline>
-              <div className="mt-auto space-y-2.5">
+              <div className="mt-auto grid gap-4 sm:grid-cols-2">
                 <div className="flex flex-col gap-2">
-                  <BentoLabel>Topics</BentoLabel>
+                  <BentoLabel className="text-on-surface-variant">
+                    Topics
+                  </BentoLabel>
                   <div className="flex flex-wrap gap-1.5">
                     {[
                       "Optimal transport",
@@ -351,7 +366,9 @@ function AboutPage() {
                   </div>
                 </div>
                 <div className="flex flex-col gap-2">
-                  <BentoLabel>Tools</BentoLabel>
+                  <BentoLabel className="text-on-surface-variant">
+                    Tools
+                  </BentoLabel>
                   <div className="flex flex-wrap gap-1.5">
                     {["Python", "PyTorch"].map((t) => (
                       <Badge key={t} variant="outline">
@@ -439,15 +456,15 @@ function AboutPage() {
         {/* ------------------------------ Contact ----------------------------- */}
         <section
           id="contact"
-          className="scroll-mt-20 px-6 pt-16 pb-24 text-center"
+          className="scroll-mt-20 rounded-[24px] bg-pane-supporting p-8 sm:p-10"
         >
-          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+          <h2 className="font-heading text-3xl font-bold tracking-tight text-on-surface sm:text-4xl">
             Let's talk
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-lg text-muted-foreground">
+          <p className="mt-4 max-w-xl text-lg text-on-surface-variant">
             Open to research collaborations or questions about optimal transport, geometric algorithms and machine learning. Please reach out via email or connect below.
           </p>
-          <ul className="mt-8 flex flex-wrap justify-center gap-3">
+          <ul className="mt-8 flex flex-wrap gap-3">
             <li key={socials[0].label}>
               <a
                 href={socials[0].href}

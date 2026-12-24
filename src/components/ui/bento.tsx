@@ -25,17 +25,16 @@ import { cn } from "@/lib/utils";
 const COLUMNS = 6;
 
 const tones = {
-  /** Quiet surface, hairline ring. Use for most cards. */
-  default: "bg-card text-card-foreground ring-1 ring-foreground/10",
-  /** Filled, no ring. Alternate with default to create rhythm. */
-  muted: "bg-muted text-foreground",
-  /** Strong contrast. Use once, for the card that should be read first. */
-  inverted: "bg-muted-foreground text-background",
-  /** Brand color. */
-  accent: "bg-accent text-accent-foreground",
-  /** Pastel brand color */
-  pastel:
-    "bg-[color-mix(in_oklab,var(--primary)_10%,var(--card))] text-[color-mix(in_oklab,var(--primary)_30%,var(--foreground))]",
+  /** Quiet borderless supporting pane. Use for secondary cards. */
+  default: "bg-pane-supporting text-on-surface",
+  /** Slightly deeper tonal pane for rhythm. */
+  muted: "bg-surface-container-high text-on-surface",
+  /** High-contrast inverse surface. Use sparingly. */
+  inverted: "bg-inverse-surface text-inverse-on-surface",
+  /** Dominant hue-shifted accent container. */
+  accent: "bg-primary-container text-on-primary-container",
+  /** Brightest primary pane for hero emphasis. */
+  pastel: "bg-pane-primary text-on-surface",
 } as const;
 
 type BentoTone = keyof typeof tones;
@@ -100,8 +99,8 @@ function BentoCard({
       }
       className={cn(
         "flex min-w-0 flex-col overflow-hidden",
-        "gap-[clamp(0.75rem,2cqw,1.25rem)] p-[clamp(1.25rem,2.6cqw,1.75rem)]",
-        "rounded-[clamp(1.25rem,3cqw,1.75rem)]",
+        "gap-4 p-6 sm:p-7",
+        "rounded-[24px]",
         "@xl:col-[span_var(--bento-mid)]",
         "@3xl:col-[span_var(--bento-col)] @3xl:row-[span_var(--bento-row)]",
         tones[tone],
@@ -110,7 +109,7 @@ function BentoCard({
       {...props}
     >
       {title && (
-        <header className="flex items-center gap-2 text-sm font-medium opacity-70">
+        <header className="flex items-center gap-2 text-sm font-semibold text-current/80">
           {Icon && <Icon className="size-4 shrink-0" aria-hidden />}
           <h3 id={titleId}>{title}</h3>
         </header>
@@ -136,7 +135,7 @@ function BentoHeadline({
     <p
       data-slot="bento-headline"
       className={cn(
-        "leading-[1.1] font-semibold tracking-tight text-balance",
+        "font-heading leading-[1.08] font-bold tracking-tight text-balance",
         headlineSizes[size],
         className
       )}
@@ -150,19 +149,19 @@ function BentoLabel({ className, ...props }: ComponentProps<"p">) {
   return (
     <p
       data-slot="bento-label"
-      className={cn("text-sm font-medium opacity-70", className)}
+      className={cn("text-sm font-semibold text-current/80", className)}
       {...props}
     />
   );
 }
 
-/** Supporting copy. Inherits the card's color at reduced opacity, so it works on every tone. */
+/** Supporting copy. Inherits the card's ink color with high contrast. */
 function BentoBody({ className, ...props }: ComponentProps<"p">) {
   return (
     <p
       data-slot="bento-body"
       className={cn(
-        "text-sm leading-relaxed text-pretty opacity-70",
+        "text-sm leading-relaxed text-pretty text-current/80",
         className
       )}
       {...props}
