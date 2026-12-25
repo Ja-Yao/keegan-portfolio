@@ -26,15 +26,15 @@ const COLUMNS = 6;
 
 const tones = {
   /** Quiet borderless supporting pane. Use for secondary cards. */
-  default: "bg-pane-supporting text-on-surface",
+  default: "border border-outline-variant bg-pane-supporting text-on-surface",
   /** Slightly deeper tonal pane for rhythm. */
-  muted: "bg-surface-container-high text-on-surface",
+  muted: "border border-outline-variant bg-surface-container-high text-on-surface",
   /** High-contrast inverse surface. Use sparingly. */
   inverted: "bg-inverse-surface text-inverse-on-surface",
   /** Dominant hue-shifted accent container. */
   accent: "bg-primary-container text-on-primary-container",
   /** Brightest primary pane for hero emphasis. */
-  pastel: "bg-pane-primary text-on-surface",
+  pastel: "border border-outline-variant bg-pane-primary text-on-surface",
 } as const;
 
 type BentoTone = keyof typeof tones;
@@ -100,7 +100,7 @@ function BentoCard({
       className={cn(
         "flex min-w-0 flex-col overflow-hidden",
         "gap-4 p-6 sm:p-7",
-        "rounded-[24px]",
+        "rounded-3xl",
         "@xl:col-[span_var(--bento-mid)]",
         "@3xl:col-[span_var(--bento-col)] @3xl:row-[span_var(--bento-row)]",
         tones[tone],

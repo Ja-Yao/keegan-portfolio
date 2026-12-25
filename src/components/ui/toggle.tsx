@@ -5,14 +5,14 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
 const toggleVariants = cva(
-  "group/toggle inline-flex items-center justify-center gap-1.5 text-sm font-medium whitespace-nowrap transition-[border-radius,background-color,color] duration-(--dur-spatial-fast) ease-(--ease-spring-spatial-fast) outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/30 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
+  "group/toggle m3-motion-interactive inline-flex items-center justify-center gap-1.5 rounded-full text-sm font-medium whitespace-nowrap outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/30 active:rounded-md disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
   {
     variants: {
       variant: {
         default:
-          "rounded-sm bg-pane-primary text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface aria-pressed:rounded-full aria-pressed:bg-secondary-container aria-pressed:font-semibold aria-pressed:text-on-secondary-container",
+          "border border-outline-variant bg-pane-primary text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface aria-pressed:border-transparent aria-pressed:bg-primary-container aria-pressed:font-semibold aria-pressed:text-on-primary-container",
         outline:
-          "rounded-sm border border-outline bg-transparent text-on-surface hover:bg-surface-container-high aria-pressed:rounded-full aria-pressed:border-transparent aria-pressed:bg-secondary-container aria-pressed:font-semibold aria-pressed:text-on-secondary-container",
+          "border border-outline bg-transparent text-on-surface hover:bg-surface-container-high aria-pressed:border-transparent aria-pressed:bg-primary-container aria-pressed:font-semibold aria-pressed:text-on-primary-container",
       },
       size: {
         default:

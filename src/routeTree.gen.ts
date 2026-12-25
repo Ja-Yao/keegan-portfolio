@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as PublicationsRouteImport } from './routes/publications'
 import { Route as PublicationsIndexRouteImport } from './routes/publications.index'
 import { Route as PublicationsPublicationIdRouteImport } from './routes/publications.$publicationId'
 
@@ -24,21 +25,27 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PublicationsIndexRoute = PublicationsIndexRouteImport.update({
-  id: '/publications/',
-  path: '/publications/',
+const PublicationsRoute = PublicationsRouteImport.update({
+  id: '/publications',
+  path: '/publications',
   getParentRoute: () => rootRouteImport,
+} as any)
+const PublicationsIndexRoute = PublicationsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PublicationsRoute,
 } as any)
 const PublicationsPublicationIdRoute =
   PublicationsPublicationIdRouteImport.update({
-    id: '/publications/$publicationId',
-    path: '/publications/$publicationId',
-    getParentRoute: () => rootRouteImport,
+    id: '/$publicationId',
+    path: '/$publicationId',
+    getParentRoute: () => PublicationsRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/publications': typeof PublicationsRouteWithChildren
   '/publications/$publicationId': typeof PublicationsPublicationIdRoute
   '/publications/': typeof PublicationsIndexRoute
 }
@@ -52,18 +59,25 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/publications': typeof PublicationsRouteWithChildren
   '/publications/$publicationId': typeof PublicationsPublicationIdRoute
   '/publications/': typeof PublicationsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/publications/$publicationId' | '/publications/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/publications'
+    | '/publications/$publicationId'
+    | '/publications/'
   fileRoutesByTo: FileRoutesByTo
   to: '/' | '/about' | '/publications/$publicationId' | '/publications'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/publications'
     | '/publications/$publicationId'
     | '/publications/'
   fileRoutesById: FileRoutesById
@@ -71,8 +85,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
-  PublicationsPublicationIdRoute: typeof PublicationsPublicationIdRoute
-  PublicationsIndexRoute: typeof PublicationsIndexRoute
+  PublicationsRoute: typeof PublicationsRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -91,28 +104,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/publications': {
+      id: '/publications'
+      path: '/publications'
+      fullPath: '/publications'
+      preLoaderRoute: typeof PublicationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/publications/': {
       id: '/publications/'
-      path: '/publications'
+      path: '/'
       fullPath: '/publications/'
       preLoaderRoute: typeof PublicationsIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof PublicationsRoute
     }
     '/publications/$publicationId': {
       id: '/publications/$publicationId'
-      path: '/publications/$publicationId'
+      path: '/$publicationId'
       fullPath: '/publications/$publicationId'
       preLoaderRoute: typeof PublicationsPublicationIdRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof PublicationsRoute
     }
   }
 }
 
+interface PublicationsRouteChildren {
+  PublicationsPublicationIdRoute: typeof PublicationsPublicationIdRoute
+  PublicationsIndexRoute: typeof PublicationsIndexRoute
+}
+
+const PublicationsRouteChildren: PublicationsRouteChildren = {
+  PublicationsPublicationIdRoute: PublicationsPublicationIdRoute,
+  PublicationsIndexRoute: PublicationsIndexRoute,
+}
+
+const PublicationsRouteWithChildren = PublicationsRoute._addFileChildren(
+  PublicationsRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
-  PublicationsPublicationIdRoute: PublicationsPublicationIdRoute,
-  PublicationsIndexRoute: PublicationsIndexRoute,
+  PublicationsRoute: PublicationsRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

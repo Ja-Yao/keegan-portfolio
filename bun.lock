@@ -6,8 +6,8 @@
       "name": "keegan-portfolio",
       "dependencies": {
         "@base-ui/react": "^1.10.0",
-        "@fontsource-variable/noto-sans": "^5.3.1",
-        "@fontsource-variable/noto-serif": "^5.3.1",
+        "@fontsource-variable/google-sans-flex": "^6.0.0",
+        "@fontsource-variable/newsreader": "^6.0.0",
         "@tailwindcss/vite": "^4.3.5",
         "@tanstack/react-devtools": "latest",
         "@tanstack/react-router": "latest",
@@ -146,9 +146,9 @@
 
     "@floating-ui/utils": ["@floating-ui/utils@0.2.13", "", {}, "sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg=="],
 
-    "@fontsource-variable/noto-sans": ["@fontsource-variable/noto-sans@5.3.1", "", {}, "sha512-0gTcGz9cgdVkek5D/eg611+2tb+cksWMBU76i/FJZmBIUraTDUDJKRiyxWGneubCbOUY1aQURcNzvzMFJBvQug=="],
+    "@fontsource-variable/google-sans-flex": ["@fontsource-variable/google-sans-flex@6.0.0", "", {}, "sha512-NFyMqhy62ojEKOapAbgnHH+zPOX+1w3Ny0nxMCGjw9Vth7M6c6Kf/5KxLky+hxcGyeA/CRxkNKtTD/fYrH4Q+w=="],
 
-    "@fontsource-variable/noto-serif": ["@fontsource-variable/noto-serif@5.3.1", "", {}, "sha512-huxuz7yZHMGGKTV+DYNnjQ5u8cVUXjh69GaIvQJiPUQiCNKnA5KS5wnaYd5UPJDAwf28AgNNWAOqPq8uem5jVg=="],
+    "@fontsource-variable/newsreader": ["@fontsource-variable/newsreader@6.0.0", "", {}, "sha512-53a46pzbL3PY1V5Rnt/XktWfhitOuTCPwz/4nK8LOdGt5F+D1ttG3a9mA77YkqdTWnjiG6sYWvDFhYzJQTkVYw=="],
 
     "@humanfs/core": ["@humanfs/core@0.19.2", "", { "dependencies": { "@humanfs/types": "^0.15.0" } }, "sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA=="],
 

@@ -5,9 +5,8 @@ import {
   createRootRoute,
 } from "@tanstack/react-router";
 
-import { Header } from "@/components/header";
+import { Header } from "@/components/navigation-rail";
 import { ThemeProvider } from "@/components/theme-provider";
-import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import appCss from "../styles.css?url";
 
@@ -50,16 +49,12 @@ function RootDocument() {
       <body>
         <ThemeProvider defaultTheme="system" storageKey="theme">
           <TooltipProvider>
-            <SidebarProvider defaultOpen={false}>
+            <div className="flex min-h-dvh flex-col bg-surface m3-md:flex-row">
               <Header />
-              <SidebarInset className="min-w-0 bg-pane-shell">
-                <div className="min-w-0 flex-1 px-3 pt-2 pb-10 sm:px-4 md:py-4 md:pr-5 md:pl-2 lg:py-5 lg:pr-6">
-                  <div className="mx-auto w-full max-w-360">
-                    <Outlet />
-                  </div>
-                </div>
-              </SidebarInset>
-            </SidebarProvider>
+              <main className="min-w-0 flex-1 pb-[calc(4rem+env(safe-area-inset-bottom))] m3-md:pb-0">
+                <Outlet />
+              </main>
+            </div>
           </TooltipProvider>
         </ThemeProvider>
         <Scripts />

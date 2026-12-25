@@ -2,55 +2,39 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "./typeset.css";
-@import "@fontsource-variable/noto-sans";
-@import "@fontsource-variable/noto-serif";
+@import "@fontsource-variable/newsreader";
+@import "@fontsource-variable/google-sans-flex";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+    /* Typography & Layout */
     --font-heading: var(--font-serif);
-    --font-sans: "Noto Sans Variable", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Liberation Sans", "DejaVu Sans", "Helvetica Neue", Arial, sans-serif;
-    --font-serif: "Noto Serif Variable", Georgia, serif;
+    --font-sans: "Google Sans Flex Variable", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Liberation Sans", "DejaVu Sans", "Helvetica Neue", Arial, sans-serif;
+    --font-serif: "Newsreader Variable", Georgia, serif;
     --layout-max-width: 80rem;
-    --color-sidebar-ring: var(--sidebar-ring);
-    --color-sidebar-border: var(--sidebar-border);
-    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-    --color-sidebar-accent: var(--sidebar-accent);
-    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-    --color-sidebar-primary: var(--sidebar-primary);
-    --color-sidebar-foreground: var(--sidebar-foreground);
-    --color-sidebar: var(--sidebar);
-    --color-chart-5: var(--chart-5);
-    --color-chart-4: var(--chart-4);
-    --color-chart-3: var(--chart-3);
-    --color-chart-2: var(--chart-2);
-    --color-chart-1: var(--chart-1);
-    --color-ring: var(--ring);
-    --color-input: var(--input);
-    --color-border: var(--border);
-    --color-destructive: var(--destructive);
-    --color-on-destructive: var(--on-destructive);
-    --color-accent-foreground: var(--accent-foreground);
-    --color-accent: var(--accent);
-    --color-muted-foreground: var(--muted-foreground);
-    --color-muted: var(--muted);
-    --color-secondary-foreground: var(--secondary-foreground);
-    --color-secondary: var(--secondary);
-    --color-on-secondary: var(--on-secondary);
-    --color-secondary-container: var(--secondary-container);
-    --color-on-secondary-container: var(--on-secondary-container);
-    --color-primary-foreground: var(--primary-foreground);
-    --color-primary: var(--primary);
-    --color-on-primary: var(--on-primary);
-    --color-primary-container: var(--primary-container);
-    --color-on-primary-container: var(--on-primary-container);
-    --color-popover-foreground: var(--popover-foreground);
-    --color-popover: var(--popover);
-    --color-card-foreground: var(--card-foreground);
-    --color-card: var(--card);
-    --color-foreground: var(--foreground);
+
+    /* M3 Adaptive Breakpoints */
+    --breakpoint-m3-md: 37.5rem;
+    --breakpoint-m3-exp: 52.5rem;
+    --breakpoint-m3-lg: 75rem;
+    --breakpoint-m3-xl: 100rem;
+
+    /* Shape */
+    --radius-xs: 0.125rem;
+    --radius-sm: 0.25rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    --radius-2xl: 1.25rem;
+    --radius-3xl: 1.5rem;
+    --radius-4xl: 1.75rem;
+
+    /* Neutral Surfaces */
     --color-background: var(--background);
+    --color-foreground: var(--foreground);
     --color-surface: var(--surface);
+    --color-surface-dim: var(--surface-dim);
     --color-surface-container-lowest: var(--surface-container-lowest);
     --color-surface-container-low: var(--surface-container-low);
     --color-surface-container: var(--surface-container);
@@ -63,18 +47,71 @@
     --color-inverse-surface: var(--inverse-surface);
     --color-inverse-on-surface: var(--inverse-on-surface);
     --color-inverse-primary: var(--inverse-primary);
+
+    /* Pane Aliases */
     --color-pane-shell: var(--pane-shell);
     --color-pane-supporting: var(--pane-supporting);
     --color-pane-primary: var(--pane-primary);
     --color-pane-header: var(--pane-header);
-    --radius-xs: 0.125rem;
-    --radius-sm: 0.25rem;
-    --radius-md: 0.5rem;
-    --radius-lg: 0.75rem;
-    --radius-xl: 1rem;
-    --radius-2xl: 1.25rem;
-    --radius-3xl: 1.5rem;
-    --radius-4xl: 1.75rem;
+
+    /* Brand & Semantic Accents */
+    --color-hero-surface: var(--hero-surface);
+    --color-on-hero-surface: var(--on-hero-surface);
+    --color-primary: var(--primary);
+    --color-on-primary: var(--on-primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary-container: var(--primary-container);
+    --color-on-primary-container: var(--on-primary-container);
+
+    --color-secondary: var(--secondary);
+    --color-on-secondary: var(--on-secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary-container: var(--secondary-container);
+    --color-on-secondary-container: var(--on-secondary-container);
+
+    --color-tertiary: var(--tertiary);
+    --color-on-tertiary: var(--on-tertiary);
+    --color-tertiary-container: var(--tertiary-container);
+    --color-on-tertiary-container: var(--on-tertiary-container);
+
+    --color-destructive: var(--destructive);
+    --color-on-destructive: var(--on-destructive);
+    --color-error: var(--destructive);
+    --color-on-error: var(--on-destructive);
+    --color-error-container: var(--error-container);
+    --color-on-error-container: var(--on-error-container);
+
+    /* shadcn Component Aliases */
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    /* Sidebar */
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+
+    /* Charts */
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    /* Academic Venue & Thesis Tokens */
     --color-venue-conference-soft: var(--venue-conference-soft);
     --color-venue-conference-soft-foreground: var(--venue-conference-soft-foreground);
     --color-venue-conference-swatch: var(--venue-conference-swatch);
@@ -87,68 +124,74 @@
     --color-thesis-soft: var(--thesis-soft);
     --color-thesis-soft-foreground: var(--thesis-soft-foreground);
     --color-thesis-swatch: var(--thesis-swatch);
+
+    /* M3 Expressive Motion Curves */
+    --ease-spatial-fast: var(--spring-spatial-fast);
+    --ease-spatial-default: var(--spring-spatial-default);
+    --ease-spatial-slow: var(--spring-spatial-slow);
+    --ease-effects-fast: var(--spring-effects-fast);
+    --ease-effects-default: var(--spring-effects-default);
+    --ease-effects-slow: var(--spring-effects-slow);
 }
 
 :root {
-    --radius: 0.25rem;
-    --surface: oklch(0.978 0.005 92);
-    --surface-container-lowest: oklch(0.996 0.002 92);
-    --surface-container-low: oklch(0.962 0.006 92);
-    --surface-container: oklch(0.928 0.010 92);
-    --surface-container-high: oklch(0.906 0.011 92);
-    --surface-container-highest: oklch(0.884 0.013 92);
-    --pane-shell: var(--surface-container);
-    --pane-supporting: var(--surface-container-low);
-    --pane-primary: var(--surface-container-lowest);
-    --pane-header: var(--surface-container-low);
-    --on-surface: oklch(0.205 0.010 92);
-    --on-surface-variant: oklch(0.440 0.014 92);
-    --outline: oklch(0.575 0.014 92);
-    --outline-variant: oklch(0.855 0.012 92);
-    --primary: oklch(0.455 0.125 150);
-    --on-primary: oklch(0.985 0.005 148);
-    --primary-container: oklch(0.905 0.052 147);
-    --on-primary-container: oklch(0.245 0.062 152);
-    --secondary: oklch(0.460 0.045 148);
-    --on-secondary: oklch(0.985 0.004 148);
-    --secondary-container: oklch(0.912 0.026 146);
-    --on-secondary-container: oklch(0.255 0.036 150);
-    --destructive: oklch(0.495 0.175 25);
-    --on-destructive: oklch(0.985 0.004 25);
-    --inverse-surface: oklch(0.235 0.010 92);
-    --inverse-on-surface: oklch(0.955 0.006 92);
-    --inverse-primary: oklch(0.745 0.135 147);
+    color-scheme: light;
+    /* 1. Toned-down neutral surfaces (low-chroma warm stone-slate) */
+    --surface: oklch(0.985 0.004 140);
+    --surface-dim: oklch(0.955 0.007 135);
+    --surface-container-lowest: oklch(1.000 0 0);
+    --surface-container-low: oklch(0.972 0.006 138);
+    --surface-container: oklch(0.952 0.008 142);
+    --surface-container-high: oklch(0.928 0.011 144);
+    --surface-container-highest: oklch(0.900 0.014 146);
 
-    --background: var(--surface);
-    --foreground: var(--on-surface);
-    --card: var(--surface-container-low);
-    --card-foreground: var(--on-surface);
-    --popover: var(--surface-container-high);
-    --popover-foreground: var(--on-surface);
-    --primary-foreground: var(--on-primary);
-    --secondary-foreground: var(--on-secondary-container);
-    --muted: var(--surface-container-highest);
-    --muted-foreground: var(--on-surface-variant);
-    --accent: var(--secondary-container);
-    --accent-foreground: var(--on-secondary-container);
-    --border: var(--outline-variant);
-    --input: var(--outline);
-    --ring: var(--primary);
+    --on-surface: oklch(0.205 0.014 150);
+    --on-surface-variant: oklch(0.455 0.018 148);
+    --outline: oklch(0.675 0.016 146);
+    --outline-variant: oklch(0.880 0.011 145);
 
-    --chart-1: oklch(0.85 0.14 75);
-    --chart-2: oklch(0.72 0.18 65);
-    --chart-3: oklch(0.60 0.20 50);
-    --chart-4: oklch(0.50 0.22 40);
-    --chart-5: oklch(0.40 0.18 30);
+    --inverse-surface: oklch(0.205 0.014 150);
+    --inverse-on-surface: oklch(0.955 0.007 142);
+    --inverse-primary: oklch(0.795 0.135 145);
 
-    --sidebar: var(--pane-shell);
-    --sidebar-foreground: var(--on-surface);
-    --sidebar-primary: var(--primary);
-    --sidebar-primary-foreground: var(--on-primary);
-    --sidebar-accent: var(--secondary-container);
-    --sidebar-accent-foreground: var(--on-secondary-container);
-    --sidebar-border: var(--outline-variant);
-    --sidebar-ring: var(--primary);
+    /* 2. Warmed AI-Era Accents (leaf-mint -> kelly/emerald -> seafoam-verdigris) */
+    --primary: oklch(0.525 0.148 144);
+    --on-primary: oklch(0.990 0.005 144);
+    --primary-container: oklch(0.908 0.066 141);
+    --on-primary-container: oklch(0.240 0.085 146);
+    --hero-surface: var(--primary-container);
+    --on-hero-surface: var(--on-primary-container);
+
+    --secondary: oklch(0.455 0.102 154);
+    --on-secondary: oklch(0.990 0.004 154);
+    --secondary-container: oklch(0.916 0.032 152);
+    --on-secondary-container: oklch(0.235 0.058 156);
+
+    --tertiary: oklch(0.585 0.118 186);
+    --on-tertiary: oklch(0.990 0.004 186);
+    --tertiary-container: oklch(0.905 0.044 188);
+    --on-tertiary-container: oklch(0.240 0.075 192);
+
+    /* Gradients rotated slightly warmer while preserving the cyan-green sweep */
+    --gradient-ai-fluid: linear-gradient(
+        135deg,
+        oklch(0.755 0.115 196) 0%,
+        oklch(0.650 0.145 166) 52%,
+        oklch(0.525 0.152 143) 100%
+    );
+    --gradient-ai-glow: radial-gradient(
+        circle at 28% 22%,
+        oklch(0.785 0.120 198 / 0.68) 0%,
+        oklch(0.665 0.138 174 / 0.84) 52%,
+        oklch(0.515 0.155 142 / 1.00) 100%
+    );
+
+    /* 3. Charts & Academic Venues */
+    --chart-1: oklch(0.908 0.066 141);
+    --chart-2: oklch(0.735 0.132 145);
+    --chart-3: oklch(0.525 0.148 144);
+    --chart-4: oklch(0.625 0.122 174);
+    --chart-5: oklch(0.585 0.118 188);
 
     --venue-conference-soft: oklch(0.915 0.032 240);
     --venue-conference-soft-foreground: oklch(0.320 0.075 244);
@@ -163,45 +206,16 @@
     --thesis-soft-foreground: oklch(0.345 0.062 78);
     --thesis-swatch: oklch(0.560 0.105 82);
 
-    --ease-spring-spatial-fast: cubic-bezier(0.42, 1.67, 0.21, 0.90);
-    --ease-spring-spatial-default: cubic-bezier(0.38, 1.21, 0.22, 1.00);
-    --ease-spring-effects-fast: cubic-bezier(0.31, 0.94, 0.34, 1.00);
-    --ease-spring-effects-default: cubic-bezier(0.34, 0.80, 0.34, 1.00);
-    --ease-standard-spatial-fast: cubic-bezier(0.27, 1.06, 0.18, 1.00);
-    --dur-spatial-fast: 350ms;
-    --dur-spatial-default: 500ms;
-    --dur-effects-fast: 150ms;
-    --dur-effects-default: 200ms;
-}
-
-.dark {
-    --surface: oklch(0.185 0.008 92);
-    --surface-container-lowest: oklch(0.145 0.007 92);
-    --surface-container-low: oklch(0.195 0.009 92);
-    --surface-container: oklch(0.230 0.010 92);
-    --surface-container-high: oklch(0.268 0.011 92);
-    --surface-container-highest: oklch(0.305 0.012 92);
-    --pane-shell: var(--surface-container-lowest);
+    /* Pane & Semantic Aliases */
+    --pane-shell: var(--surface);
     --pane-supporting: var(--surface-container-low);
-    --pane-primary: var(--surface-container);
+    --pane-primary: var(--surface-container-lowest);
     --pane-header: var(--surface-container-high);
-    --on-surface: oklch(0.935 0.006 92);
-    --on-surface-variant: oklch(0.760 0.010 92);
-    --outline: oklch(0.640 0.012 92);
-    --outline-variant: oklch(0.355 0.011 92);
-    --primary: oklch(0.745 0.135 147);
-    --on-primary: oklch(0.195 0.045 152);
-    --primary-container: oklch(0.315 0.082 150);
-    --on-primary-container: oklch(0.915 0.048 146);
-    --secondary: oklch(0.775 0.042 147);
-    --on-secondary: oklch(0.205 0.028 150);
-    --secondary-container: oklch(0.305 0.034 149);
-    --on-secondary-container: oklch(0.905 0.024 146);
-    --destructive: oklch(0.735 0.145 24);
-    --on-destructive: oklch(0.195 0.060 24);
-    --inverse-surface: oklch(0.935 0.006 92);
-    --inverse-on-surface: oklch(0.205 0.010 92);
-    --inverse-primary: oklch(0.455 0.125 150);
+
+    --destructive: oklch(0.510 0.175 24);
+    --on-destructive: oklch(0.990 0.005 24);
+    --error-container: oklch(0.925 0.045 24);
+    --on-error-container: oklch(0.320 0.120 24);
 
     --background: var(--surface);
     --foreground: var(--on-surface);
@@ -219,13 +233,7 @@
     --input: var(--outline);
     --ring: var(--primary);
 
-    --chart-1: oklch(0.87 0.14 78);
-    --chart-2: oklch(0.75 0.18 65);
-    --chart-3: oklch(0.64 0.20 52);
-    --chart-4: oklch(0.53 0.21 40);
-    --chart-5: oklch(0.42 0.17 30);
-
-    --sidebar: var(--pane-shell);
+    --sidebar: var(--surface-container);
     --sidebar-foreground: var(--on-surface);
     --sidebar-primary: var(--primary);
     --sidebar-primary-foreground: var(--on-primary);
@@ -233,6 +241,63 @@
     --sidebar-accent-foreground: var(--on-secondary-container);
     --sidebar-border: var(--outline-variant);
     --sidebar-ring: var(--primary);
+
+    /* M3 Expressive Web Spring Fallbacks */
+    --spring-spatial-fast: cubic-bezier(0.42, 1.67, 0.21, 0.90);
+    --spring-spatial-default: cubic-bezier(0.38, 1.21, 0.22, 1.00);
+    --spring-spatial-slow: cubic-bezier(0.39, 1.29, 0.35, 0.98);
+    --spring-effects-fast: cubic-bezier(0.31, 0.94, 0.34, 1.00);
+    --spring-effects-default: cubic-bezier(0.34, 0.80, 0.34, 1.00);
+    --spring-effects-slow: cubic-bezier(0.34, 0.88, 0.34, 1.00);
+    --dur-spatial-fast: 350ms;
+    --dur-spatial-default: 500ms;
+    --dur-spatial-slow: 650ms;
+    --dur-effects-fast: 150ms;
+    --dur-effects-default: 200ms;
+    --dur-effects-slow: 300ms;
+}
+
+.dark {
+    color-scheme: dark;
+    --surface: oklch(0.145 0.009 148);
+    --surface-dim: oklch(0.115 0.007 148);
+    --surface-container-lowest: oklch(0.115 0.007 148);
+    --surface-container-low: oklch(0.175 0.011 146);
+    --surface-container: oklch(0.205 0.012 145);
+    --surface-container-high: oklch(0.245 0.014 144);
+    --surface-container-highest: oklch(0.290 0.016 143);
+
+    --on-surface: oklch(0.935 0.007 144);
+    --on-surface-variant: oklch(0.720 0.014 145);
+    --outline: oklch(0.535 0.016 145);
+    --outline-variant: oklch(0.285 0.014 146);
+
+    --inverse-surface: oklch(0.935 0.007 144);
+    --inverse-on-surface: oklch(0.180 0.011 148);
+    --inverse-primary: oklch(0.525 0.148 144);
+
+    --primary: oklch(0.795 0.135 145);
+    --on-primary: oklch(0.155 0.064 145);
+    --primary-container: oklch(0.295 0.095 146);
+    --on-primary-container: oklch(0.912 0.058 141);
+    --hero-surface: oklch(0.185 0.022 146);
+    --on-hero-surface: var(--on-surface);
+
+    --secondary: oklch(0.750 0.088 158);
+    --on-secondary: oklch(0.165 0.050 158);
+    --secondary-container: oklch(0.285 0.066 158);
+    --on-secondary-container: oklch(0.908 0.038 156);
+
+    --tertiary: oklch(0.780 0.102 188);
+    --on-tertiary: oklch(0.165 0.056 192);
+    --tertiary-container: oklch(0.298 0.076 190);
+    --on-tertiary-container: oklch(0.908 0.040 186);
+
+    --chart-1: oklch(0.885 0.068 141);
+    --chart-2: oklch(0.795 0.135 145);
+    --chart-3: oklch(0.695 0.118 164);
+    --chart-4: oklch(0.745 0.105 179);
+    --chart-5: oklch(0.780 0.102 188);
 
     --venue-conference-soft: oklch(0.295 0.060 242);
     --venue-conference-soft-foreground: oklch(0.895 0.048 238);
@@ -246,40 +311,123 @@
     --thesis-soft: oklch(0.310 0.052 84);
     --thesis-soft-foreground: oklch(0.905 0.055 86);
     --thesis-swatch: oklch(0.785 0.115 84);
+
+    /* Pane & Semantic Aliases */
+    --pane-shell: var(--surface);
+    --pane-supporting: var(--surface-container-low);
+    --pane-primary: var(--surface-container);
+    --pane-header: var(--surface-container-high);
+
+    --destructive: oklch(0.735 0.145 24);
+    --on-destructive: oklch(0.195 0.060 24);
+    --error-container: oklch(0.310 0.090 24);
+    --on-error-container: oklch(0.920 0.045 24);
+
+    --background: var(--surface);
+    --foreground: var(--on-surface);
+    --card: var(--surface-container-low);
+    --card-foreground: var(--on-surface);
+    --popover: var(--surface-container-high);
+    --popover-foreground: var(--on-surface);
+    --primary-foreground: var(--on-primary);
+    --secondary-foreground: var(--on-secondary-container);
+    --muted: var(--surface-container-highest);
+    --muted-foreground: var(--on-surface-variant);
+    --accent: var(--secondary-container);
+    --accent-foreground: var(--on-secondary-container);
+    --border: var(--outline-variant);
+    --input: var(--outline);
+    --ring: var(--primary);
+
+    --sidebar: var(--surface-container);
+    --sidebar-foreground: var(--on-surface);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--on-primary);
+    --sidebar-accent: var(--secondary-container);
+    --sidebar-accent-foreground: var(--on-secondary-container);
+    --sidebar-border: var(--outline-variant);
+    --sidebar-ring: var(--primary);
+}
+
+@utility m3-motion-interactive {
+    transition:
+        border-radius var(--dur-spatial-fast) var(--spring-spatial-fast),
+        transform var(--dur-spatial-fast) var(--spring-spatial-fast),
+        background-color var(--dur-effects-fast) var(--spring-effects-fast),
+        color var(--dur-effects-fast) var(--spring-effects-fast),
+        border-color var(--dur-effects-fast) var(--spring-effects-fast),
+        opacity var(--dur-effects-fast) var(--spring-effects-fast);
+}
+
+@utility m3-motion-popover {
+    transition:
+        transform var(--dur-spatial-fast) var(--spring-spatial-fast),
+        opacity var(--dur-effects-fast) var(--spring-effects-fast);
+}
+
+@utility m3-motion-sheet {
+    transition:
+        transform var(--dur-spatial-default) var(--spring-spatial-default),
+        opacity var(--dur-effects-default) var(--spring-effects-default);
+}
+
+@utility m3-motion-collapsible {
+    transition:
+        height var(--dur-spatial-default) var(--spring-spatial-default),
+        opacity var(--dur-effects-default) var(--spring-effects-default);
+}
+
+@utility m3-motion-sidebar {
+    transition:
+        width var(--dur-spatial-default) var(--spring-spatial-default),
+        left var(--dur-spatial-default) var(--spring-spatial-default),
+        right var(--dur-spatial-default) var(--spring-spatial-default);
 }
 
 .typeset-docs {
-  --typeset-font-body: var(--font-sans);
-  --typeset-font-heading: var(--font-serif);
-  --typeset-size: 16px;
-  --typeset-leading: 1.75;
-  --typeset-flow: 1.25em;
+    --typeset-font-body: var(--font-sans);
+    --typeset-font-heading: var(--font-serif);
+    --typeset-size: 16px;
+    --typeset-leading: 1.75;
+    --typeset-flow: 1.25em;
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-pane-shell text-on-surface antialiased;
-  }
-  button:not(:disabled), [role="button"]:not(:disabled) {
-    cursor: pointer;
-  }
-  html {
-    @apply font-sans;
-  }
-  @media (prefers-reduced-motion: no-preference) {
+    * {
+        @apply border-border outline-ring/50;
+    }
+    body {
+        @apply bg-surface text-on-surface antialiased;
+    }
+    button:not(:disabled),
+    [role="button"]:not(:disabled) {
+        cursor: pointer;
+    }
     html {
-      scroll-behavior: smooth;
+        @apply font-sans;
     }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
+    @media (prefers-reduced-motion: no-preference) {
+        html {
+            scroll-behavior: smooth;
+        }
     }
-  }
+    @media (prefers-reduced-motion: reduce) {
+        :root {
+            --spring-spatial-fast: linear;
+            --spring-spatial-default: linear;
+            --spring-spatial-slow: linear;
+            --spring-effects-fast: linear;
+            --spring-effects-default: linear;
+            --spring-effects-slow: linear;
+            --dur-spatial-fast: 0.01ms;
+            --dur-spatial-default: 0.01ms;
+            --dur-spatial-slow: 0.01ms;
+            --dur-effects-fast: 120ms;
+            --dur-effects-default: 150ms;
+            --dur-effects-slow: 180ms;
+        }
+        html {
+            scroll-behavior: auto !important;
+        }
+    }
 }

@@ -4,7 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 
 const badgeVariants = cva(
-  "group/badge inline-flex h-6 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-sm border border-transparent px-2 py-0.5 text-xs font-semibold whitespace-nowrap tabular-nums transition-colors duration-(--dur-effects-fast) ease-(--ease-spring-effects-fast) focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-destructive aria-invalid:ring-destructive/20 [&>svg]:pointer-events-none [&>svg]:size-3!",
+  "group/badge inline-flex h-6 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border border-transparent px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap tabular-nums transition-colors duration-(--dur-effects-fast) ease-effects-fast focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 aria-invalid:border-destructive aria-invalid:ring-destructive/20 [&>svg]:pointer-events-none [&>svg]:size-3!",
   {
     variants: {
       variant: {
@@ -12,9 +12,9 @@ const badgeVariants = cva(
         secondary:
           "bg-secondary-container text-on-secondary-container [a]:hover:bg-surface-container-highest",
         tertiary:
-          "bg-primary-container text-on-primary-container [a]:hover:bg-primary-container/80",
+          "bg-tertiary-container text-on-tertiary-container [a]:hover:bg-tertiary-container/80",
         destructive:
-          "bg-destructive/15 text-destructive focus-visible:ring-destructive/20 [a]:hover:bg-destructive/25",
+          "bg-error-container text-on-error-container focus-visible:ring-destructive/20 [a]:hover:bg-error-container/85",
         outline:
           "border-outline text-on-surface [a]:hover:bg-surface-container-high",
         ghost:

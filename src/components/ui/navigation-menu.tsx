@@ -56,7 +56,7 @@ function NavigationMenuItem({
 }
 
 const navigationMenuTriggerStyle = cva(
-  "group/navigation-menu-trigger inline-flex h-9 w-max items-center justify-center rounded-sm px-3 py-1.5 text-sm font-medium text-on-surface-variant transition-[background-color,color,border-radius] duration-(--dur-effects-fast) ease-(--ease-spring-effects-fast) outline-none hover:bg-surface-container-high hover:text-on-surface focus:bg-surface-container-high focus-visible:ring-3 focus-visible:ring-ring/30 focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 data-popup-open:bg-surface-container-high data-popup-open:text-on-surface data-open:bg-surface-container-high data-open:text-on-surface"
+  "group/navigation-menu-trigger m3-motion-interactive inline-flex h-9 w-max items-center justify-center rounded-full px-3 py-1.5 text-sm font-medium text-on-surface-variant outline-none hover:bg-surface-container-high hover:text-on-surface focus:bg-surface-container-high focus-visible:ring-3 focus-visible:ring-ring/30 focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 data-popup-open:bg-surface-container-high data-popup-open:text-on-surface data-open:bg-surface-container-high data-open:text-on-surface"
 );
 
 function NavigationMenuTrigger({
@@ -72,7 +72,7 @@ function NavigationMenuTrigger({
     >
       {children}{" "}
       <ChevronDownIcon
-        className="relative top-px ml-1 size-3 transition-transform duration-(--dur-spatial-fast) ease-(--ease-standard-spatial-fast) group-data-popup-open/navigation-menu-trigger:rotate-180 group-data-open/navigation-menu-trigger:rotate-180"
+        className="relative top-px ml-1 size-3 transition-transform duration-(--dur-spatial-fast) ease-spatial-fast group-data-popup-open/navigation-menu-trigger:rotate-180 group-data-open/navigation-menu-trigger:rotate-180"
         aria-hidden="true"
       />
     </NavigationMenuPrimitive.Trigger>
@@ -87,7 +87,7 @@ function NavigationMenuContent({
     <NavigationMenuPrimitive.Content
       data-slot="navigation-menu-content"
       className={cn(
-        "data-ending-style:data-activation-direction=left:translate-x-[50%] data-ending-style:data-activation-direction=right:translate-x-[-50%] data-starting-style:data-activation-direction=left:translate-x-[-50%] data-starting-style:data-activation-direction=right:translate-x-[50%] h-full w-auto p-1.5 transition-[opacity,transform,translate] duration-(--dur-spatial-fast) ease-(--ease-spring-spatial-default) group-data-[viewport=false]/navigation-menu:rounded-md group-data-[viewport=false]/navigation-menu:border group-data-[viewport=false]/navigation-menu:border-outline-variant group-data-[viewport=false]/navigation-menu:bg-surface-container-high group-data-[viewport=false]/navigation-menu:text-on-surface group-data-[viewport=false]/navigation-menu:duration-300 data-ending-style:opacity-0 data-starting-style:opacity-0 data-[motion=from-end]:slide-in-from-right-52 data-[motion=from-start]:slide-in-from-left-52 data-[motion=to-end]:slide-out-to-right-52 data-[motion=to-start]:slide-out-to-left-52 data-[motion^=from-]:animate-in data-[motion^=from-]:fade-in data-[motion^=to-]:animate-out data-[motion^=to-]:fade-out **:data-[slot=navigation-menu-link]:focus:ring-0 **:data-[slot=navigation-menu-link]:focus:outline-none group-data-[viewport=false]/navigation-menu:data-open:animate-in group-data-[viewport=false]/navigation-menu:data-open:fade-in-0 group-data-[viewport=false]/navigation-menu:data-open:zoom-in-95 group-data-[viewport=false]/navigation-menu:data-closed:animate-out group-data-[viewport=false]/navigation-menu:data-closed:fade-out-0 group-data-[viewport=false]/navigation-menu:data-closed:zoom-out-95",
+        "m3-motion-popover h-full w-auto p-1.5 group-data-[viewport=false]/navigation-menu:rounded-xl group-data-[viewport=false]/navigation-menu:border group-data-[viewport=false]/navigation-menu:border-outline-variant group-data-[viewport=false]/navigation-menu:bg-surface-container-high group-data-[viewport=false]/navigation-menu:text-on-surface data-ending-style:opacity-0 data-starting-style:opacity-0 **:data-[slot=navigation-menu-link]:focus:ring-0 **:data-[slot=navigation-menu-link]:focus:outline-none",
         className
       )}
       {...props}
@@ -116,7 +116,7 @@ function NavigationMenuPositioner({
         )}
         {...props}
       >
-        <NavigationMenuPrimitive.Popup className="data-[ending-style]:easing-[ease] xs:w-(--popup-width) relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) rounded-md border border-outline-variant bg-surface-container-high text-on-surface transition-[opacity,transform,width,height,scale,translate] duration-(--dur-spatial-fast) ease-(--ease-spring-spatial-default) outline-none data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:scale-95 data-starting-style:opacity-0">
+        <NavigationMenuPrimitive.Popup className="xs:w-(--popup-width) m3-motion-popover relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) rounded-xl border border-outline-variant bg-surface-container-high text-on-surface outline-none data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0">
           <NavigationMenuPrimitive.Viewport className="relative size-full overflow-hidden" />
         </NavigationMenuPrimitive.Popup>
       </NavigationMenuPrimitive.Positioner>
@@ -132,7 +132,7 @@ function NavigationMenuLink({
     <NavigationMenuPrimitive.Link
       data-slot="navigation-menu-link"
       className={cn(
-        "flex items-center gap-2 rounded-sm px-3 py-1.5 text-sm font-medium transition-[background-color,color,border-radius] duration-(--dur-effects-fast) ease-(--ease-spring-effects-fast) outline-none hover:bg-surface-container-high focus:bg-surface-container-high focus-visible:ring-3 focus-visible:ring-ring/30 focus-visible:outline-1 in-data-[slot=navigation-menu-content]:w-full in-data-[slot=navigation-menu-content]:rounded-sm in-data-[slot=navigation-menu-content]:p-2 in-data-[slot=navigation-menu-content]:font-normal [&_svg:not([class*='size-'])]:size-4",
+        "m3-motion-interactive flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium outline-none hover:bg-surface-container-high focus:bg-surface-container-high focus-visible:ring-3 focus-visible:ring-ring/30 focus-visible:outline-1 in-data-[slot=navigation-menu-content]:w-full in-data-[slot=navigation-menu-content]:rounded-lg in-data-[slot=navigation-menu-content]:p-2 in-data-[slot=navigation-menu-content]:font-normal [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
