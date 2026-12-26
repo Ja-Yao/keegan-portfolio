@@ -26,6 +26,8 @@ export function AuthorHoverCard({
   return (
     <HoverCard>
       <HoverCardTrigger
+        delay={150}
+        closeDelay={150}
         render={
           <a
             href={link}

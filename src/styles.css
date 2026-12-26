@@ -31,6 +31,7 @@
     --radius-4xl: 1.75rem;
 
     /* Neutral Surfaces */
+    --color-scrim: var(--scrim);
     --color-background: var(--background);
     --color-foreground: var(--foreground);
     --color-surface: var(--surface);
@@ -147,15 +148,16 @@
 
     --on-surface: oklch(0.205 0.014 150);
     --on-surface-variant: oklch(0.455 0.018 148);
-    --outline: oklch(0.675 0.016 146);
+    --outline: oklch(0.580 0.016 146);
     --outline-variant: oklch(0.880 0.011 145);
+    --scrim: oklch(0 0 0);
 
     --inverse-surface: oklch(0.205 0.014 150);
     --inverse-on-surface: oklch(0.955 0.007 142);
     --inverse-primary: oklch(0.795 0.135 145);
 
     /* 2. Warmed AI-Era Accents (leaf-mint -> kelly/emerald -> seafoam-verdigris) */
-    --primary: oklch(0.525 0.148 144);
+    --primary: oklch(0.495 0.148 144);
     --on-primary: oklch(0.990 0.005 144);
     --primary-container: oklch(0.908 0.066 141);
     --on-primary-container: oklch(0.240 0.085 146);
@@ -210,7 +212,7 @@
     --pane-shell: var(--surface);
     --pane-supporting: var(--surface-container-low);
     --pane-primary: var(--surface-container-lowest);
-    --pane-header: var(--surface-container-high);
+    --pane-header: var(--surface-container);
 
     --destructive: oklch(0.510 0.175 24);
     --on-destructive: oklch(0.990 0.005 24);
@@ -280,7 +282,7 @@
     --on-primary: oklch(0.155 0.064 145);
     --primary-container: oklch(0.295 0.095 146);
     --on-primary-container: oklch(0.912 0.058 141);
-    --hero-surface: oklch(0.185 0.022 146);
+    --hero-surface: oklch(0.200 0.036 146);
     --on-hero-surface: var(--on-surface);
 
     --secondary: oklch(0.750 0.088 158);
@@ -315,7 +317,7 @@
     /* Pane & Semantic Aliases */
     --pane-shell: var(--surface);
     --pane-supporting: var(--surface-container-low);
-    --pane-primary: var(--surface-container);
+    --pane-primary: oklch(0.220 0.012 145);
     --pane-header: var(--surface-container-high);
 
     --destructive: oklch(0.735 0.145 24);
@@ -373,7 +375,7 @@
 
 @utility m3-motion-collapsible {
     transition:
-        height var(--dur-spatial-default) var(--spring-spatial-default),
+        height var(--dur-effects-slow) var(--spring-effects-default),
         opacity var(--dur-effects-default) var(--spring-effects-default);
 }
 
@@ -405,6 +407,13 @@
     }
     html {
         @apply font-sans;
+        color-scheme: light dark;
+        scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+    }
+    @media (min-width: 37.5rem) {
+        html {
+            scroll-padding-bottom: 0;
+        }
     }
     @media (prefers-reduced-motion: no-preference) {
         html {

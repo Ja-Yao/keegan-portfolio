@@ -175,7 +175,7 @@ const raw: Publication[] = [
     year: 2025,
     pages: "pp. 4809–4826",
     description:
-      "First near-linear time (1+\u03B5)-approximation algorithm for the 'average' of multiple distributions.",
+      "First near-linear time (1+\u03B5)-approximation algorithm for the \u2018average\u2019 of multiple distributions.",
     abstract:
       `Given a set of probability distributions, the Wasserstein barycenter problem asks to compute a distribution that minimizes the average Wasserstein distance, or optimal transport cost, from all the input distributions. Wasserstein barycenters preserve common geometric features of the input distributions, making them useful in machine learning and data analytics tasks.
       
@@ -221,25 +221,25 @@ const raw: Publication[] = [
     href: "https://par.nsf.gov/servlets/purl/10513306",
     conference: "SODA",
     year: 2024,
-    pages: "pp. 4514-4529",
+    pages: "pp. 4514–4529",
     description:
       "First \u03B5-approximation algorithms for semi-discrete optimal transport achieving either log\u03B5 dependence, or near-linear dependence in n, plus an improved discrete OT algorithm.",
     abstract:
       `Given a $d$-dimensional continuous (resp. discrete) probability distribution $\\mu$ and a discrete distribution $\\nu$, the semi-discrete (resp. discrete) optimal transport (OT) problem asks for computing a minimum-cost plan to transport mass from $\\mu$ to $\\nu$. We assume $n$ to be the number of points in the support of the discrete distributions. In this paper, we present three approximation algorithms for the OT problem with strong provable guarantees.  
       
-      $\\textbf{(i) Additive approximation for semi-discrete OT:}$ For any parameter $\\varepsilon > 0$, we present an algorithm that computes a semi-discrete transport plan $\\tilde{\\tau}$ with cost
+      **(i) Additive approximation for semi-discrete OT:** For any parameter $\\varepsilon > 0$, we present an algorithm that computes a semi-discrete transport plan $\\tilde{\\tau}$ with cost
       
       $w(\\tilde{\\tau}) \\leq w(\\tau^*) + \\varepsilon$
       
       in $n^{O(d)} \\log \\frac{\\mathrm{D}}{\\varepsilon}$ time. Here, $\\tau^*$ is the optimal transport plan, $\\mathrm{D}$ is the diameter of the supports of $\\mu$ and $\\nu$, and we assume we have access to an oracle that outputs the mass of $\\mu$ inside a constant-complexity region in $O(1)$ time. Our algorithm works for several ground distances, including the $L_p$-norm and the squared-Euclidean distance.  
       
-      $\\textbf{(ii) Relative approximation for semi-discrete OT:}$ For any parameter $\\varepsilon > 0$, we present an algorithm that computes a semi-discrete transport plan $\\tilde{\\tau}$ with cost
+      **(ii) Relative approximation for semi-discrete OT:** For any parameter $\\varepsilon > 0$, we present an algorithm that computes a semi-discrete transport plan $\\tilde{\\tau}$ with cost
       
       $w(\\tilde{\\tau}) \\leq (1+\\varepsilon)w(\\tau^*)$
       
       in $n\\log(n)\\cdot(\\varepsilon^{-1}\\log\\log n)^{O(d)}$ expected time. Here, $\\tau^*$ is the optimal transport plan, and we assume we have access to an oracle that outputs the mass of $\\mu$ inside an orthogonal box in $O(1)$ time. The ground distance is any $L_p$-norm.  
       
-      $\\textbf{(iii) Relative approximation for discrete OT:}$ For any parameter $\\varepsilon > 0$, we present a Monte Carlo algorithm that computes a transport plan $\\tilde{\\tau}$ with expected cost
+      **(iii) Relative approximation for discrete OT:** For any parameter $\\varepsilon > 0$, we present a Monte Carlo algorithm that computes a transport plan $\\tilde{\\tau}$ with expected cost
       
       $w(\\tilde{\\tau}) \\leq (1+\\varepsilon)w(\\tau^*)$
       
@@ -258,7 +258,7 @@ const raw: Publication[] = [
     href: "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9676613",
     conference: "Trans. Inf. Theory",
     year: 2022,
-    pages: "pp. 3144-3163",
+    pages: "pp. 3144–3163",
     description:
       "Strengthening entropic uncertainty relations via quantum sampling, with applications in quantum cryptography.",
     abstract:
@@ -275,7 +275,7 @@ const raw: Publication[] = [
     href: "https://drops.dagstuhl.de/storage/00lipics/lipics-vol191-cpm2021/LIPIcs.CPM.2021.25/LIPIcs.CPM.2021.25.pdf",
     conference: "CPM",
     year: 2021,
-    pages: "pp. 25:1-25:23",
+    pages: "pp. 25:1–25:23",
     description:
       "Efficiently computing the completion of two trees with minimum Robinson-Foulds distance, and a near-linear time 2-approximation.",
     abstract:
@@ -359,7 +359,7 @@ export const otherManuscripts: NonPublishedWork[] = [
     authors: [OWNER_NAME],
     year: 2019,
     venueOrNote: "Manuscript / Preprint",
-    description: "Expository paper from the University of Chicago's Mathematics REU program on splitting theorems under nonnegative sectional curvature.",
+    description: "Expository paper from the University of Chicago’s Mathematics REU program on splitting theorems under nonnegative sectional curvature.",
     tags: ["Other"],
     links: [
       { label: "math.uchicago.edu", href: "https://math.uchicago.edu/~may/REU2019/REUPapers/Yao,Keegan.pdf" },

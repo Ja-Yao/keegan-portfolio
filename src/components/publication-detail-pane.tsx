@@ -1,4 +1,8 @@
-import { Authors, PublicationLinks } from "@/components/publication-parts";
+import {
+  Authors,
+  PublicationLinks,
+  VenueTag,
+} from "@/components/publication-parts";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
@@ -12,7 +16,6 @@ import {
   formatCitation,
   formatVenueFullName,
   getBibtex,
-  venueClasses,
 } from "@/lib/publications";
 import { cn } from "@/lib/utils";
 import { Link } from "@tanstack/react-router";
@@ -33,7 +36,7 @@ import remarkMath from "remark-math";
 function Abstract({ content }: { content: string }) {
   const text = content.replace(/^[ \t]+/gm, "").trim();
   return (
-    <div className="typeset mt-3 w-full text-base leading-relaxed sm:text-[1.0625rem]">
+    <div className="typeset mt-3 w-full max-w-[60ch] text-base leading-relaxed m3-md:text-[1.0625rem]">
       <Markdown remarkPlugins={[remarkMath]} rehypePlugins={[rehypeKatex]}>
         {text}
       </Markdown>
@@ -76,13 +79,13 @@ export function PublicationDetailPane({
   return (
     <article className="relative flex min-h-full min-w-0 flex-col">
       {/* Tinted Top Header Band */}
-      <header className="bg-pane-header px-6 py-6 sm:px-8 sm:py-8">
+      <header className="border-b border-outline-variant/60 bg-pane-header px-5 py-6 m3-md:px-8 m3-md:py-8">
         {showMobileBack && (
           <Link
             to="/publications"
             className={cn(
-              buttonVariants({ variant: "ghost", size: "sm" }),
-              "mb-4 -ml-2 lg:hidden"
+              buttonVariants({ variant: "ghost", size: "default" }),
+              "mb-3 -ml-3 m3-exp:hidden"
             )}
           >
             <ArrowLeft data-icon="inline-start" aria-hidden="true" />
@@ -91,9 +94,11 @@ export function PublicationDetailPane({
         )}
 
         <div className="flex flex-wrap items-center gap-2">
-          <Badge className={cn(venueClasses[p.venueType], "tabular-nums")}>
-            {p.conference} {p.year}
-          </Badge>
+          <VenueTag
+            venueType={p.venueType}
+            label={`${p.conference} ${p.year}`}
+            className="tabular-nums"
+          />
           {p.pages && (
             <Badge variant="outline" className="tabular-nums">
               {p.pages}
@@ -101,10 +106,10 @@ export function PublicationDetailPane({
           )}
         </div>
 
-        <h1 className="mt-4 font-heading text-2xl leading-tight font-bold tracking-tight text-balance text-on-surface sm:text-3xl lg:text-4xl">
+        <h1 className="mt-4 font-heading text-2xl leading-tight font-medium tracking-tight text-balance text-on-surface m3-md:text-3xl m3-exp:text-4xl">
           {p.title}
         </h1>
-        <p className="mt-3 text-sm sm:text-base">
+        <p className="mt-3 text-sm m3-md:text-base">
           <Authors authors={p.authors} />
           {p.alphabeticalAuthors && (
             <span
@@ -115,7 +120,7 @@ export function PublicationDetailPane({
             </span>
           )}
         </p>
-        <p className="mt-3 max-w-[65ch] text-sm leading-relaxed text-pretty text-on-surface-variant sm:text-base">
+        <p className="mt-3 max-w-[60ch] text-sm leading-relaxed text-pretty text-on-surface-variant m3-md:text-base">
           {p.description}
         </p>
 
@@ -154,9 +159,9 @@ export function PublicationDetailPane({
 
           <CollapsibleContent>
             <div className="pt-5 pb-1">
-              <div className="max-w-3xl rounded-[16px] bg-pane-primary p-4">
+              <div className="max-w-3xl rounded-lg border border-outline-variant bg-pane-primary p-4">
                 <div className="mb-2 flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-on-surface-variant">
+                  <span className="text-xs font-medium text-on-surface-variant">
                     BibTeX
                   </span>
                   <Button
@@ -178,11 +183,11 @@ export function PublicationDetailPane({
       </header>
 
       {/* Main Content Body */}
-      <div className="flex flex-1 flex-col gap-8 px-6 py-7 sm:px-8 sm:py-8">
+      <div className="flex flex-1 flex-col gap-8 px-5 py-7 m3-md:px-8 m3-md:py-8">
         <section aria-labelledby="abstract-heading">
           <h2
             id="abstract-heading"
-            className="font-heading text-xl font-bold tracking-tight text-on-surface"
+            className="font-heading text-xl font-medium tracking-tight text-on-surface"
           >
             Abstract
           </h2>
@@ -193,12 +198,12 @@ export function PublicationDetailPane({
 
         <section
           aria-labelledby="details-heading"
-          className="grid gap-8 md:grid-cols-2"
+          className="grid gap-8 m3-md:grid-cols-2"
         >
           <div>
             <h2
               id="details-heading"
-              className="mb-3 font-heading text-base font-bold tracking-tight text-on-surface"
+              className="mb-3 font-heading text-base font-medium tracking-tight text-on-surface"
             >
               Details
             </h2>
@@ -221,7 +226,7 @@ export function PublicationDetailPane({
           <div className="flex flex-col gap-4">
             {p.tags.length > 0 && (
               <div>
-                <h3 className="mb-2 text-xs font-semibold text-on-surface-variant">
+                <h3 className="mb-2 text-xs font-medium text-on-surface-variant">
                   Topics
                 </h3>
                 <div className="flex flex-wrap gap-1.5">
@@ -235,7 +240,7 @@ export function PublicationDetailPane({
             )}
             {p.links.length > 0 && (
               <div>
-                <h3 className="mb-2 text-xs font-semibold text-on-surface-variant">
+                <h3 className="mb-2 text-xs font-medium text-on-surface-variant">
                   Resources
                 </h3>
                 <PublicationLinks links={p.links} />
@@ -249,7 +254,7 @@ export function PublicationDetailPane({
             <Separator className="mt-auto" />
             <nav
               aria-label="More publications"
-              className="grid gap-3 sm:grid-cols-2"
+              className="grid gap-3 m3-md:grid-cols-2"
             >
               {newer ? <AdjacentLink p={newer} direction="newer" /> : <span />}
               {older ? <AdjacentLink p={older} direction="older" /> : <span />}
@@ -274,8 +279,8 @@ function AdjacentLink({
       to="/publications/$publicationId"
       params={{ publicationId: p.id }}
       className={cn(
-        "m3-motion-interactive group flex flex-col gap-1 rounded-[16px] bg-pane-supporting p-4 outline-none hover:bg-surface-container-high focus-visible:ring-2 focus-visible:ring-ring",
-        isOlder && "sm:items-end sm:text-right"
+        "m3-motion-interactive group flex flex-col gap-1 rounded-lg bg-pane-supporting p-4 outline-none hover:bg-surface-container-high focus-visible:ring-2 focus-visible:ring-ring",
+        isOlder && "m3-md:items-end m3-md:text-right"
       )}
     >
       <span className="flex items-center gap-1 text-xs font-medium text-on-surface-variant">
@@ -283,7 +288,7 @@ function AdjacentLink({
         {isOlder ? "Older" : "Newer"}
         {isOlder && <ChevronRight aria-hidden="true" className="size-3.5" />}
       </span>
-      <span className="line-clamp-2 text-sm leading-snug font-semibold text-on-surface">
+      <span className="line-clamp-2 font-heading text-sm leading-snug font-medium text-on-surface">
         {p.title}
       </span>
     </Link>

@@ -7,6 +7,7 @@ import {
 import { Check, Search, SlidersHorizontal, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
+import { VenueTag } from "@/components/publication-parts";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent } from "@/components/ui/collapsible";
@@ -35,7 +36,6 @@ import {
   otherManuscripts,
   OWNER_NAME,
   topics,
-  venueClasses,
   venues,
   venueSwatchClasses,
   type PublicationLink,
@@ -248,14 +248,21 @@ function PublicationsLayout() {
   const hasDetailRoute = Boolean(params.publicationId);
 
   return (
-    <div className="mx-auto w-full max-w-360 px-4 pt-4 pb-6 m3-md:px-6 m3-md:py-6">
-      <div className="grid gap-6 p-0.5 lg:h-[calc(100dvh-3rem)] lg:grid-cols-[20rem_minmax(0,1fr)] lg:overflow-hidden xl:grid-cols-[24rem_minmax(0,1fr)]">
+    <div
+      className={cn(
+        "mx-auto w-full max-w-7xl",
+        hasDetailRoute
+          ? "px-0 pt-0 pb-0 m3-exp:px-6 m3-exp:py-6"
+          : "px-4 pt-4 pb-6 m3-md:px-6 m3-md:py-6"
+      )}
+    >
+      <div className="grid gap-6 m3-exp:h-[calc(100dvh-3rem)] m3-exp:grid-cols-[20rem_minmax(0,1fr)] m3-exp:overflow-hidden m3-exp:p-0.5 m3-lg:grid-cols-[24rem_minmax(0,1fr)]">
       {/* Left Column: Luminous Pill Search Bar + Scrollable Publications List Pane */}
       <aside
         aria-label="Search and publications list"
         className={cn(
-          "flex flex-col gap-4 lg:h-full lg:min-h-0",
-          hasDetailRoute && "hidden lg:flex"
+          "flex flex-col gap-4 m3-exp:h-full m3-exp:min-h-0",
+          hasDetailRoute && "hidden m3-exp:flex"
         )}
       >
         <InputGroup className="shrink-0">
@@ -266,7 +273,7 @@ function PublicationsLayout() {
             type="search"
             value={query}
             onChange={(e) => updateQuery(e.target.value)}
-            placeholder="Search papers, authors..."
+            placeholder="Search papers, authors…"
             aria-label="Search publications"
             className="[&::-webkit-search-cancel-button]:hidden"
           />
@@ -276,7 +283,6 @@ function PublicationsLayout() {
                 size="icon-xs"
                 onClick={() => updateQuery("")}
                 aria-label="Clear search"
-                className="rounded-full"
               >
                 <X aria-hidden="true" />
               </InputGroupButton>
@@ -296,7 +302,7 @@ function PublicationsLayout() {
             >
               <SlidersHorizontal aria-hidden="true" />
               {activeFilterCount > 0 && (
-                <span className="text-xs font-semibold tabular-nums">
+                <span className="text-xs font-medium tabular-nums">
                   {activeFilterCount}
                 </span>
               )}
@@ -305,12 +311,12 @@ function PublicationsLayout() {
         </InputGroup>
 
         {/* Scrollable Publications List Pane */}
-        <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-3xl bg-pane-supporting">
+        <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-4xl bg-pane-supporting">
           <Collapsible open={filtersOpen} onOpenChange={setFiltersOpen}>
             <CollapsibleContent>
               <div className="flex flex-col gap-4 border-b border-outline-variant p-4">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-on-surface-variant">
+                  <span className="text-xs font-medium text-on-surface-variant">
                     Filter publications
                   </span>
                   {hasFilters && (
@@ -320,7 +326,7 @@ function PublicationsLayout() {
                   )}
                 </div>
 
-                <div className="flex flex-col gap-1.5">
+                <div className="flex flex-col gap-2">
                   <span className="text-xs font-medium text-on-surface-variant">
                     Type
                   </span>
@@ -328,7 +334,7 @@ function PublicationsLayout() {
                     multiple
                     value={selectedTypes}
                     onValueChange={(next) => updateTypes(next as VenueType[])}
-                    spacing={1}
+                    spacing={2}
                     className="w-full flex-wrap"
                   >
                     {VENUE_TYPES.map((item) => {
@@ -358,7 +364,7 @@ function PublicationsLayout() {
                 </div>
 
                 {topics.length > 0 && (
-                  <div className="flex flex-col gap-1.5">
+                  <div className="flex flex-col gap-2">
                     <span className="text-xs font-medium text-on-surface-variant">
                       Topics
                     </span>
@@ -366,7 +372,7 @@ function PublicationsLayout() {
                       multiple
                       value={selectedTopics}
                       onValueChange={updateTopics}
-                      spacing={1}
+                      spacing={2}
                       className="w-full flex-wrap"
                     >
                       {topics.map((topic) => (
@@ -381,7 +387,7 @@ function PublicationsLayout() {
                   </div>
                 )}
 
-                <div className="flex flex-col gap-1.5">
+                <div className="flex flex-col gap-2">
                   <span className="text-xs font-medium text-on-surface-variant">
                     Venue
                   </span>
@@ -389,7 +395,7 @@ function PublicationsLayout() {
                     multiple
                     value={selected}
                     onValueChange={updateVenues}
-                    spacing={1}
+                    spacing={2}
                     className="w-full flex-wrap"
                   >
                     {venues.map((v) => (
@@ -405,7 +411,7 @@ function PublicationsLayout() {
           </Collapsible>
 
           <div className="flex items-center justify-between gap-2 px-4 pt-4 pb-2">
-            <h2 className="font-heading text-base font-bold tracking-tight text-on-surface">
+            <h2 className="font-heading text-base font-medium tracking-tight text-on-surface">
               Publications
             </h2>
             <span
@@ -450,19 +456,16 @@ function PublicationsLayout() {
                             className={cn(
                               "flex flex-col gap-1.5 rounded-xl p-3.5 outline-none m3-motion-interactive focus-visible:ring-2 focus-visible:ring-ring",
                               active
-                                ? "bg-surface-container-highest text-on-surface-container-highest"
+                                ? "bg-secondary-container text-on-secondary-container"
                                 : "text-on-surface hover:bg-surface-container-high"
                             )}
                           >
                             <div className="flex items-center justify-between gap-2">
-                              <Badge
-                                className={cn(
-                                  venueClasses[p.venueType],
-                                  "h-5 px-2 text-[11px]"
-                                )}
-                              >
-                                {p.conference}
-                              </Badge>
+                              <VenueTag
+                                venueType={p.venueType}
+                                label={p.conference}
+                                className="h-5 px-2 text-[11px]"
+                              />
                               <span
                                 className={cn(
                                   "text-xs font-medium tabular-nums",
@@ -474,7 +477,7 @@ function PublicationsLayout() {
                                 {p.year}
                               </span>
                             </div>
-                            <h3 className="line-clamp-2 text-sm leading-snug font-semibold">
+                            <h3 className="line-clamp-2 font-heading text-sm leading-snug font-medium">
                               {p.title}
                             </h3>
                             <p
@@ -491,7 +494,7 @@ function PublicationsLayout() {
                                   <span
                                     className={
                                       a === OWNER_NAME
-                                        ? "font-semibold"
+                                        ? "font-medium"
                                         : undefined
                                     }
                                   >
@@ -511,13 +514,17 @@ function PublicationsLayout() {
                   <>
                     <Separator />
                     <section className="px-1">
-                      <h3 className="mb-2 px-1 text-xs font-semibold text-on-surface-variant">
+                      <h3 className="mb-2 px-1 text-xs font-medium text-on-surface-variant">
                         Ph.D. Dissertation
                       </h3>
-                      <div className="rounded-[16px] bg-pane-primary p-3.5">
+                      <div className="rounded-lg bg-pane-primary p-3.5">
                         <div className="flex items-center justify-between gap-2">
                           {filteredDissertation.institution && (
-                            <Badge className="h-5 border-transparent bg-thesis-soft px-2 text-[11px] text-thesis-soft-foreground">
+                            <Badge className="h-5 gap-1.5 border-transparent bg-thesis-soft px-2 text-[11px] text-thesis-soft-foreground">
+                              <span
+                                aria-hidden="true"
+                                className="size-1.5 shrink-0 rounded-full bg-thesis-swatch"
+                              />
                               {filteredDissertation.institution}
                             </Badge>
                           )}
@@ -525,7 +532,7 @@ function PublicationsLayout() {
                             {filteredDissertation.year}
                           </span>
                         </div>
-                        <p className="mt-1.5 text-sm leading-snug font-semibold text-on-surface">
+                        <p className="mt-1.5 font-heading text-sm leading-snug font-medium text-on-surface">
                           {filteredDissertation.title}
                         </p>
                         <EntryLinks links={filteredDissertation.links} />
@@ -538,14 +545,14 @@ function PublicationsLayout() {
                   <>
                     <Separator />
                     <section className="px-1">
-                      <h3 className="mb-2 px-1 text-xs font-semibold text-on-surface-variant">
+                      <h3 className="mb-2 px-1 text-xs font-medium text-on-surface-variant">
                         Other Manuscripts
                       </h3>
                       <ul className="flex flex-col gap-2">
                         {filteredManuscripts.map((item) => (
                           <li
                             key={item.id}
-                            className="rounded-[16px] bg-pane-primary p-3.5"
+                            className="rounded-lg bg-pane-primary p-3.5"
                           >
                             <div className="flex items-center justify-between gap-2">
                               <span className="text-xs font-medium text-on-surface-variant">
@@ -555,7 +562,7 @@ function PublicationsLayout() {
                                 {item.year}
                               </span>
                             </div>
-                            <p className="mt-1 text-sm leading-snug font-semibold text-on-surface">
+                            <p className="mt-1 font-heading text-sm leading-snug font-medium text-on-surface">
                               {item.title}
                             </p>
                             <EntryLinks links={item.links} />
@@ -575,8 +582,8 @@ function PublicationsLayout() {
       <div
         ref={detailScrollRef}
         className={cn(
-          "relative min-w-0 overflow-hidden rounded-[24px] bg-pane-primary lg:h-full lg:min-h-0 lg:overflow-y-auto",
-          !hasDetailRoute && "hidden lg:block"
+          "relative min-w-0 overflow-hidden bg-pane-primary m3-exp:h-full m3-exp:min-h-0 m3-exp:overflow-y-auto m3-exp:rounded-4xl",
+          !hasDetailRoute && "hidden m3-exp:block"
         )}
       >
         <Outlet />

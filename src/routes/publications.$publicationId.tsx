@@ -39,7 +39,9 @@ function PublicationNotFound() {
   const navigate = useNavigate();
   return (
     <div className="mx-auto w-full max-w-xl px-4 py-24 text-center">
-      <h1 className="font-heading text-3xl font-bold">Publication not found</h1>
+      <h1 className="font-heading text-3xl font-medium tracking-tight text-on-surface">
+        Publication not found
+      </h1>
       <p className="mt-3 text-on-surface-variant">
         There is no publication with the ID “{publicationId}”. It may have been
         renamed or removed.

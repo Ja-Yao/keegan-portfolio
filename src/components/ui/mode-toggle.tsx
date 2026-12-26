@@ -20,7 +20,15 @@ const THEME_OPTIONS = [
   { value: "dark", label: "Dark", icon: Moon },
 ] as const;
 
-export function ModeToggle({ expanded = false }: { expanded?: boolean }) {
+export function ModeToggle({
+  expanded = false,
+  side = "top",
+  align = "end",
+}: {
+  expanded?: boolean;
+  side?: "top" | "right" | "bottom" | "left";
+  align?: "start" | "center" | "end";
+}) {
   const { theme, setTheme } = useTheme();
   const [open, setOpen] = useState(false);
 
@@ -29,7 +37,7 @@ export function ModeToggle({ expanded = false }: { expanded?: boolean }) {
       <div
         role="radiogroup"
         aria-label="Color theme"
-        className="flex h-10 w-full items-center gap-0.5"
+        className="flex min-h-11 w-full items-center gap-0.5"
       >
         {THEME_OPTIONS.map(({ value, label, icon: Icon }, index) => {
           const selected = theme === value;
@@ -43,11 +51,11 @@ export function ModeToggle({ expanded = false }: { expanded?: boolean }) {
               title={`${label} theme`}
               onClick={() => setTheme(value)}
               className={cn(
-                "m3-motion-interactive inline-flex h-10 flex-1 items-center justify-center gap-1.5 px-2 text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring active:rounded-[8px]",
+                "m3-motion-interactive inline-flex h-11 flex-1 items-center justify-center gap-1.5 px-2 text-xs font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring active:rounded-md",
                 selected
-                  ? "rounded-full bg-secondary-container font-semibold text-on-secondary-container"
+                  ? "rounded-full bg-secondary-container text-on-secondary-container"
                   : cn(
-                      "rounded-[8px] bg-surface-container-high font-medium text-on-surface-variant hover:bg-surface-container-highest hover:text-on-surface",
+                      "rounded-md bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest hover:text-on-surface",
                       index === 0 && "rounded-l-full",
                       index === THEME_OPTIONS.length - 1 && "rounded-r-full"
                     )
@@ -69,7 +77,7 @@ export function ModeToggle({ expanded = false }: { expanded?: boolean }) {
           <Button
             variant="secondary"
             size="icon"
-            className="relative rounded-full bg-surface-container-high text-on-surface before:absolute before:-inset-1 hover:bg-surface-container-highest active:rounded-sm"
+            className="relative rounded-full bg-surface-container-high text-on-surface before:absolute before:-inset-1 hover:bg-surface-container-highest active:rounded-md"
           >
             <Sun className="size-4 scale-100 rotate-0 transition-transform duration-(--dur-spatial-fast) ease-spatial-fast dark:scale-0 dark:-rotate-90" />
             <Moon className="absolute size-4 scale-0 rotate-90 transition-transform duration-(--dur-spatial-fast) ease-spatial-fast dark:scale-100 dark:rotate-0" />
@@ -78,9 +86,9 @@ export function ModeToggle({ expanded = false }: { expanded?: boolean }) {
         }
       />
       <DropdownMenuContent
-        align="end"
-        side="top"
-        sideOffset={8}
+        align={align}
+        side={side}
+        sideOffset={side === "right" ? 12 : 8}
         className="min-w-36 p-1.5"
       >
         <DropdownMenuGroup>
@@ -97,9 +105,9 @@ export function ModeToggle({ expanded = false }: { expanded?: boolean }) {
                 key={value}
                 value={value}
                 className={cn(
-                  "rounded-full px-3 py-2",
+                  "min-h-10 rounded-full px-3 py-2",
                   theme === value &&
-                    "bg-secondary-container font-semibold text-on-secondary-container"
+                    "bg-secondary-container font-medium text-on-secondary-container"
                 )}
               >
                 <Icon className="size-4" aria-hidden="true" />
