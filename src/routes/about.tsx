@@ -50,9 +50,6 @@ function AboutPage() {
       {/* Band 1: Editorial Hero Pane */}
       <header className="flex w-full flex-col gap-8 rounded-4xl bg-hero-surface p-6 text-on-hero-surface m3-md:gap-10 m3-md:p-8 m3-exp:p-10 m3-lg:p-12">
         <div>
-          <p className="font-sans text-lg font-normal tracking-[-0.02em] text-on-hero-surface/75 m3-md:text-2xl">
-            About
-          </p>
           <h1 className="mt-2 max-w-[20ch] font-sans text-[clamp(2rem,8.5vw,3.75rem)] leading-[1.04] font-normal tracking-[-0.035em] text-balance text-on-hero-surface">
             Lifting pointwise geometry to dataset geometry
           </h1>
