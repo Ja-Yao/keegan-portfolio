@@ -52,7 +52,7 @@ function AboutPage() {
         <div className="flex flex-col gap-6 m3-exp:flex-row m3-exp:items-end m3-exp:justify-between">
           <div>
             <h1 className="mt-2 max-w-[20ch] font-sans text-[clamp(2rem,8.5vw,3.75rem)] leading-[1.04] font-normal tracking-[-0.035em] text-balance text-on-hero-surface">
-              Lifting pointwise geometry to dataset geometry
+              Moving geometric structure from points to datasets
             </h1>
             <p className="mt-5 max-w-[48ch] text-base leading-[1.65] text-pretty text-on-hero-surface/85 m3-md:text-lg m3-exp:text-xl m3-exp:leading-[1.58]">
               I’m Keegan, a recent Ph.D. graduate in computer science from Duke
@@ -139,10 +139,10 @@ function AboutPage() {
             ) : (
               "Pankaj K. Agarwal"
             )}
-            . My research focused on the geometry of optimal transport (OT): how
-            do we efficiently move the structure of points into the realm of
-            distributions? I developed scalable algorithms that bridged this gap
-            for machine learning and data science.
+            . My research focused on the geometry of optimal transport (OT) and
+            how to efficiently move the structure of points to distributions. I
+            developed scalable algorithms to make this practical for machine
+            learning and data science.
           </p>
         </div>
 
@@ -154,12 +154,12 @@ function AboutPage() {
             Undergraduate foundation
           </h2>
           <p className="max-w-[58ch] text-base leading-[1.72] text-pretty text-on-surface-variant m3-exp:col-span-8 m3-exp:text-[1.0625rem]">
-            I hold Bachelor’s Degrees in Computer Science and Mathematics from
-            the University of Connecticut. My undergraduate research was
-            multifaceted: I wrote my honors thesis on the Ricci flow under
-            negative curvature and collaborated on projects spanning geometric
-            data analysis, phylogenetic tree comparison, and high-dimensional
-            entropic uncertainty relations.
+            I hold bachelor's degrees in Computer Science and Mathematics from
+            the University of Connecticut. As an undergraduate, I wrote my
+            honors thesis on the Ricci flow under negative curvature and
+            collaborated on projects in geometric data analysis, phylogenetic
+            tree comparison, and high-dimensional entropic uncertainty
+            relations.
           </p>
         </div>
 
@@ -171,9 +171,9 @@ function AboutPage() {
             Away from the whiteboard
           </h2>
           <p className="max-w-[58ch] text-base leading-[1.72] text-pretty text-on-surface-variant m3-exp:col-span-8 m3-exp:text-[1.0625rem]">
-            Hiking, rock climbing, chess, Go, other board games, and poker.
-            Formerly an avid runner, rower, and cross-country skier. Also play
-            the cello and trumpet.
+            I enjoy hiking, rock climbing, chess, Go, other board games, and
+            poker. I also play the cello and trumpet, and I used to be an avid
+            runner, rower, and cross-country skier.
           </p>
         </div>
 
