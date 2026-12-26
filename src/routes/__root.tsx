@@ -1,10 +1,10 @@
 import {
+  createRootRoute,
   HeadContent,
   Link,
   Outlet,
   ScriptOnce,
   Scripts,
-  createRootRoute,
 } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
@@ -12,6 +12,7 @@ import { Header } from "@/components/navigation-rail";
 import { getThemeScript, ThemeProvider } from "@/components/theme-provider";
 import { buttonVariants } from "@/components/ui/button";
 import { getSiteShellData } from "@/lib/portfolio.functions";
+import { Analytics } from "@vercel/analytics/react";
 import appCss from "../styles.css?url";
 
 export const Route = createRootRoute({
@@ -64,7 +65,10 @@ export const Route = createRootRoute({
         The requested page could not be found. It may have been moved or is not
         yet available.
       </p>
-      <Link to="/" className={buttonVariants({ variant: "default", className: "mt-8" })}>
+      <Link
+        to="/"
+        className={buttonVariants({ variant: "default", className: "mt-8" })}
+      >
         Back to home
       </Link>
     </div>
@@ -96,6 +100,7 @@ function RootLayout() {
       <Header />
       <main className="min-w-0 flex-1 pb-[calc(4rem+env(safe-area-inset-bottom))] m3-md:pb-0">
         <Outlet />
+        <Analytics />
       </main>
     </div>
   );
