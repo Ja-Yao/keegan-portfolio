@@ -1,9 +1,9 @@
 import { Mail } from "lucide-react";
 
-export const EMAIL_ADDRESS = "kyao8686@gmail.com";
-export const ORCID_ID = "0000-0002-1739-5614";
+const EMAIL_ADDRESS = "kyao8686@gmail.com";
+const ORCID_ID = "0000-0002-1739-5614";
 
-export type SocialLink = {
+type SocialLink = {
   label: string;
   href: string;
   displayValue: string;

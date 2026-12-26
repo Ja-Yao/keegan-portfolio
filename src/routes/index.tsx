@@ -2,7 +2,7 @@ import profileImage from "@/assets/profile1.jpeg";
 import { CorrespondenceFooter } from "@/components/correspondence-footer";
 import { VenueTag } from "@/components/publication-parts";
 import { buttonVariants } from "@/components/ui/button";
-import { publications } from "@/lib/publications";
+import { featuredPublications } from "@/lib/publications";
 import { cn } from "@/lib/utils";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
@@ -10,10 +10,6 @@ import { ArrowRight } from "lucide-react";
 export const Route = createFileRoute("/")({ component: App });
 
 function App() {
-  const featured = publications
-    .filter((item) => item.featuredOrder !== undefined)
-    .sort((a, b) => a.featuredOrder! - b.featuredOrder!);
-
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-12 px-4 py-4 m3-md:gap-16 m3-md:px-6 m3-md:py-6">
       {/* Band 1: M3 Expressive Hero Poster Pane */}
@@ -43,7 +39,7 @@ function App() {
               alt="Portrait of Keegan Yao sitting on a boulder surrounded by evergreen trees"
               width={640}
               height={853}
-              loading="eager"
+              fetchPriority="high"
               className="size-full scale-[1.42] origin-[56%_40%] object-cover object-[50%_38%]"
             />
           </div>
@@ -89,7 +85,7 @@ function App() {
         </div>
 
         <ul className="flex flex-col gap-0.5">
-          {featured.map((item) => (
+          {featuredPublications.map((item) => (
             <li key={item.id} className="group/item">
               <Link
                 to="/publications/$publicationId"

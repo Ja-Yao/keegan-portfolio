@@ -1,7 +1,5 @@
 @import "tailwindcss";
-@import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "./typeset.css";
 @import "@fontsource-variable/newsreader";
 @import "@fontsource-variable/google-sans-flex";
 
@@ -12,13 +10,11 @@
     --font-heading: var(--font-serif);
     --font-sans: "Google Sans Flex Variable", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Liberation Sans", "DejaVu Sans", "Helvetica Neue", Arial, sans-serif;
     --font-serif: "Newsreader Variable", Georgia, serif;
-    --layout-max-width: 80rem;
 
     /* M3 Adaptive Breakpoints */
     --breakpoint-m3-md: 37.5rem;
     --breakpoint-m3-exp: 52.5rem;
     --breakpoint-m3-lg: 75rem;
-    --breakpoint-m3-xl: 100rem;
 
     /* Shape */
     --radius-xs: 0.125rem;
@@ -95,23 +91,6 @@
     --color-input: var(--input);
     --color-ring: var(--ring);
 
-    /* Sidebar */
-    --color-sidebar: var(--sidebar);
-    --color-sidebar-foreground: var(--sidebar-foreground);
-    --color-sidebar-primary: var(--sidebar-primary);
-    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-    --color-sidebar-accent: var(--sidebar-accent);
-    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-    --color-sidebar-border: var(--sidebar-border);
-    --color-sidebar-ring: var(--sidebar-ring);
-
-    /* Charts */
-    --color-chart-1: var(--chart-1);
-    --color-chart-2: var(--chart-2);
-    --color-chart-3: var(--chart-3);
-    --color-chart-4: var(--chart-4);
-    --color-chart-5: var(--chart-5);
-
     /* Academic Venue & Thesis Tokens */
     --color-venue-conference-soft: var(--venue-conference-soft);
     --color-venue-conference-soft-foreground: var(--venue-conference-soft-foreground);
@@ -136,7 +115,7 @@
 }
 
 :root {
-    color-scheme: light;
+    color-scheme: light dark;
     /* 1. Toned-down neutral surfaces (low-chroma warm stone-slate) */
     --surface: oklch(0.985 0.004 140);
     --surface-dim: oklch(0.955 0.007 135);
@@ -174,27 +153,7 @@
     --tertiary-container: oklch(0.905 0.044 188);
     --on-tertiary-container: oklch(0.240 0.075 192);
 
-    /* Gradients rotated slightly warmer while preserving the cyan-green sweep */
-    --gradient-ai-fluid: linear-gradient(
-        135deg,
-        oklch(0.755 0.115 196) 0%,
-        oklch(0.650 0.145 166) 52%,
-        oklch(0.525 0.152 143) 100%
-    );
-    --gradient-ai-glow: radial-gradient(
-        circle at 28% 22%,
-        oklch(0.785 0.120 198 / 0.68) 0%,
-        oklch(0.665 0.138 174 / 0.84) 52%,
-        oklch(0.515 0.155 142 / 1.00) 100%
-    );
-
-    /* 3. Charts & Academic Venues */
-    --chart-1: oklch(0.908 0.066 141);
-    --chart-2: oklch(0.735 0.132 145);
-    --chart-3: oklch(0.525 0.148 144);
-    --chart-4: oklch(0.625 0.122 174);
-    --chart-5: oklch(0.585 0.118 188);
-
+    /* 3. Academic Venues */
     --venue-conference-soft: oklch(0.915 0.032 240);
     --venue-conference-soft-foreground: oklch(0.320 0.075 244);
     --venue-conference-swatch: oklch(0.475 0.110 242);
@@ -235,15 +194,6 @@
     --input: var(--outline);
     --ring: var(--primary);
 
-    --sidebar: var(--surface-container);
-    --sidebar-foreground: var(--on-surface);
-    --sidebar-primary: var(--primary);
-    --sidebar-primary-foreground: var(--on-primary);
-    --sidebar-accent: var(--secondary-container);
-    --sidebar-accent-foreground: var(--on-secondary-container);
-    --sidebar-border: var(--outline-variant);
-    --sidebar-ring: var(--primary);
-
     /* M3 Expressive Web Spring Fallbacks */
     --spring-spatial-fast: cubic-bezier(0.42, 1.67, 0.21, 0.90);
     --spring-spatial-default: cubic-bezier(0.38, 1.21, 0.22, 1.00);
@@ -257,6 +207,10 @@
     --dur-effects-fast: 150ms;
     --dur-effects-default: 200ms;
     --dur-effects-slow: 300ms;
+}
+
+.light {
+    color-scheme: light;
 }
 
 .dark {
@@ -294,12 +248,6 @@
     --on-tertiary: oklch(0.165 0.056 192);
     --tertiary-container: oklch(0.298 0.076 190);
     --on-tertiary-container: oklch(0.908 0.040 186);
-
-    --chart-1: oklch(0.885 0.068 141);
-    --chart-2: oklch(0.795 0.135 145);
-    --chart-3: oklch(0.695 0.118 164);
-    --chart-4: oklch(0.745 0.105 179);
-    --chart-5: oklch(0.780 0.102 188);
 
     --venue-conference-soft: oklch(0.295 0.060 242);
     --venue-conference-soft-foreground: oklch(0.895 0.048 238);
@@ -340,15 +288,6 @@
     --border: var(--outline-variant);
     --input: var(--outline);
     --ring: var(--primary);
-
-    --sidebar: var(--surface-container);
-    --sidebar-foreground: var(--on-surface);
-    --sidebar-primary: var(--primary);
-    --sidebar-primary-foreground: var(--on-primary);
-    --sidebar-accent: var(--secondary-container);
-    --sidebar-accent-foreground: var(--on-secondary-container);
-    --sidebar-border: var(--outline-variant);
-    --sidebar-ring: var(--primary);
 }
 
 @utility m3-motion-interactive {
@@ -367,12 +306,6 @@
         opacity var(--dur-effects-fast) var(--spring-effects-fast);
 }
 
-@utility m3-motion-sheet {
-    transition:
-        transform var(--dur-spatial-default) var(--spring-spatial-default),
-        opacity var(--dur-effects-default) var(--spring-effects-default);
-}
-
 @utility m3-motion-collapsible {
     transition:
         height var(--dur-effects-slow) var(--spring-effects-default),
@@ -386,12 +319,22 @@
         right var(--dur-spatial-default) var(--spring-spatial-default);
 }
 
-.typeset-docs {
-    --typeset-font-body: var(--font-sans);
-    --typeset-font-heading: var(--font-serif);
-    --typeset-size: 16px;
-    --typeset-leading: 1.75;
-    --typeset-flow: 1.25em;
+@layer components {
+    .abstract-prose {
+        overflow-wrap: break-word;
+    }
+    .abstract-prose > p + p {
+        margin-block-start: 1.15em;
+    }
+    .abstract-prose strong {
+        font-weight: 600;
+        color: var(--on-surface);
+    }
+    .abstract-prose .katex-display {
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding-block: 0.25em;
+    }
 }
 
 @layer base {

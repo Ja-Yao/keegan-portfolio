@@ -30,21 +30,21 @@ export const Route = createFileRoute("/about")({
   component: AboutPage,
 });
 
+const termsOf = (t: string | readonly string[]) =>
+  typeof t === "string" ? [t] : t;
+
+const teachingRows = teaching.flatMap((group) =>
+  group.courses.map((course) => ({
+    institution: group.institution,
+    name: course.name,
+    terms: termsOf(course.term).join(", "),
+    termCount: termsOf(course.term).length,
+  }))
+);
+
+const termCount = teachingRows.reduce((n, row) => n + row.termCount, 0);
+
 function AboutPage() {
-  const termsOf = (t: string | readonly string[]) =>
-    typeof t === "string" ? [t] : t;
-
-  const teachingRows = teaching.flatMap((group) =>
-    group.courses.map((course) => ({
-      institution: group.institution,
-      name: course.name,
-      terms: termsOf(course.term).join(", "),
-      termCount: termsOf(course.term).length,
-    }))
-  );
-
-  const termCount = teachingRows.reduce((n, row) => n + row.termCount, 0);
-
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-12 px-4 py-4 m3-md:gap-16 m3-md:px-6 m3-md:py-6">
       {/* Band 1: Editorial Hero Pane */}

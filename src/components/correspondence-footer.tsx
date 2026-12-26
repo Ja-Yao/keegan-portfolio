@@ -46,11 +46,7 @@ export function CorrespondenceFooter() {
             transport, geometric algorithms, and machine learning.
           </p>
           <span className="sr-only" aria-live="polite">
-            {copiedKey === "cta-email"
-              ? "Email address copied to clipboard"
-              : copiedKey
-                ? "Copied to clipboard"
-                : ""}
+            {copiedKey ? `${copiedKey} copied to clipboard` : ""}
           </span>
         </div>
 

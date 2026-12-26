@@ -29,41 +29,49 @@ import {
   FileText,
 } from "lucide-react";
 import * as React from "react";
-import Markdown from "react-markdown";
-import rehypeKatex from "rehype-katex";
-import remarkMath from "remark-math";
-
-function Abstract({ content }: { content: string }) {
-  const text = content.replace(/^[ \t]+/gm, "").trim();
-  return (
-    <div className="typeset mt-3 w-full max-w-[60ch] text-base leading-relaxed m3-md:text-[1.0625rem]">
-      <Markdown remarkPlugins={[remarkMath]} rehypePlugins={[rehypeKatex]}>
-        {text}
-      </Markdown>
-    </div>
-  );
-}
 
 export function PublicationDetailPane({
   publication: p,
+  abstractHtml,
   newer,
   older,
   showMobileBack = false,
 }: {
   publication: Publication;
+  abstractHtml: string;
   newer?: Publication | null;
   older?: Publication | null;
   showMobileBack?: boolean;
 }) {
-  const [copied, setCopied] = React.useState(false);
+  const [copiedTarget, setCopiedTarget] = React.useState<
+    "citation" | "bibtex" | null
+  >(null);
   const [showBibtex, setShowBibtex] = React.useState(false);
-  const bibtex = getBibtex(p);
+  const copyTimerRef = React.useRef<number | null>(null);
+  const bibtex = showBibtex ? getBibtex(p) : "";
 
-  async function copyText(textToCopy: string) {
+  React.useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
+
+  async function copyText(
+    target: "citation" | "bibtex",
+    textToCopy: string
+  ) {
     try {
       await navigator.clipboard.writeText(textToCopy);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
+      setCopiedTarget(target);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopiedTarget((current) => (current === target ? null : current));
+        copyTimerRef.current = null;
+      }, 2000);
     } catch {
       // Clipboard can be unavailable (insecure context); fail quietly.
     }
@@ -112,11 +120,12 @@ export function PublicationDetailPane({
         <p className="mt-3 text-sm m3-md:text-base">
           <Authors authors={p.authors} />
           {p.alphabeticalAuthors && (
-            <span
-              title="Authors are ordered alphabetically by last name"
-              className="ml-1.5 text-xs text-on-surface-variant"
-            >
-              (α-β)
+            <span className="ml-1.5 text-xs text-on-surface-variant">
+              (α-β
+              <span className="sr-only">
+                , authors ordered alphabetically by last name
+              </span>
+              )
             </span>
           )}
         </p>
@@ -140,20 +149,24 @@ export function PublicationDetailPane({
             )}
             <Button
               variant="secondary"
-              onClick={() => copyText(formatCitation(p))}
+              onClick={() => copyText("citation", formatCitation(p))}
             >
-              {copied ? (
+              {copiedTarget === "citation" ? (
                 <Check data-icon="inline-start" aria-hidden="true" />
               ) : (
                 <Copy data-icon="inline-start" aria-hidden="true" />
               )}
-              {copied ? "Copied" : "Copy citation"}
+              {copiedTarget === "citation" ? "Copied" : "Copy citation"}
             </Button>
             <CollapsibleTrigger render={<Button variant="outline" />}>
               {showBibtex ? "Hide BibTeX" : "Show BibTeX"}
             </CollapsibleTrigger>
             <span role="status" className="sr-only">
-              {copied ? "Citation copied to clipboard" : ""}
+              {copiedTarget === "citation"
+                ? "Citation copied to clipboard"
+                : copiedTarget === "bibtex"
+                  ? "BibTeX copied to clipboard"
+                  : ""}
             </span>
           </div>
 
@@ -168,9 +181,9 @@ export function PublicationDetailPane({
                     type="button"
                     variant="outline"
                     size="xs"
-                    onClick={() => copyText(bibtex)}
+                    onClick={() => copyText("bibtex", bibtex)}
                   >
-                    {copied ? "Copied" : "Copy BibTeX"}
+                    {copiedTarget === "bibtex" ? "Copied" : "Copy BibTeX"}
                   </Button>
                 </div>
                 <pre className="overflow-x-auto text-sm leading-relaxed break-words whitespace-pre-wrap text-on-surface">
@@ -191,7 +204,10 @@ export function PublicationDetailPane({
           >
             Abstract
           </h2>
-          <Abstract content={p.abstract} />
+          <div
+            className="abstract-prose mt-3 w-full max-w-[60ch] text-base leading-relaxed text-on-surface m3-md:text-[1.0625rem]"
+            dangerouslySetInnerHTML={{ __html: abstractHtml }}
+          />
         </section>
 
         <Separator />

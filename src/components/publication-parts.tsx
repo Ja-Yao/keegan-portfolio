@@ -67,27 +67,16 @@ export function Authors({
   );
 }
 
-type PublicationLinksProps = {
-  links: string[];
-  /** Full-width, left-aligned buttons in a column (detail sidebar). */
-  stacked?: boolean;
-  className?: string;
-};
-
 export function PublicationLinks({
   links,
-  stacked,
   className,
-}: PublicationLinksProps) {
+}: {
+  links: string[];
+  className?: string;
+}) {
   if (links.length === 0) return null;
   return (
-    <ul
-      className={cn(
-        "flex gap-2",
-        stacked ? "flex-col" : "flex-wrap",
-        className
-      )}
-    >
+    <ul className={cn("flex flex-wrap gap-2", className)}>
       {links.map((url) => {
         const { label, kind } = describeLink(url);
         const Icon = icons[kind];
@@ -98,11 +87,8 @@ export function PublicationLinks({
               target="_blank"
               rel="noreferrer"
               className={cn(
-                buttonVariants({
-                  variant: "outline",
-                  size: stacked ? "default" : "sm",
-                }),
-                stacked ? "w-full justify-start" : "text-xs"
+                buttonVariants({ variant: "outline", size: "sm" }),
+                "text-xs"
               )}
             >
               <Icon data-icon="inline-start" aria-hidden="true" />

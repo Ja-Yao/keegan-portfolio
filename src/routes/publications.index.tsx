@@ -6,8 +6,8 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
-import { allPublications, getAdjacent, matchesQuery } from "@/lib/publications";
-import { createFileRoute } from "@tanstack/react-router";
+import { filterPublications, getAdjacent } from "@/lib/publications";
+import { createFileRoute, useLoaderData } from "@tanstack/react-router";
 import { BookOpen } from "lucide-react";
 
 export const Route = createFileRoute("/publications/")({
@@ -21,15 +21,14 @@ function PublicationsIndexPane() {
     type: selectedTypes = [],
     topic: selectedTopics = [],
   } = Route.useSearch();
+  const abstracts = useLoaderData({ from: "/publications" });
 
-  const firstMatch = allPublications.find(
-    (p) =>
-      (selected.length === 0 || selected.includes(p.conference)) &&
-      (selectedTypes.length === 0 || selectedTypes.includes(p.venueType)) &&
-      (selectedTopics.length === 0 ||
-        selectedTopics.every((t) => p.tags.includes(t))) &&
-      matchesQuery(p, q)
-  );
+  const firstMatch = filterPublications({
+    q,
+    venue: selected,
+    type: selectedTypes,
+    topic: selectedTopics,
+  }).at(0);
 
   if (!firstMatch) {
     return (
@@ -51,6 +50,7 @@ function PublicationsIndexPane() {
   return (
     <PublicationDetailPane
       publication={firstMatch}
+      abstractHtml={abstracts[firstMatch.id] ?? ""}
       newer={newer}
       older={older}
     />

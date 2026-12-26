@@ -2,14 +2,14 @@ import {
   HeadContent,
   Link,
   Outlet,
+  ScriptOnce,
   Scripts,
   createRootRoute,
 } from "@tanstack/react-router";
 
 import { Header } from "@/components/navigation-rail";
-import { ThemeProvider } from "@/components/theme-provider";
+import { getThemeScript, ThemeProvider } from "@/components/theme-provider";
 import { buttonVariants } from "@/components/ui/button";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import appCss from "../styles.css?url";
 
 export const Route = createRootRoute({
@@ -73,17 +73,16 @@ function RootDocument() {
     <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
+        <ScriptOnce>{getThemeScript("theme", "system")}</ScriptOnce>
       </head>
       <body>
         <ThemeProvider defaultTheme="system" storageKey="theme">
-          <TooltipProvider>
-            <div className="flex min-h-dvh flex-col bg-surface m3-md:flex-row">
-              <Header />
-              <main className="min-w-0 flex-1 pb-[calc(4rem+env(safe-area-inset-bottom))] m3-md:pb-0">
-                <Outlet />
-              </main>
-            </div>
-          </TooltipProvider>
+          <div className="flex min-h-dvh flex-col bg-surface m3-md:flex-row">
+            <Header />
+            <main className="min-w-0 flex-1 pb-[calc(4rem+env(safe-area-inset-bottom))] m3-md:pb-0">
+              <Outlet />
+            </main>
+          </div>
         </ThemeProvider>
         <Scripts />
       </body>

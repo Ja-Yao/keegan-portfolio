@@ -179,14 +179,14 @@ export function Header() {
               const active = isActive(to);
               return (
                 <li key={to}>
-                  {/* Vertical / Collapsed item (always on m3-md, and when collapsed on m3-exp+) */}
                   <Link
                     to={to}
                     aria-label={label}
                     aria-current={active ? "page" : undefined}
                     className={cn(
                       "group flex min-h-14 w-full flex-col items-center justify-center gap-1 py-1.5 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
-                      expanded && "m3-exp:hidden"
+                      expanded &&
+                        "m3-exp:h-14 m3-exp:flex-row m3-exp:justify-start m3-exp:px-3 m3-exp:py-0"
                     )}
                   >
                     <span
@@ -194,51 +194,32 @@ export function Header() {
                         "grid h-8 w-14 place-items-center rounded-full m3-motion-interactive",
                         active
                           ? "bg-secondary-container text-on-secondary-container"
-                          : "bg-transparent text-on-surface-variant group-hover:bg-surface-container-high group-hover:text-on-surface"
+                          : "bg-transparent text-on-surface-variant group-hover:bg-surface-container-high group-hover:text-on-surface",
+                        expanded &&
+                          "m3-exp:inline-flex m3-exp:h-14 m3-exp:w-auto m3-exp:items-center m3-exp:gap-3 m3-exp:px-4 m3-exp:font-medium m3-exp:active:rounded-lg"
                       )}
                     >
                       <Icon
-                        className="size-6"
+                        className="size-6 shrink-0"
                         strokeWidth={active ? 2.4 : 1.75}
                         aria-hidden="true"
                       />
+                      {expanded && (
+                        <span className="hidden text-sm whitespace-nowrap m3-exp:inline">
+                          {label}
+                        </span>
+                      )}
                     </span>
                     <span
                       className={cn(
                         "text-xs leading-4 tracking-[0.02em] font-medium",
-                        active ? "text-secondary" : "text-on-surface-variant"
+                        active ? "text-secondary" : "text-on-surface-variant",
+                        expanded && "m3-exp:hidden"
                       )}
                     >
                       {shortLabel}
                     </span>
                   </Link>
-
-                  {/* Horizontal / Expanded item (only when expanded on m3-exp+) */}
-                  {expanded && (
-                    <Link
-                      to={to}
-                      aria-current={active ? "page" : undefined}
-                      className="group hidden h-14 w-full items-center px-3 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset m3-exp:flex"
-                    >
-                      <span
-                        className={cn(
-                          "inline-flex h-14 items-center gap-3 rounded-full px-4 font-medium m3-motion-interactive active:rounded-lg",
-                          active
-                            ? "bg-secondary-container text-on-secondary-container"
-                            : "bg-transparent text-on-surface-variant group-hover:bg-surface-container-high group-hover:text-on-surface"
-                        )}
-                      >
-                        <Icon
-                          className="size-6 shrink-0"
-                          strokeWidth={active ? 2.4 : 1.75}
-                          aria-hidden="true"
-                        />
-                        <span className="text-sm whitespace-nowrap">
-                          {label}
-                        </span>
-                      </span>
-                    </Link>
-                  )}
                 </li>
               );
             })}

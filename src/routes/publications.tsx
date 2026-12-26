@@ -5,7 +5,7 @@ import {
   useParams,
 } from "@tanstack/react-router";
 import { Check, Search, SlidersHorizontal, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { startTransition, useEffect, useRef, useState } from "react";
 
 import { VenueTag } from "@/components/publication-parts";
 import { Badge } from "@/components/ui/badge";
@@ -27,12 +27,12 @@ import {
 } from "@/components/ui/input-group";
 import { Separator } from "@/components/ui/separator";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { getPublicationAbstracts } from "@/lib/abstracts.functions";
 import {
-  allPublications,
   dissertation,
+  filterPublications,
   formatShortAuthor,
   matchesEntryFilters,
-  matchesQuery,
   otherManuscripts,
   OWNER_NAME,
   topics,
@@ -49,6 +49,15 @@ const VENUE_TYPES: { value: VenueType; label: string }[] = [
   { value: "workingPaper", label: "Working Paper" },
 ];
 
+function toStringList(value: unknown): string[] {
+  const arr = Array.isArray(value)
+    ? value
+    : typeof value === "string"
+      ? [value]
+      : [];
+  return arr.filter((item): item is string => typeof item === "string");
+}
+
 export type PublicationsSearch = {
   q?: string;
   venue?: string[];
@@ -58,32 +67,14 @@ export type PublicationsSearch = {
 
 export const Route = createFileRoute("/publications")({
   validateSearch: (search: Record<string, unknown>): PublicationsSearch => {
-    const rawVenues = Array.isArray(search.venue)
-      ? search.venue
-      : typeof search.venue === "string"
-        ? [search.venue]
-        : [];
-    const validVenues = rawVenues.filter(
-      (v): v is string => typeof v === "string" && venues.includes(v)
+    const validVenues = toStringList(search.venue).filter((v) =>
+      venues.includes(v)
     );
-
-    const rawTypes = Array.isArray(search.type)
-      ? search.type
-      : typeof search.type === "string"
-        ? [search.type]
-        : [];
-    const validTypes = rawTypes.filter(
-      (t): t is VenueType =>
-        typeof t === "string" && VENUE_TYPES.some((item) => item.value === t)
+    const validTypes = toStringList(search.type).filter((t): t is VenueType =>
+      VENUE_TYPES.some((item) => item.value === t)
     );
-
-    const rawTopics = Array.isArray(search.topic)
-      ? search.topic
-      : typeof search.topic === "string"
-        ? [search.topic]
-        : [];
-    const validTopics = rawTopics.filter(
-      (t): t is string => typeof t === "string" && topics.includes(t)
+    const validTopics = toStringList(search.topic).filter((t) =>
+      topics.includes(t)
     );
 
     return {
@@ -93,6 +84,8 @@ export const Route = createFileRoute("/publications")({
       topic: validTopics.length ? validTopics : undefined,
     };
   },
+  loader: () => getPublicationAbstracts(),
+  staleTime: Infinity,
   head: () => ({
     meta: [
       { title: "Publications" },
@@ -116,7 +109,11 @@ function EntryLinks({ links }: { links?: PublicationLink[] }) {
             href={link.href}
             target="_blank"
             rel="noreferrer"
-            className={buttonVariants({ variant: "outline", size: "xs" })}
+            className={buttonVariants({
+              variant: "outline",
+              size: "xs",
+              className: "text-base",
+            })}
           >
             {link.label}
             <span className="sr-only"> (opens in a new tab)</span>
@@ -135,8 +132,13 @@ function PublicationsLayout() {
     topic: selectedTopics = [],
   } = Route.useSearch();
   const navigate = Route.useNavigate();
-  const params = useParams({ strict: false }) as { publicationId?: string };
+  const params = useParams({ strict: false });
   const [query, setQuery] = useState(q ?? "");
+  const [prevQ, setPrevQ] = useState(q);
+  if (q !== prevQ) {
+    setPrevQ(q);
+    setQuery(q ?? "");
+  }
   const [filtersOpen, setFiltersOpen] = useState(false);
   const detailScrollRef = useRef<HTMLDivElement>(null);
 
@@ -148,18 +150,15 @@ function PublicationsLayout() {
     selected.length + selectedTypes.length + selectedTopics.length;
   const hasFilters = Boolean(query || activeFilterCount);
 
-  const results = allPublications.filter(
-    (p) =>
-      (selected.length === 0 || selected.includes(p.conference)) &&
-      (selectedTypes.length === 0 || selectedTypes.includes(p.venueType)) &&
-      (selectedTopics.length === 0 ||
-        selectedTopics.every((t) => p.tags.includes(t))) &&
-      matchesQuery(p, query)
-  );
+  const results = filterPublications({
+    q: query,
+    venue: selected,
+    type: selectedTypes,
+    topic: selectedTopics,
+  });
 
   const hasVenueOrTypeFilter = selected.length > 0 || selectedTypes.length > 0;
   const filteredDissertation =
-    dissertation &&
     !hasVenueOrTypeFilter &&
     matchesEntryFilters(dissertation, { query, selectedTopics })
       ? dissertation
@@ -178,8 +177,9 @@ function PublicationsLayout() {
 
   const selectedId = params.publicationId ?? results[0]?.id;
 
-  function updateQuery(value: string) {
-    setQuery(value);
+  function updateSearch(
+    updater: (prev: PublicationsSearch) => PublicationsSearch
+  ) {
     navigate({
       to: params.publicationId
         ? "/publications/$publicationId"
@@ -187,62 +187,33 @@ function PublicationsLayout() {
       params: params.publicationId
         ? { publicationId: params.publicationId }
         : undefined,
-      search: (prev) => ({ ...prev, q: value || undefined }),
+      search: updater,
       replace: true,
+    });
+  }
+
+  function updateQuery(value: string) {
+    setQuery(value);
+    startTransition(() => {
+      updateSearch((prev) => ({ ...prev, q: value || undefined }));
     });
   }
 
   function updateVenues(next: string[]) {
-    navigate({
-      to: params.publicationId
-        ? "/publications/$publicationId"
-        : "/publications",
-      params: params.publicationId
-        ? { publicationId: params.publicationId }
-        : undefined,
-      search: (prev) => ({ ...prev, venue: next.length ? next : undefined }),
-      replace: true,
-    });
+    updateSearch((prev) => ({ ...prev, venue: next.length ? next : undefined }));
   }
 
   function updateTypes(next: VenueType[]) {
-    navigate({
-      to: params.publicationId
-        ? "/publications/$publicationId"
-        : "/publications",
-      params: params.publicationId
-        ? { publicationId: params.publicationId }
-        : undefined,
-      search: (prev) => ({ ...prev, type: next.length ? next : undefined }),
-      replace: true,
-    });
+    updateSearch((prev) => ({ ...prev, type: next.length ? next : undefined }));
   }
 
   function updateTopics(next: string[]) {
-    navigate({
-      to: params.publicationId
-        ? "/publications/$publicationId"
-        : "/publications",
-      params: params.publicationId
-        ? { publicationId: params.publicationId }
-        : undefined,
-      search: (prev) => ({ ...prev, topic: next.length ? next : undefined }),
-      replace: true,
-    });
+    updateSearch((prev) => ({ ...prev, topic: next.length ? next : undefined }));
   }
 
   function clearFilters() {
     setQuery("");
-    navigate({
-      to: params.publicationId
-        ? "/publications/$publicationId"
-        : "/publications",
-      params: params.publicationId
-        ? { publicationId: params.publicationId }
-        : undefined,
-      search: {},
-      replace: true,
-    });
+    updateSearch(() => ({}));
   }
 
   const hasDetailRoute = Boolean(params.publicationId);
@@ -265,50 +236,52 @@ function PublicationsLayout() {
           hasDetailRoute && "hidden m3-exp:flex"
         )}
       >
-        <InputGroup className="shrink-0">
-          <InputGroupAddon align="inline-start">
-            <Search aria-hidden="true" />
-          </InputGroupAddon>
-          <InputGroupInput
-            type="search"
-            value={query}
-            onChange={(e) => updateQuery(e.target.value)}
-            placeholder="Search papers, authors…"
-            aria-label="Search publications"
-            className="[&::-webkit-search-cancel-button]:hidden"
-          />
-          {query && (
+        <search className="shrink-0">
+          <InputGroup>
+            <InputGroupAddon align="inline-start">
+              <Search aria-hidden="true" />
+            </InputGroupAddon>
+            <InputGroupInput
+              type="search"
+              value={query}
+              onChange={(e) => updateQuery(e.target.value)}
+              placeholder="Search papers, authors…"
+              aria-label="Search publications"
+              className="[&::-webkit-search-cancel-button]:hidden"
+            />
+            {query && (
+              <InputGroupAddon align="inline-end">
+                <InputGroupButton
+                  size="icon-xs"
+                  onClick={() => updateQuery("")}
+                  aria-label="Clear search"
+                >
+                  <X aria-hidden="true" />
+                </InputGroupButton>
+              </InputGroupAddon>
+            )}
             <InputGroupAddon align="inline-end">
               <InputGroupButton
-                size="icon-xs"
-                onClick={() => updateQuery("")}
-                aria-label="Clear search"
+                size="sm"
+                onClick={() => setFiltersOpen((prev) => !prev)}
+                aria-expanded={filtersOpen}
+                aria-label="Toggle filters"
+                className={cn(
+                  "rounded-full",
+                  (filtersOpen || activeFilterCount > 0) &&
+                    "bg-secondary-container text-on-secondary-container"
+                )}
               >
-                <X aria-hidden="true" />
+                <SlidersHorizontal aria-hidden="true" />
+                {activeFilterCount > 0 && (
+                  <span className="text-xs font-medium tabular-nums">
+                    {activeFilterCount}
+                  </span>
+                )}
               </InputGroupButton>
             </InputGroupAddon>
-          )}
-          <InputGroupAddon align="inline-end">
-            <InputGroupButton
-              size="sm"
-              onClick={() => setFiltersOpen((prev) => !prev)}
-              aria-expanded={filtersOpen}
-              aria-label="Toggle filters"
-              className={cn(
-                "rounded-full",
-                (filtersOpen || activeFilterCount > 0) &&
-                  "bg-secondary-container text-on-secondary-container"
-              )}
-            >
-              <SlidersHorizontal aria-hidden="true" />
-              {activeFilterCount > 0 && (
-                <span className="text-xs font-medium tabular-nums">
-                  {activeFilterCount}
-                </span>
-              )}
-            </InputGroupButton>
-          </InputGroupAddon>
-        </InputGroup>
+          </InputGroup>
+        </search>
 
         {/* Scrollable Publications List Pane */}
         <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-4xl bg-pane-supporting">
@@ -411,13 +384,16 @@ function PublicationsLayout() {
           </Collapsible>
 
           <div className="flex items-center justify-between gap-2 px-4 pt-4 pb-2">
-            <h2 className="font-heading text-base font-medium tracking-tight text-on-surface">
+            <h1 className="font-heading text-base font-medium tracking-tight text-on-surface m3-exp:hidden">
+              Publications
+            </h1>
+            <h2 className="hidden font-heading text-base font-medium tracking-tight text-on-surface m3-exp:block">
               Publications
             </h2>
             <span
               role="status"
               aria-live="polite"
-              className="text-xs font-medium text-on-surface-variant tabular-nums"
+              className="text-base font-medium text-on-surface-variant tabular-nums"
             >
               {totalMatchCount} {totalMatchCount === 1 ? "entry" : "entries"}
             </span>
@@ -464,11 +440,11 @@ function PublicationsLayout() {
                               <VenueTag
                                 venueType={p.venueType}
                                 label={p.conference}
-                                className="h-5 px-2 text-[11px]"
+                                className="px-2.5 py-0.5 text-base"
                               />
                               <span
                                 className={cn(
-                                  "text-xs font-medium tabular-nums",
+                                  "text-base font-medium tabular-nums",
                                   active
                                     ? "text-on-secondary-container/80"
                                     : "text-on-surface-variant"
@@ -477,12 +453,12 @@ function PublicationsLayout() {
                                 {p.year}
                               </span>
                             </div>
-                            <h3 className="line-clamp-2 font-heading text-sm leading-snug font-medium">
+                            <h3 className="line-clamp-2 font-heading text-base leading-snug font-medium">
                               {p.title}
                             </h3>
                             <p
                               className={cn(
-                                "line-clamp-1 text-xs",
+                                "line-clamp-1 text-base",
                                 active
                                   ? "text-on-secondary-container/80"
                                   : "text-on-surface-variant"
@@ -514,13 +490,13 @@ function PublicationsLayout() {
                   <>
                     <Separator />
                     <section className="px-1">
-                      <h3 className="mb-2 px-1 text-xs font-medium text-on-surface-variant">
+                      <h3 className="mb-2 px-1 text-base font-medium text-on-surface-variant">
                         Ph.D. Dissertation
                       </h3>
                       <div className="rounded-lg bg-pane-primary p-3.5">
                         <div className="flex items-center justify-between gap-2">
                           {filteredDissertation.institution && (
-                            <Badge className="h-5 gap-1.5 border-transparent bg-thesis-soft px-2 text-[11px] text-thesis-soft-foreground">
+                            <Badge className="gap-1.5 border-transparent bg-thesis-soft px-2.5 py-0.5 text-base text-thesis-soft-foreground">
                               <span
                                 aria-hidden="true"
                                 className="size-1.5 shrink-0 rounded-full bg-thesis-swatch"
@@ -528,11 +504,11 @@ function PublicationsLayout() {
                               {filteredDissertation.institution}
                             </Badge>
                           )}
-                          <span className="text-xs text-on-surface-variant tabular-nums">
+                          <span className="text-base text-on-surface-variant tabular-nums">
                             {filteredDissertation.year}
                           </span>
                         </div>
-                        <p className="mt-1.5 font-heading text-sm leading-snug font-medium text-on-surface">
+                        <p className="mt-1.5 font-heading text-base leading-snug font-medium text-on-surface">
                           {filteredDissertation.title}
                         </p>
                         <EntryLinks links={filteredDissertation.links} />
@@ -545,7 +521,7 @@ function PublicationsLayout() {
                   <>
                     <Separator />
                     <section className="px-1">
-                      <h3 className="mb-2 px-1 text-xs font-medium text-on-surface-variant">
+                      <h3 className="mb-2 px-1 text-base font-medium text-on-surface-variant">
                         Other Manuscripts
                       </h3>
                       <ul className="flex flex-col gap-2">
@@ -555,14 +531,14 @@ function PublicationsLayout() {
                             className="rounded-lg bg-pane-primary p-3.5"
                           >
                             <div className="flex items-center justify-between gap-2">
-                              <span className="text-xs font-medium text-on-surface-variant">
+                              <span className="text-base font-medium text-on-surface-variant">
                                 {item.venueOrNote}
                               </span>
-                              <span className="text-xs text-on-surface-variant tabular-nums">
+                              <span className="text-base text-on-surface-variant tabular-nums">
                                 {item.year}
                               </span>
                             </div>
-                            <p className="mt-1 font-heading text-sm leading-snug font-medium text-on-surface">
+                            <p className="mt-1 font-heading text-base leading-snug font-medium text-on-surface">
                               {item.title}
                             </p>
                             <EntryLinks links={item.links} />
