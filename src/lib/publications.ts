@@ -1,6 +1,6 @@
 /** Used to emphasize the site owner in author lists. Must match the strings in `authors`. */
 export const OWNER_NAME = "Keegan Yao";
-export const ADVISOR_NAME = "Pankaj K. Agarwal";
+const ADVISOR_NAME = "Pankaj K. Agarwal";
 
 export type VenueType = "conference" | "journal" | "workingPaper";
 
@@ -175,7 +175,7 @@ const raw: Publication[] = [
     year: 2025,
     pages: "pp. 4809–4826",
     description:
-      "First near-linear time (1+\u03B5)-approximation algorithm for the 'average' of multiple distributions.",
+      "First near-linear time (1+\u03B5)-approximation algorithm for the \u2018average\u2019 of multiple distributions.",
     abstract:
       `Given a set of probability distributions, the Wasserstein barycenter problem asks to compute a distribution that minimizes the average Wasserstein distance, or optimal transport cost, from all the input distributions. Wasserstein barycenters preserve common geometric features of the input distributions, making them useful in machine learning and data analytics tasks.
       
@@ -221,25 +221,25 @@ const raw: Publication[] = [
     href: "https://par.nsf.gov/servlets/purl/10513306",
     conference: "SODA",
     year: 2024,
-    pages: "pp. 4514-4529",
+    pages: "pp. 4514–4529",
     description:
       "First \u03B5-approximation algorithms for semi-discrete optimal transport achieving either log\u03B5 dependence, or near-linear dependence in n, plus an improved discrete OT algorithm.",
     abstract:
       `Given a $d$-dimensional continuous (resp. discrete) probability distribution $\\mu$ and a discrete distribution $\\nu$, the semi-discrete (resp. discrete) optimal transport (OT) problem asks for computing a minimum-cost plan to transport mass from $\\mu$ to $\\nu$. We assume $n$ to be the number of points in the support of the discrete distributions. In this paper, we present three approximation algorithms for the OT problem with strong provable guarantees.  
       
-      $\\textbf{(i) Additive approximation for semi-discrete OT:}$ For any parameter $\\varepsilon > 0$, we present an algorithm that computes a semi-discrete transport plan $\\tilde{\\tau}$ with cost
+      **(i) Additive approximation for semi-discrete OT:** For any parameter $\\varepsilon > 0$, we present an algorithm that computes a semi-discrete transport plan $\\tilde{\\tau}$ with cost
       
       $w(\\tilde{\\tau}) \\leq w(\\tau^*) + \\varepsilon$
       
       in $n^{O(d)} \\log \\frac{\\mathrm{D}}{\\varepsilon}$ time. Here, $\\tau^*$ is the optimal transport plan, $\\mathrm{D}$ is the diameter of the supports of $\\mu$ and $\\nu$, and we assume we have access to an oracle that outputs the mass of $\\mu$ inside a constant-complexity region in $O(1)$ time. Our algorithm works for several ground distances, including the $L_p$-norm and the squared-Euclidean distance.  
       
-      $\\textbf{(ii) Relative approximation for semi-discrete OT:}$ For any parameter $\\varepsilon > 0$, we present an algorithm that computes a semi-discrete transport plan $\\tilde{\\tau}$ with cost
+      **(ii) Relative approximation for semi-discrete OT:** For any parameter $\\varepsilon > 0$, we present an algorithm that computes a semi-discrete transport plan $\\tilde{\\tau}$ with cost
       
       $w(\\tilde{\\tau}) \\leq (1+\\varepsilon)w(\\tau^*)$
       
       in $n\\log(n)\\cdot(\\varepsilon^{-1}\\log\\log n)^{O(d)}$ expected time. Here, $\\tau^*$ is the optimal transport plan, and we assume we have access to an oracle that outputs the mass of $\\mu$ inside an orthogonal box in $O(1)$ time. The ground distance is any $L_p$-norm.  
       
-      $\\textbf{(iii) Relative approximation for discrete OT:}$ For any parameter $\\varepsilon > 0$, we present a Monte Carlo algorithm that computes a transport plan $\\tilde{\\tau}$ with expected cost
+      **(iii) Relative approximation for discrete OT:** For any parameter $\\varepsilon > 0$, we present a Monte Carlo algorithm that computes a transport plan $\\tilde{\\tau}$ with expected cost
       
       $w(\\tilde{\\tau}) \\leq (1+\\varepsilon)w(\\tau^*)$
       
@@ -258,7 +258,7 @@ const raw: Publication[] = [
     href: "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9676613",
     conference: "Trans. Inf. Theory",
     year: 2022,
-    pages: "pp. 3144-3163",
+    pages: "pp. 3144–3163",
     description:
       "Strengthening entropic uncertainty relations via quantum sampling, with applications in quantum cryptography.",
     abstract:
@@ -275,7 +275,7 @@ const raw: Publication[] = [
     href: "https://drops.dagstuhl.de/storage/00lipics/lipics-vol191-cpm2021/LIPIcs.CPM.2021.25/LIPIcs.CPM.2021.25.pdf",
     conference: "CPM",
     year: 2021,
-    pages: "pp. 25:1-25:23",
+    pages: "pp. 25:1–25:23",
     description:
       "Efficiently computing the completion of two trees with minimum Robinson-Foulds distance, and a near-linear time 2-approximation.",
     abstract:
@@ -294,9 +294,9 @@ const raw: Publication[] = [
   },
 ];
 
-export type NonPublishedKind = "thesis" | "manuscript";
+type NonPublishedKind = "thesis" | "manuscript";
 
-export type NonPublishedWork = {
+type NonPublishedWork = {
   id: string;
   kind: NonPublishedKind;
   title: string;
@@ -312,7 +312,7 @@ export type NonPublishedWork = {
   links?: PublicationLink[];
 };
 
-export type DissertationEntry = {
+type DissertationEntry = {
   id: string;
   title: string;
   authors: string[];
@@ -359,7 +359,7 @@ export const otherManuscripts: NonPublishedWork[] = [
     authors: [OWNER_NAME],
     year: 2019,
     venueOrNote: "Manuscript / Preprint",
-    description: "Expository paper from the University of Chicago's Mathematics REU program on splitting theorems under nonnegative sectional curvature.",
+    description: "Expository paper from the University of Chicago’s Mathematics REU program on splitting theorems under nonnegative sectional curvature.",
     tags: ["Other"],
     links: [
       { label: "math.uchicago.edu", href: "https://math.uchicago.edu/~may/REU2019/REUPapers/Yao,Keegan.pdf" },
@@ -368,20 +368,19 @@ export const otherManuscripts: NonPublishedWork[] = [
 ];
 
 /** Newest first. Ties keep the order written above. */
-export const publications: Publication[] = [...raw].sort(
+export const publications: Publication[] = raw.toSorted(
   (a, b) => b.year - a.year
 );
 
-/** Newest first. Ties keep the order written in the data file. */
-export const allPublications: Publication[] = [...publications].sort(
-  (a, b) => b.year - a.year
-);
+export const featuredPublications: Publication[] = publications
+  .filter((item) => item.featuredOrder !== undefined)
+  .toSorted((a, b) => a.featuredOrder! - b.featuredOrder!);
 
 export const venues: string[] = [
-  ...new Set(allPublications.map((p) => p.conference)),
+  ...new Set(publications.map((p) => p.conference)),
 ];
 
-export const PINNED_TOPICS = [
+const PINNED_TOPICS = [
   "Optimal Transport",
   "Approximation Algorithms",
   "Clustering",
@@ -391,11 +390,11 @@ export const PINNED_TOPICS = [
   "Computational Geometry",
 ] as const;
 
-export const TRAILING_TOPICS = ["Other"] as const;
+const TRAILING_TOPICS = ["Other"] as const;
 
 const pinnedSet = new Set<string>(PINNED_TOPICS);
 const trailingSet = new Set<string>(TRAILING_TOPICS);
-const usedTopics = new Set(allPublications.flatMap((p) => p.tags));
+const usedTopics = new Set(publications.flatMap((p) => p.tags));
 
 const middleTopics = [...usedTopics]
   .filter((t) => !pinnedSet.has(t) && !trailingSet.has(t))
@@ -440,7 +439,6 @@ const FULL_VENUE_NAMES: Record<string, string> = {
 type ConferenceProceedingsSpec = {
   title: string;
   yearOffset: number;
-  editionOverrides?: Record<number, number>;
 };
 
 const CONFERENCE_PROCEEDINGS: Record<string, ConferenceProceedingsSpec> = {
@@ -464,10 +462,6 @@ const CONFERENCE_PROCEEDINGS: Record<string, ConferenceProceedingsSpec> = {
     title: "Annual Symposium on Combinatorial Pattern Matching",
     yearOffset: 1989,
   },
-};
-
-const JOURNAL_NAMES: Record<string, string> = {
-  "IEEE Trans. Inf. Theory": "IEEE Transactions on Information Theory",
 };
 
 function formatOrdinal(n: number): string {
@@ -495,19 +489,38 @@ export function formatVenueFullName(p: Publication): string {
 }
 
 export function getPublication(id: string): Publication | undefined {
-  return allPublications.find((p) => p.id === id);
+  return publications.find((p) => p.id === id);
 }
 
 export function getAdjacent(id: string) {
-  const i = allPublications.findIndex((p) => p.id === id);
+  const i = publications.findIndex((p) => p.id === id);
   return {
-    newer: i > 0 ? allPublications[i - 1] : null,
-    older:
-      i >= 0 && i < allPublications.length - 1 ? allPublications[i + 1] : null,
+    newer: i > 0 ? publications[i - 1] : null,
+    older: i >= 0 && i < publications.length - 1 ? publications[i + 1] : null,
   };
 }
 
-export type SearchableEntry = {
+export function filterPublications({
+  q = "",
+  venue = [],
+  type = [],
+  topic = [],
+}: {
+  q?: string;
+  venue?: string[];
+  type?: VenueType[];
+  topic?: string[];
+}): Publication[] {
+  return publications.filter(
+    (p) =>
+      (venue.length === 0 || venue.includes(p.conference)) &&
+      (type.length === 0 || type.includes(p.venueType)) &&
+      (topic.length === 0 || topic.every((t) => p.tags.includes(t))) &&
+      matchesQuery(p, q)
+  );
+}
+
+type SearchableEntry = {
   title: string;
   authors: string[];
   year: number;
@@ -573,15 +586,15 @@ export function formatCitation(p: Publication): string {
 
 function formatBibtexVenue(p: Publication): string {
   if (p.venueType === "conference") {
-    const spec = CONFERENCE_PROCEEDINGS[p.conference];
-    if (spec) {
-      const edition = spec.editionOverrides?.[p.year] ?? p.year - spec.yearOffset;
+    if (Object.hasOwn(CONFERENCE_PROCEEDINGS, p.conference)) {
+      const spec = CONFERENCE_PROCEEDINGS[p.conference];
+      const edition = p.year - spec.yearOffset;
       return `Proceedings of the ${formatOrdinal(edition)} ${spec.title}`;
     }
     return `Proceedings of the ${formatVenueFullName(p)}`;
   }
 
-  return JOURNAL_NAMES[p.conference] ?? formatVenueFullName(p);
+  return formatVenueFullName(p);
 }
 
 function formatBibtexPages(pages?: string): string | undefined {
@@ -594,9 +607,10 @@ export function getBibtex(p: Publication): string {
     return p.bibtex.trim();
   }
 
+  const firstAuthor = p.authors.at(0) ?? "";
   const firstAuthorLast =
-    p.authors[0]
-      ?.trim()
+    firstAuthor
+      .trim()
       .split(/\s+/)
       .pop()
       ?.toLowerCase()

@@ -1,383 +1,105 @@
 import { AuthorHoverCard } from "@/components/author-hover-card";
-import Particles from "@/components/Particles";
+import { CorrespondenceFooter } from "@/components/correspondence-footer";
 import { Badge } from "@/components/ui/badge";
-import {
-  BentoBody,
-  BentoCard,
-  BentoGrid,
-  BentoHeadline,
-  BentoLabel,
-} from "@/components/ui/bento";
-import { buttonVariants } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
-import { posters, socials, talks, teaching } from "@/lib/constants";
-import { cn } from "@/lib/utils";
+import { posters, talks, teaching } from "@/lib/constants";
+import { dissertation } from "@/lib/publications";
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowDown, Download, FlaskConical, ImageIcon } from "lucide-react";
-import type { ReactNode } from "react";
+import { ArrowUpRight } from "lucide-react";
+
+const RESEARCH_AREAS = [
+  "Optimal transport",
+  "Clustering",
+  "Computational geometry",
+  "Boosting",
+  "Approximation algorithms",
+] as const;
+
+const TOOLS = ["Python", "PyTorch"] as const;
 
 export const Route = createFileRoute("/about")({
+  head: () => ({
+    meta: [
+      { title: "About — Keegan Yao" },
+      {
+        name: "description",
+        content:
+          "Background, dissertation, talks, posters, and teaching by Keegan Yao.",
+      },
+    ],
+  }),
   component: AboutPage,
 });
 
-/**
- * Image frame. Pass `src` to show a real photo; without it you get a
- * placeholder so the layout is easy to judge before you have images.
- */
-function Figure({
-  src,
-  alt,
-  caption,
-  className,
-}: {
-  src?: string;
-  alt: string;
-  caption?: string;
-  className?: string;
-}) {
-  return (
-    <figure className={cn("w-full", className)}>
-      <div className="relative aspect-4/3 overflow-hidden rounded-2xl border bg-muted shadow-sm ring-1 ring-foreground/5">
-        {src ? (
-          <img
-            src={src}
-            alt={alt}
-            className="size-full object-fill"
-            loading="lazy"
-          />
-        ) : (
-          <div
-            role="img"
-            aria-label={alt}
-            className="flex size-full flex-col items-center justify-center gap-2 bg-linear-to-br from-primary/15 via-muted to-muted text-muted-foreground"
-          >
-            <ImageIcon className="size-8" aria-hidden />
-            <span className="max-w-[16rem] text-center text-sm">{alt}</span>
-          </div>
-        )}
-      </div>
-      {caption && (
-        <figcaption className="mt-3 text-sm text-muted-foreground">
-          {caption}
-        </figcaption>
-      )}
-    </figure>
-  );
-}
+const termsOf = (t: string | readonly string[]) =>
+  typeof t === "string" ? [t] : t;
 
-/**
- * One alternating row. Write the copy as children (JSX, links, badges: whatever).
- * `flip` puts the image on the left on desktop. On mobile the image always
- * comes after the text.
- */
-function Row({
-  id,
-  title,
-  flip = false,
-  figure,
-  children,
-}: {
-  id: string;
-  title: string;
-  flip?: boolean;
-  figure: ReactNode;
-  children: ReactNode;
-}) {
-  return (
-    <section
-      id={id}
-      aria-labelledby={`${id}-title`}
-      className="mx-auto grid max-w-6xl scroll-mt-20 items-center gap-10 px-6 py-16 md:grid-cols-2 md:gap-16 md:py-24"
-    >
-      <div className={cn("space-y-5", flip && "md:order-2")}>
-        <h2
-          id={`${id}-title`}
-          className="text-3xl font-semibold tracking-tight sm:text-4xl"
-        >
-          {title}
-        </h2>
-        <div className="typeset max-w-prose text-[1.125rem] text-muted-foreground [&_strong]:text-foreground">
-          {children}
-        </div>
-      </div>
-      <div className={cn(flip && "md:order-1")}>{figure}</div>
-    </section>
-  );
-}
+const teachingRows = teaching.flatMap((group) =>
+  group.courses.map((course) => ({
+    institution: group.institution,
+    name: course.name,
+    terms: termsOf(course.term).join(", "),
+    termCount: termsOf(course.term).length,
+  }))
+);
+
+const termCount = teachingRows.reduce((n, row) => n + row.termCount, 0);
 
 function AboutPage() {
-  const termsOf = (t: string | readonly string[]) =>
-    typeof t === "string" ? [t] : t;
-
-  const termCount = teaching.reduce(
-    (n, g) => n + g.courses.reduce((m, c) => m + termsOf(c.term).length, 0),
-    0
-  );
-
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <div id="top">
-        {/* ------------------------------ Hero ------------------------------ */}
-        <section className="relative isolate overflow-hidden">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute top-0 left-1/2 -z-10 h-112 w-4xl -translate-x-1/2 rounded-full bg-primary/20 blur-3xl"
-          />
-          <div className="mx-auto max-w-4xl px-6 pt-24 pb-20 text-center sm:pt-32">
-            <h1 className="text-5xl font-bold tracking-tight text-balance sm:text-7xl">
-              Lifting pointwise geometry to dataset geometry
-            </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-balance text-muted-foreground sm:text-xl">
-              I'm Keegan, a recent Ph.D. graduate in computer science from Duke
-              University.
-            </p>
+    <div className="mx-auto flex w-full max-w-7xl flex-col gap-12 px-4 py-4 m3-md:gap-16 m3-md:px-6 m3-md:py-6">
+      {/* Band 1: Editorial Hero Pane */}
+      <header className="flex w-full flex-col gap-8 rounded-4xl bg-hero-surface p-6 text-on-hero-surface m3-md:gap-10 m3-md:p-8 m3-exp:p-10 m3-lg:p-12">
+        <div>
+          <h1 className="mt-2 max-w-[20ch] font-sans text-[clamp(2rem,8.5vw,3.75rem)] leading-[1.04] font-normal tracking-[-0.035em] text-balance text-on-hero-surface">
+            Lifting pointwise geometry to dataset geometry
+          </h1>
+          <p className="mt-5 max-w-[48ch] text-base leading-[1.65] text-pretty text-on-hero-surface/85 m3-md:text-lg m3-exp:text-xl m3-exp:leading-[1.58]">
+            I’m Keegan, a recent Ph.D. graduate in computer science from Duke
+            University.
+          </p>
+        </div>
 
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-              <a
-                href="/cv.pdf"
-                className={buttonVariants({ variant: "default", size: "lg" })}
-              >
-                <Download aria-hidden /> Download CV
-              </a>
-              <a
-                href="#phd"
-                className={buttonVariants({ size: "lg", variant: "ghost" })}
-              >
-                Read my story <ArrowDown aria-hidden />
-              </a>
-            </div>
+        <dl className="grid gap-4 border-t border-on-hero-surface/15 pt-6 m3-md:grid-cols-3 m3-md:gap-8">
+          <div>
+            <dt className="text-xs font-normal tracking-wide text-on-hero-surface/75">
+              Education
+            </dt>
+            <dd className="mt-1 text-sm font-medium text-on-hero-surface tabular-nums">
+              Duke Ph.D. ’26, UConn B.Sc. ’21
+            </dd>
           </div>
-        </section>
-        <Separator />
-        {/* ------------------------------ Bento Grid ------------------------------ */}
-        <section
-          id="glance"
-          aria-labelledby="glance-title"
-          className="mx-auto max-w-384 scroll-mt-20 border-x border-border px-6 py-12 md:py-16"
-        >
-          <h2
-            id="glance-title"
-            className="mb-8 text-3xl font-semibold tracking-tight sm:text-4xl"
-          >
-            The short version
-          </h2>
-          <BentoGrid>
-            {/* ── Dissertation (4 cols, 2 rows) + Education + Links stacked beside it ── */}
-            <BentoCard
-              title="Dissertation"
-              icon={FlaskConical}
-              colSpan={4}
-              rowSpan={2}
-              tone="pastel"
-              className="relative overflow-hidden"
-            >
-              <BentoHeadline size="lg" className="z-10">
-                Efficient Algorithms for Optimal Transport in Geometric Settings
-              </BentoHeadline>
-              <div className="h-100 w-full mask-[linear-gradient(to_right,transparent,black_15%,black_85%,transparent),linear-gradient(to_bottom,transparent,black_15%,black_85%,transparent)] mask-intersect">
-                <Particles
-                  particleColors={["#fff", "#fff", "#c86d2d"]}
-                  particleCount={2660}
-                  particleSpread={12}
-                  speed={0.025}
-                  particleBaseSize={100}
-                  glow={0.4}
-                  twinkle={0.2}
-                  moveParticlesOnHover={false}
-                  sizeRandomness={1.5}
-                  shape="circle"
-                  drift="none"
-                  driftSpeed={1}
-                  alphaParticles
-                  cameraDistance={20}
-                  disableRotation
-                  variation={6}
-                  opacity={1}
-                  clickBurst={false}
-                  intro
-                />
-              </div>
-            </BentoCard>
+          <div>
+            <dt className="text-xs font-normal tracking-wide text-on-hero-surface/75">
+              Focus
+            </dt>
+            <dd className="mt-1 text-sm font-medium text-on-hero-surface">
+              Computational optimal transport &amp; ML
+            </dd>
+          </div>
+          <div>
+            <dt className="text-xs font-normal tracking-wide text-on-hero-surface/75">
+              Location
+            </dt>
+            <dd className="mt-1 text-sm font-medium text-on-hero-surface">
+              Burlington, VT
+            </dd>
+          </div>
+        </dl>
+      </header>
 
-            <BentoCard aria-label="Education" colSpan={2}>
-              <BentoHeadline>Education</BentoHeadline>
-              <ul className="mt-auto space-y-3">
-                <li>
-                  <p className="font-semibold">PhD, Computer Science</p>
-                  <BentoBody>Duke University · 2026</BentoBody>
-                </li>
-                <li>
-                  <p className="font-semibold">
-                    BSc, Computer Science &amp; Mathematics
-                  </p>
-                  <BentoBody>
-                    University of Connecticut · 2021, Summa Cum Laude
-                  </BentoBody>
-                </li>
-              </ul>
-            </BentoCard>
-
-            <BentoCard aria-label="Links" colSpan={2} tone="muted">
-              <BentoHeadline>Find me elsewhere</BentoHeadline>
-              <ul className="mt-auto flex flex-wrap gap-2">
-                {socials.slice(1).map((social) => (
-                  <li key={social.label}>
-                    <a
-                      href={social.href}
-                      aria-label={social.label}
-                      title={social.label}
-                      className="grid size-11 place-items-center rounded-full bg-foreground/10 transition-colors hover:bg-foreground/20 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-                    >
-                      {social.icon}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              <BentoBody>Based in Burlington, VT</BentoBody>
-            </BentoCard>
-
-            {/* ── Talks (2 cols, 3 rows) + Posters + Teaching + Topics ── */}
-            <BentoCard
-              aria-label="Talks"
-              colSpan={2}
-              rowSpan={3}
-              tone="accent"
-              className="@xl:row-span-2"
-            >
-              <div className="flex flex-wrap items-baseline justify-between gap-x-2">
-                <BentoHeadline>Talks</BentoHeadline>
-                <span className="text-xs whitespace-nowrap opacity-75">
-                  8 invited &amp; conference
-                </span>
-              </div>
-              <ul className="mt-3 flex flex-1 flex-col justify-between gap-2.5">
-                {talks.map((talk) => (
-                  <li
-                    key={`${talk.title}-${talk.venue}`}
-                    className="border-b border-current/15 pb-2 last:border-none last:pb-0"
-                  >
-                    <p className="text-sm leading-snug">{talk.title}</p>
-                    <span className="text-xs font-semibold">{talk.venue}</span>
-                  </li>
-                ))}
-              </ul>
-            </BentoCard>
-
-            <BentoCard aria-label="Posters" colSpan={2} rowSpan={2}>
-              <div className="flex flex-wrap items-baseline justify-between gap-x-2">
-                <BentoHeadline>Posters</BentoHeadline>
-                <span className="text-xs whitespace-nowrap text-muted-foreground">
-                  3 presented
-                </span>
-              </div>
-              <ul className="mt-3 flex flex-col gap-3">
-                {posters.map((poster) => (
-                  <li
-                    key={`${poster.title}-${poster.venue}`}
-                    className="border-b border-border/60 pb-3 last:border-none last:pb-0"
-                  >
-                    <p className="text-sm font-medium text-pretty">
-                      {poster.title}
-                    </p>
-                    <span className="text-xs text-muted-foreground">
-                      {poster.venue}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </BentoCard>
-
-            <BentoCard
-              aria-label="Teaching Assistant"
-              colSpan={2}
-              rowSpan={2}
-              tone="muted"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <BentoHeadline>Teaching Assistant</BentoHeadline>
-                <Badge variant="outline" className="shrink-0">
-                  {termCount} terms
-                </Badge>
-              </div>
-
-              <div className="flex flex-1 flex-col justify-evenly gap-3">
-                {teaching.map((group, _) => (
-                  <div key={group.institution}>
-                    <div className="flex items-baseline justify-between gap-2">
-                      <BentoLabel className="opacity-100">
-                        {group.institution}
-                      </BentoLabel>
-                      <span className="shrink-0 text-xs whitespace-nowrap text-muted-foreground">
-                        {group.courses.length} courses
-                      </span>
-                    </div>
-                    <ul className="mt-2 space-y-1.5 text-sm">
-                      {group.courses.map((course) => (
-                        <li
-                          key={`${course.name}-${course.term}`}
-                          className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5"
-                        >
-                          <span className="text-muted-foreground">
-                            {course.name}
-                          </span>
-                          <span className="ml-auto shrink-0 text-xs text-muted-foreground/80 tabular-nums">
-                            {termsOf(course.term).join(", ")}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </BentoCard>
-
-            <BentoCard aria-label="Topics and Tools" colSpan={4}>
-              <BentoHeadline>Topics &amp; Tools</BentoHeadline>
-              <div className="mt-auto space-y-2.5">
-                <div className="flex flex-col gap-2">
-                  <BentoLabel>Topics</BentoLabel>
-                  <div className="flex flex-wrap gap-1.5">
-                    {[
-                      "Optimal transport",
-                      "Clustering",
-                      "Computational geometry",
-                      "Boosting",
-                      "Approximation algorithms",
-                    ].map((m) => (
-                      <Badge key={m} variant="secondary">
-                        {m}
-                      </Badge>
-                    ))}
-                  </div>
-                </div>
-                <div className="flex flex-col gap-2">
-                  <BentoLabel>Tools</BentoLabel>
-                  <div className="flex flex-wrap gap-1.5">
-                    {["Python", "PyTorch"].map((t) => (
-                      <Badge key={t} variant="outline">
-                        {t}
-                      </Badge>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </BentoCard>
-          </BentoGrid>
-        </section>
-        <Separator />
-        {/* ----------------------- Alternating sections ---------------------- */}
-        <Row
+      {/* Band 2: Biography & Dissertation Spotlight */}
+      <section
+        aria-label="Biography and dissertation"
+        className="flex w-full flex-col gap-10 m3-md:gap-12"
+      >
+        <div
           id="phd"
-          title="Ph.D. work"
-          figure={
-            <Figure
-              src="https://commons.wikimedia.org/wiki/Special:FilePath/Duke_Chapel,_West_Campus,_Duke_University,_Durham,_NC_(48960364438).jpg"
-              alt="Photo of Duke University Campus"
-              caption="Duke Chapel, West Campus, Duke University, Durham, NC. Photo by Warren LeMay via Wikimedia Commons (CC0 1.0)."
-            />
-          }
+          className="grid scroll-mt-20 gap-3 m3-exp:grid-cols-12 m3-exp:gap-8"
         >
-          <p>
+          <h2 className="font-heading text-2xl font-medium tracking-tight text-on-surface m3-exp:col-span-4">
+            Ph.D. work
+          </h2>
+          <p className="max-w-[58ch] text-base leading-[1.72] text-pretty text-on-surface-variant m3-exp:col-span-8 m3-exp:text-[1.0625rem]">
             I completed my Ph.D. in Computer Science at Duke University, advised
             by{" "}
             <AuthorHoverCard
@@ -394,87 +116,276 @@ function AboutPage() {
             distributions? I developed scalable algorithms that bridged this gap
             for machine learning and data science.
           </p>
-        </Row>
+        </div>
 
-        <Row
+        <div
           id="undergrad"
-          title="Undergraduate foundation"
-          flip
-          figure={
-            <Figure
-              src="https://commons.wikimedia.org/wiki/Special:FilePath/Campus_view_-_University_of_Connecticut_-_DSC09948.JPG"
-              alt="Photo from undergrad: campus, lab, or graduation"
-              caption="Campus view of the University of Connecticut. Photo by Daderot via Wikimedia Commons (CC0 1.0)."
-            />
-          }
+          className="grid scroll-mt-20 gap-3 m3-exp:grid-cols-12 m3-exp:gap-8"
         >
-          <p>
-            I hold Bachelor's Degrees in Computer Science and Mathematics from
+          <h2 className="font-heading text-2xl font-medium tracking-tight text-on-surface m3-exp:col-span-4">
+            Undergraduate foundation
+          </h2>
+          <p className="max-w-[58ch] text-base leading-[1.72] text-pretty text-on-surface-variant m3-exp:col-span-8 m3-exp:text-[1.0625rem]">
+            I hold Bachelor’s Degrees in Computer Science and Mathematics from
             the University of Connecticut. My undergraduate research was
             multifaceted: I wrote my honors thesis on the Ricci flow under
             negative curvature and collaborated on projects spanning geometric
             data analysis, phylogenetic tree comparison, and high-dimensional
             entropic uncertainty relations.
           </p>
-        </Row>
+        </div>
 
-        <Row
+        <div
           id="beyond"
-          title="Away from the whiteboard"
-          figure={
-            <Figure
-              src="https://www.pigeonforge.com/wp-content/uploads/charlie-og.jpg"
-              alt="Photo of a hobby: running, baking, hiking"
-              caption="Charlie's Bunion. Photo by Up 'N Adam Adventures from Pigeonforge"
-            />
-          }
+          className="grid scroll-mt-20 gap-3 m3-exp:grid-cols-12 m3-exp:gap-8"
         >
-          <p>
-            Hiking, rock climbing, chess, Go, other board games, and poker. Formerly an avid runner, rower, and cross-country skier. Also play the cello and trumpet.
-          </p>
-        </Row>
-
-        <Separator />
-
-        {/* ------------------------------ Contact ----------------------------- */}
-        <section
-          id="contact"
-          className="scroll-mt-20 px-6 pt-16 pb-24 text-center"
-        >
-          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            Let's talk
+          <h2 className="font-heading text-2xl font-medium tracking-tight text-on-surface m3-exp:col-span-4">
+            Away from the whiteboard
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-lg text-muted-foreground">
-            Open to research collaborations or questions about optimal transport, geometric algorithms and machine learning. Please reach out via email or connect below.
+          <p className="max-w-[58ch] text-base leading-[1.72] text-pretty text-on-surface-variant m3-exp:col-span-8 m3-exp:text-[1.0625rem]">
+            Hiking, rock climbing, chess, Go, other board games, and poker.
+            Formerly an avid runner, rower, and cross-country skier. Also play
+            the cello and trumpet.
           </p>
-          <ul className="mt-8 flex flex-wrap justify-center gap-3">
-            <li key={socials[0].label}>
-              <a
-                href={socials[0].href}
-                className={buttonVariants({
-                  variant: "default",
-                  size: "lg",
-                })}
-              >
-                {socials[0].icon}
-                {socials[0].label}
-              </a>
+        </div>
+
+        {/* Dissertation Spotlight (M3 Expressive Tonal Feature Card) */}
+        <div className="grid m3-exp:grid-cols-12 m3-exp:gap-8">
+          <div
+            id="dissertation"
+            aria-labelledby="dissertation-heading"
+            className="flex scroll-mt-20 flex-col gap-4 rounded-2xl bg-secondary-container p-6 text-on-secondary-container m3-md:p-8 m3-exp:col-span-8 m3-exp:col-start-5"
+          >
+            <div className="flex items-baseline justify-between gap-4 text-sm text-on-secondary-container/80">
+              <span>Ph.D. dissertation</span>
+              <span className="tabular-nums">{dissertation.year}</span>
+            </div>
+            <h2
+              id="dissertation-heading"
+              className="font-heading text-2xl leading-snug font-medium tracking-tight text-balance text-on-secondary-container m3-exp:text-3xl"
+            >
+              {dissertation.title}
+            </h2>
+            <p className="text-sm text-on-secondary-container/85 m3-md:text-base">
+              {dissertation.institution} — Advised by {dissertation.advisor}
+            </p>
+            {dissertation.links?.[0] && (
+              <div className="pt-1">
+                <a
+                  href={dissertation.links[0].href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex h-12 w-fit items-center gap-2 rounded-full bg-primary px-6 text-sm font-medium text-on-primary outline-none m3-motion-interactive hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.98] active:rounded-lg"
+                >
+                  <span>Read on {dissertation.links[0].label}</span>
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </a>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Band 3: Academic Record with M3 Expressive Segmented Lists */}
+      <section
+        aria-label="Academic record"
+        className="flex w-full flex-col gap-12 border-t border-outline-variant pt-10 m3-md:gap-14 m3-md:pt-14"
+      >
+        {/* Education */}
+        <div className="grid gap-4 m3-exp:grid-cols-12 m3-exp:gap-8">
+          <h2 className="font-heading text-2xl font-medium tracking-tight text-on-surface m3-exp:col-span-4">
+            Education
+          </h2>
+          <ul className="flex flex-col gap-0.5 m3-exp:col-span-8">
+            <li className="rounded-sm bg-surface-container-low px-5 py-4 first:rounded-t-xl last:rounded-b-xl m3-md:grid m3-md:grid-cols-[4rem_minmax(0,1fr)_auto] m3-md:items-baseline m3-md:gap-x-6">
+              <div className="mb-1 flex items-baseline justify-between gap-4 m3-md:hidden">
+                <span className="text-sm text-on-surface-variant tabular-nums">
+                  2026
+                </span>
+                <span className="text-sm text-on-surface-variant">
+                  Duke University
+                </span>
+              </div>
+              <span className="hidden text-sm text-on-surface-variant tabular-nums m3-md:block">
+                2026
+              </span>
+              <p className="font-heading text-lg font-medium text-on-surface">
+                Ph.D., Computer Science
+              </p>
+              <span className="hidden text-right text-sm text-on-surface-variant m3-md:block">
+                Duke University
+              </span>
             </li>
-            <li key={socials.at(1)!.label}>
-              <a
-                href={socials.at(1)!.href}
-                className={buttonVariants({
-                  variant: "secondary",
-                  size: "lg",
-                })}
-              >
-                {socials.at(1)!.icon}
-                {socials.at(1)!.label}
-              </a>
+            <li className="rounded-sm bg-surface-container-low px-5 py-4 first:rounded-t-xl last:rounded-b-xl m3-md:grid m3-md:grid-cols-[4rem_minmax(0,1fr)_auto] m3-md:items-baseline m3-md:gap-x-6">
+              <div className="mb-1 flex items-baseline justify-between gap-4 m3-md:hidden">
+                <span className="text-sm text-on-surface-variant tabular-nums">
+                  2021
+                </span>
+                <span className="text-sm text-on-surface-variant">
+                  University of Connecticut
+                </span>
+              </div>
+              <span className="hidden text-sm text-on-surface-variant tabular-nums m3-md:block">
+                2021
+              </span>
+              <div>
+                <p className="font-heading text-lg font-medium text-on-surface">
+                  B.Sc., Computer Science &amp; Mathematics
+                </p>
+                <p className="mt-0.5 text-sm text-on-surface-variant">
+                  Summa Cum Laude
+                </p>
+              </div>
+              <span className="hidden text-right text-sm text-on-surface-variant m3-md:block">
+                University of Connecticut
+              </span>
             </li>
           </ul>
-        </section>
-      </div>
+        </div>
+
+        {/* Talks */}
+        <div className="grid gap-4 m3-exp:grid-cols-12 m3-exp:gap-8">
+          <div className="flex items-baseline justify-between gap-2 m3-exp:col-span-4 m3-exp:flex-col m3-exp:justify-start">
+            <h2 className="font-heading text-2xl font-medium tracking-tight text-on-surface">
+              Talks
+            </h2>
+            <Badge variant="secondary" className="w-fit tabular-nums">
+              {talks.length} invited &amp; conference
+            </Badge>
+          </div>
+          <ul className="flex flex-col gap-0.5 m3-exp:col-span-8">
+            {talks.map((talk) => (
+              <li
+                key={`${talk.title}-${talk.venue}-${talk.year}`}
+                className="rounded-sm bg-surface-container-low px-5 py-4 first:rounded-t-xl last:rounded-b-xl m3-md:grid m3-md:grid-cols-[4rem_minmax(0,1fr)_auto] m3-md:items-baseline m3-md:gap-x-6"
+              >
+                <div className="mb-1 flex items-baseline justify-between gap-4 m3-md:hidden">
+                  <span className="text-sm text-on-surface-variant tabular-nums">
+                    {talk.year}
+                  </span>
+                  <span className="text-sm text-on-surface-variant">
+                    {talk.venue}
+                  </span>
+                </div>
+                <span className="hidden text-sm text-on-surface-variant tabular-nums m3-md:block">
+                  {talk.year}
+                </span>
+                <p className="min-w-0 font-heading text-base leading-snug font-medium text-pretty text-on-surface">
+                  {talk.title}
+                </p>
+                <span className="hidden text-right text-sm whitespace-nowrap text-on-surface-variant m3-md:block">
+                  {talk.venue}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Posters */}
+        <div className="grid gap-4 m3-exp:grid-cols-12 m3-exp:gap-8">
+          <div className="flex items-baseline justify-between gap-2 m3-exp:col-span-4 m3-exp:flex-col m3-exp:justify-start">
+            <h2 className="font-heading text-2xl font-medium tracking-tight text-on-surface">
+              Posters
+            </h2>
+            <Badge variant="secondary" className="w-fit tabular-nums">
+              {posters.length} presented
+            </Badge>
+          </div>
+          <ul className="flex flex-col gap-0.5 m3-exp:col-span-8">
+            {posters.map((poster) => (
+              <li
+                key={`${poster.title}-${poster.venue}-${poster.year}`}
+                className="rounded-sm bg-surface-container-low px-5 py-4 first:rounded-t-xl last:rounded-b-xl m3-md:grid m3-md:grid-cols-[4rem_minmax(0,1fr)_auto] m3-md:items-baseline m3-md:gap-x-6"
+              >
+                <div className="mb-1 flex items-baseline justify-between gap-4 m3-md:hidden">
+                  <span className="text-sm text-on-surface-variant tabular-nums">
+                    {poster.year}
+                  </span>
+                  <span className="text-sm text-on-surface-variant">
+                    {poster.venue}
+                  </span>
+                </div>
+                <span className="hidden text-sm text-on-surface-variant tabular-nums m3-md:block">
+                  {poster.year}
+                </span>
+                <p className="min-w-0 font-heading text-base leading-snug font-medium text-pretty text-on-surface">
+                  {poster.title}
+                </p>
+                <span className="hidden text-right text-sm whitespace-nowrap text-on-surface-variant m3-md:block">
+                  {poster.venue}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Teaching Assistant */}
+        <div className="grid gap-4 m3-exp:grid-cols-12 m3-exp:gap-8">
+          <div className="flex items-baseline justify-between gap-2 m3-exp:col-span-4 m3-exp:flex-col m3-exp:justify-start">
+            <h2 className="font-heading text-2xl font-medium tracking-tight text-on-surface">
+              Teaching assistant
+            </h2>
+            <Badge variant="secondary" className="w-fit tabular-nums">
+              {termCount} terms
+            </Badge>
+          </div>
+          <ul className="flex flex-col gap-0.5 m3-exp:col-span-8">
+            {teachingRows.map((row) => (
+              <li
+                key={`${row.institution}-${row.name}`}
+                className="rounded-sm bg-surface-container-low px-5 py-4 first:rounded-t-xl last:rounded-b-xl m3-md:grid m3-md:grid-cols-[minmax(0,1fr)_auto] m3-md:items-baseline m3-md:gap-x-6"
+              >
+                <div className="min-w-0">
+                  <p className="font-heading text-base leading-snug font-medium text-on-surface">
+                    {row.name}
+                  </p>
+                  <p className="mt-0.5 text-sm text-on-surface-variant tabular-nums">
+                    {row.terms}
+                    <span className="m3-md:hidden"> — {row.institution}</span>
+                  </p>
+                </div>
+                <span className="hidden text-right text-sm whitespace-nowrap text-on-surface-variant m3-md:block">
+                  {row.institution}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Topics & tools */}
+        <div className="grid gap-4 m3-exp:grid-cols-12 m3-exp:gap-8">
+          <h2 className="font-heading text-2xl font-medium tracking-tight text-on-surface m3-exp:col-span-4">
+            Research &amp; tools
+          </h2>
+          <dl className="flex flex-col gap-0.5 m3-exp:col-span-8">
+            <div className="grid gap-y-2 rounded-sm bg-surface-container-low px-5 py-4 first:rounded-t-xl last:rounded-b-xl m3-md:grid-cols-[9.5rem_minmax(0,1fr)] m3-md:items-center m3-md:gap-x-6">
+              <dt className="text-sm text-on-surface-variant">
+                Research areas
+              </dt>
+              <dd className="flex flex-wrap gap-1.5">
+                {RESEARCH_AREAS.map((area) => (
+                  <Badge key={area} variant="secondary">
+                    {area}
+                  </Badge>
+                ))}
+              </dd>
+            </div>
+            <div className="grid gap-y-2 rounded-sm bg-surface-container-low px-5 py-4 first:rounded-t-xl last:rounded-b-xl m3-md:grid-cols-[9.5rem_minmax(0,1fr)] m3-md:items-center m3-md:gap-x-6">
+              <dt className="text-sm text-on-surface-variant">Tools</dt>
+              <dd className="flex flex-wrap gap-1.5">
+                {TOOLS.map((tool) => (
+                  <Badge key={tool} variant="outline">
+                    {tool}
+                  </Badge>
+                ))}
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      {/* Band 5: Shared Correspondence Pane & Running Colophon */}
+      <CorrespondenceFooter />
     </div>
   );
 }

@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "swiss-design": {
+      "source": "zeke/swiss-design-skill",
+      "commit": "285009f3dc4ba311f59bb757973274de2c9446c3",
+      "sourceType": "github",
+      "skillPath": "swiss-design/SKILL.md",
+      "computedHash": "4d18df6bb47ef12c5e658b469ee1f368039c2aec0aea43827b0c494a0175e503"
+    }
+  }
+}

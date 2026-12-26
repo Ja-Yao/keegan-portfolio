@@ -1,142 +1,142 @@
 import profileImage from "@/assets/profile1.jpeg";
-import { Badge } from "@/components/ui/badge";
-import {
-  BentoBody,
-  BentoCard,
-  BentoGrid,
-  BentoHeadline,
-  BentoLabel,
-} from "@/components/ui/bento";
-import { publications } from "@/lib/publications";
-import { socials } from "@/lib/constants";
+import { CorrespondenceFooter } from "@/components/correspondence-footer";
+import { VenueTag } from "@/components/publication-parts";
+import { buttonVariants } from "@/components/ui/button";
+import { featuredPublications } from "@/lib/publications";
+import { cn } from "@/lib/utils";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BookOpen, Mail } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { useRef } from "react";
 
 export const Route = createFileRoute("/")({ component: App });
 
 function App() {
-  const featured = publications
-    .filter((item) => item.featuredOrder !== undefined)
-    .sort((a, b) => a.featuredOrder! - b.featuredOrder!);
+  const sectionRef = useRef<HTMLElement | null>(null);
 
   return (
-    <main className="mx-auto h-fit w-full max-w-350 px-4 pt-4 pb-16 sm:px-6 sm:py-6 2xl:max-w-[1760px]">
-      {/*
-        Desktop (6 cols) relies on grid-flow-dense auto-placement, so the DOM
-        order is: name, photo, contact, papers. That resolves to
-          name    (4x2) | photo (2x2)
-          contact (2x2) | papers (4x2)
-      */}
-      <BentoGrid className="@3xl:auto-rows-[minmax(clamp(7rem,max(14cqw,calc((100svh-10rem)/4)),22rem),auto)]">
-        {/* Name */}
-        <BentoCard colSpan={4} rowSpan={2} tone="pastel">
-          {/* pb-[0.1em] keeps the "g" descender clear of the bio below */}
-          <BentoHeadline
-            role="heading"
-            aria-level={1}
-            size="lg"
-            className="pb-[0.1em] text-[clamp(2.75rem,7.5cqw,9rem)] leading-[0.9] tracking-tighter"
-          >
+    <div className="mx-auto flex w-full max-w-7xl flex-col gap-12 px-4 py-4 m3-md:gap-16 m3-md:px-6 m3-md:py-6">
+      {/* Band 1: M3 Expressive Hero Poster Pane */}
+      <header className="grid w-full gap-6 rounded-[2rem] bg-hero-surface p-6 text-on-hero-surface m3-md:grid-cols-[minmax(0,1fr)_18rem] m3-md:gap-8 m3-md:rounded-[3rem] m3-md:p-8 m3-exp:grid-cols-12 m3-exp:gap-10">
+        <div className="flex flex-col justify-center gap-6 m3-exp:col-span-6 m3-exp:gap-8">
+          <h1 className="font-sans text-[clamp(2.25rem,9.5vw,3.25rem)] leading-[1.02] font-normal tracking-[-0.035em] whitespace-nowrap text-on-hero-surface m3-md:text-[clamp(2.125rem,4.5vw,4rem)] m3-md:leading-[0.98] m3-md:tracking-[-0.04em]">
             Keegan Yao
-          </BentoHeadline>
-          <BentoBody className="max-w-[68ch] text-2xl">
-            I design simple geometric and combinatorial primitives to structure and accelerate numerical optimization. This perspective has been shaped through computational optimal transport (OT). My work today exploits OT insights for broader machine learning and data analysis challenges, powering advances in clustering over distributions, processing of dynamic and high-dimensional data, robustness to noisy data, and flow-based generative modeling.
-          </BentoBody>
-          <BentoLabel className="mt-auto text-[clamp(1rem,1.6cqw,1.5rem)]">
-            Computer Science Researcher
-          </BentoLabel>
-        </BentoCard>
+          </h1>
 
-        {/* Photo (full-bleed) */}
-        <BentoCard
-          colSpan={2}
-          rowSpan={2}
-          className="relative min-h-72 p-0 @3xl:min-h-0"
-        >
+          <p className="max-w-[44ch] text-base leading-[1.65] text-pretty text-on-hero-surface/90 m3-md:text-lg m3-md:leading-[1.62] m3-exp:text-xl m3-exp:leading-[1.58]">
+            I design simple geometric and combinatorial primitives to structure
+            and accelerate numerical optimization. This perspective has been
+            shaped through computational optimal transport (OT). My work today
+            exploits OT insights for broader machine learning and data analysis
+            challenges, powering advances in clustering over distributions,
+            processing of dynamic and high-dimensional data, robustness to noisy
+            data, and flow-based generative modeling.
+          </p>
+
+          <p className="text-base font-medium tracking-tight text-on-hero-surface/75 m3-md:text-lg m3-exp:text-xl">
+            Computer Science Researcher
+          </p>
+        </div>
+
+        {/* Portrait (inner radius = outer − padding: 32−24=8px mobile, 48−32=16px m3-md+) */}
+        <div className="relative aspect-square w-full overflow-hidden rounded-md bg-surface-container-highest m3-md:aspect-auto m3-md:h-full m3-md:rounded-xl m3-exp:col-span-5 m3-exp:col-start-8">
           <img
             src={profileImage}
-            alt="Portrait of Keegan Yao"
+            alt="Portrait of Keegan Yao sitting on a boulder surrounded by evergreen trees"
             width={640}
-            height={640}
-            loading="eager"
-            className="absolute inset-0 size-full object-cover object-[50%_40%]"
+            height={853}
+            fetchPriority="high"
+            className="size-full origin-[56%_40%] scale-[1.42] object-cover object-[50%_38%] m3-md:absolute m3-md:inset-0"
           />
-        </BentoCard>
+        </div>
+      </header>
 
-        {/* Contact */}
-        <BentoCard
-          colSpan={2}
-          rowSpan={2}
-          tone="accent"
-          title="Contact"
-          icon={Mail}
-        >
-          <BentoBody className="text-2xl">
-            Open to research collaborations or questions about Optimal
-            Transport. Please reach out via email or connect below.
-          </BentoBody>
-          <ul className="mt-auto flex flex-col gap-1">
-            {socials.map((s) => (
-              <li key={s.label}>
-                <a
-                  href={s.href}
-                  className="inline-flex w-full items-center gap-3 text-[clamp(1rem,1.7cqw,1.5rem)] font-medium underline-offset-4 hover:underline"
-                >
-                  <span className="[&>svg]:size-[0.9em]" aria-hidden="true">
-                    {s.icon}
-                  </span>
-                  {s.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </BentoCard>
-
-        {/* Papers */}
-        <BentoCard
-          colSpan={4}
-          rowSpan={2}
-          title="Selected work"
-          icon={BookOpen}
-          className="order-1 @3xl:order-0"
-        >
-          <ul className="flex flex-1 flex-col divide-y divide-foreground/10">
-            {featured.map((item) => (
-              <li key={item.id} className="flex flex-1">
-                <Link
-                  to="/publications/$publicationId"
-                  params={{ publicationId: item.id }}
-                  className="flex w-full flex-col items-start justify-center gap-2 px-4 py-3 transition-colors hover:bg-muted"
-                >
-                  <div className="flex w-full flex-row justify-between align-middle">
-                    <span className="line-clamp-3 leading-snug font-medium">
-                      {item.title}
-                    </span>
-                    <Badge
-                      className={
-                        item.venueType === "conference"
-                          ? "bg-(--venue-conference-soft) text-(--venue-conference-soft-foreground)"
-                          : "bg-(--venue-journal-soft) text-(--venue-journal-soft-foreground)"
-                      }
-                    >
-                      {item.conference}
-                    </Badge>
-                  </div>
-                  <span className="line-clamp-3 text-sm leading-snug text-muted-foreground">
-                    {item.description}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+      {/* Band 2: Selected Work + M3 Expressive Segmented List */}
+      <section
+        aria-labelledby="selected-work-heading"
+        className="w-full"
+        ref={sectionRef}
+      >
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+          <h2
+            id="selected-work-heading"
+            className="font-heading text-3xl font-medium tracking-tight text-on-surface m3-exp:text-4xl"
+          >
+            Selected work
+          </h2>
           <Link
             to="/publications"
-            className="self-start text-sm underline-offset-4 opacity-70 hover:underline hover:opacity-100"
+            className={cn(
+              buttonVariants({ variant: "secondary" }),
+              "h-11 px-5 active:rounded-lg"
+            )}
           >
             View all publications
+            <ArrowRight data-icon="inline-end" aria-hidden="true" />
           </Link>
-        </BentoCard>
-      </BentoGrid>
-    </main>
+        </div>
+
+        <ul className="flex flex-col gap-0.5">
+          {featuredPublications.map((item) => (
+            <li key={item.id} className="group/item">
+              <Link
+                to="/publications/$publicationId"
+                params={{ publicationId: item.id }}
+                className={cn(
+                  "group block rounded-sm bg-surface-container-low px-5 py-5 outline-none m3-motion-interactive",
+                  "group-first/item:rounded-t-xl group-last/item:rounded-b-xl",
+                  "hover:rounded-lg hover:bg-surface-container-high focus-visible:ring-2 focus-visible:ring-ring active:rounded-xl",
+                  "m3-md:grid m3-md:grid-cols-[4rem_minmax(0,1fr)] m3-md:items-baseline m3-md:gap-x-6 m3-md:px-6",
+                  "m3-exp:grid-cols-[4.5rem_minmax(0,1fr)_auto] m3-exp:gap-x-8 m3-exp:py-6"
+                )}
+              >
+                {/* Compact top row: year + badge */}
+                <div className="mb-2 flex items-center justify-between gap-3 m3-md:hidden">
+                  <span className="text-sm font-medium text-on-surface-variant tabular-nums">
+                    {item.year}
+                  </span>
+                  <VenueTag
+                    venueType={item.venueType}
+                    label={item.conference}
+                  />
+                </div>
+
+                {/* Medium+ Year column */}
+                <span className="hidden text-sm font-medium text-on-surface-variant tabular-nums m3-md:block">
+                  {item.year}
+                </span>
+
+                {/* Title + summary */}
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-baseline justify-between gap-3">
+                    <h3 className="font-heading text-lg leading-snug font-medium text-balance text-on-surface m3-motion-interactive group-hover:text-primary m3-exp:text-xl">
+                      {item.title}
+                    </h3>
+                    {/* Medium-only inline badge */}
+                    <VenueTag
+                      venueType={item.venueType}
+                      label={item.conference}
+                      className="hidden shrink-0 m3-md:inline-flex m3-exp:hidden"
+                    />
+                  </div>
+                  <p className="mt-1.5 max-w-[60ch] text-sm leading-relaxed text-on-surface-variant">
+                    {item.description}
+                  </p>
+                </div>
+
+                {/* Expanded+ Venue column */}
+                <VenueTag
+                  venueType={item.venueType}
+                  label={item.conference}
+                  className="hidden shrink-0 m3-exp:inline-flex"
+                />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Band 3: Correspondence Pane & Running Colophon */}
+      <CorrespondenceFooter />
+    </div>
   );
 }
