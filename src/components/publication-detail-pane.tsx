@@ -11,11 +11,14 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { Separator } from "@/components/ui/separator";
-import type { Publication } from "@/lib/publications";
 import {
   formatCitation,
   formatVenueFullName,
   getBibtex,
+  resolveAuthors,
+  type Author,
+  type Publication,
+  type VenueMeta,
 } from "@/lib/publications";
 import { cn } from "@/lib/utils";
 import { Link } from "@tanstack/react-router";
@@ -33,12 +36,16 @@ import * as React from "react";
 export function PublicationDetailPane({
   publication: p,
   abstractHtml,
+  authorsById,
+  venueMetaByCode,
   newer,
   older,
   showMobileBack = false,
 }: {
   publication: Publication;
   abstractHtml: string;
+  authorsById: Record<string, Author>;
+  venueMetaByCode: Record<string, VenueMeta>;
   newer?: Publication | null;
   older?: Publication | null;
   showMobileBack?: boolean;
@@ -48,7 +55,8 @@ export function PublicationDetailPane({
   >(null);
   const [showBibtex, setShowBibtex] = React.useState(false);
   const copyTimerRef = React.useRef<number | null>(null);
-  const bibtex = showBibtex ? getBibtex(p) : "";
+  const resolvedAuthors = resolveAuthors(p.authorIds, authorsById);
+  const bibtex = showBibtex ? getBibtex(p, authorsById, venueMetaByCode) : "";
 
   React.useEffect(() => {
     return () => {
@@ -79,7 +87,7 @@ export function PublicationDetailPane({
 
   const metaRows: [string, string | undefined][] = [
     ["Type", p.venueType === "workingPaper" ? "Working paper" : undefined],
-    ["Venue", formatVenueFullName(p)],
+    ["Venue", formatVenueFullName(p, venueMetaByCode)],
     ["Year", String(p.year)],
     ["Pages", p.pages || undefined],
   ];
@@ -118,7 +126,7 @@ export function PublicationDetailPane({
           {p.title}
         </h1>
         <p className="mt-3 text-sm m3-md:text-base">
-          <Authors authors={p.authors} />
+          <Authors authors={resolvedAuthors} />
           {p.alphabeticalAuthors && (
             <span className="ml-1.5 text-xs text-on-surface-variant">
               (α-β
@@ -149,7 +157,9 @@ export function PublicationDetailPane({
             )}
             <Button
               variant="secondary"
-              onClick={() => copyText("citation", formatCitation(p))}
+              onClick={() =>
+                copyText("citation", formatCitation(p, authorsById))
+              }
             >
               {copiedTarget === "citation" ? (
                 <Check data-icon="inline-start" aria-hidden="true" />

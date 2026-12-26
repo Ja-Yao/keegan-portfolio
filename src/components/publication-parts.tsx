@@ -2,13 +2,14 @@ import { Code2, ExternalLink, FileText } from "lucide-react";
 
 import {
   describeLink,
-  OWNER_NAME,
   venueClasses,
   venueSwatchClasses,
+  type Author,
   type LinkKind,
   type VenueType,
 } from "@/lib/publications";
 import { cn } from "@/lib/utils";
+import { AuthorHoverCard } from "./author-hover-card";
 import { Badge } from "./ui/badge";
 import { buttonVariants } from "./ui/button";
 
@@ -48,21 +49,33 @@ export function Authors({
   authors,
   className,
 }: {
-  authors: string[];
+  authors: Author[];
   className?: string;
 }) {
   return (
     <span className={cn("text-on-surface-variant", className)}>
-      {authors.map((name, i) => (
-        <span key={name}>
-          {name === OWNER_NAME ? (
-            <span className="font-medium text-on-surface">{name}</span>
-          ) : (
-            name
-          )}
-          {i < authors.length - 1 ? ", " : ""}
-        </span>
-      ))}
+      {authors.map((author, i) => {
+        const hasCard =
+          !author.isOwner &&
+          (Boolean(author.affiliation) || author.position.length > 0);
+        return (
+          <span key={author.id}>
+            {author.isOwner ? (
+              <span className="font-medium text-on-surface">{author.name}</span>
+            ) : hasCard ? (
+              <AuthorHoverCard
+                name={author.name}
+                link={author.link}
+                position={author.position}
+                affiliation={author.affiliation}
+              />
+            ) : (
+              author.name
+            )}
+            {i < authors.length - 1 ? ", " : ""}
+          </span>
+        );
+      })}
     </span>
   );
 }

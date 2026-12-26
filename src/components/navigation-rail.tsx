@@ -1,6 +1,15 @@
+import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { Link, useRouterState } from "@tanstack/react-router";
-import { BookOpen, Home, Menu, PanelLeftClose, User } from "lucide-react";
+import { Link, useLoaderData, useRouterState } from "@tanstack/react-router";
+import {
+  ArrowUpRight,
+  BookOpen,
+  FileText,
+  Home,
+  Menu,
+  PanelLeftClose,
+  User,
+} from "lucide-react";
 import { useEffect, useState } from "react";
 import { ModeToggle } from "./ui/mode-toggle";
 
@@ -16,6 +25,9 @@ const navLinks = [
 ] as const;
 
 export function Header() {
+  const { profile, cvMeta } = useLoaderData({ from: "__root__" });
+  const ownerName = profile.ownerName;
+  const monogram = profile.monogram;
   const [expanded, setExpanded] = useState(false);
   const pathname = useRouterState({
     select: (s) => s.location.pathname,
@@ -45,7 +57,7 @@ export function Header() {
     ? "Publications"
     : pathname.startsWith("/about")
       ? "About"
-      : "Keegan Yao";
+      : ownerName;
 
   return (
     <>
@@ -53,20 +65,35 @@ export function Header() {
       <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-outline-variant bg-surface-container px-4 m3-md:hidden">
         <Link
           to="/"
-          aria-label="Keegan Yao home"
+          aria-label={`${ownerName} home`}
           className="inline-flex min-h-12 items-center gap-2.5 rounded-full pr-2 outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <span
             aria-hidden="true"
             className="grid size-10 place-items-center rounded-full bg-secondary-container font-heading text-sm font-medium text-on-secondary-container"
           >
-            KY
+            {monogram}
           </span>
           <span className="font-heading text-base font-medium tracking-tight text-on-surface">
             {mobileTitle}
           </span>
         </Link>
         <div className="flex items-center gap-2">
+          {cvMeta && (
+            <a
+              href="/cv.pdf"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Curriculum Vitae (opens PDF in a new tab)"
+              className={cn(
+                buttonVariants({ variant: "fab", size: "sm" }),
+                "h-10 gap-1.5 rounded-full px-3.5 text-xs font-medium"
+              )}
+            >
+              <FileText className="size-4" aria-hidden="true" />
+              CV
+            </a>
+          )}
           <ModeToggle side="bottom" align="end" />
         </div>
       </header>
@@ -144,15 +171,15 @@ export function Header() {
                 to="/"
                 className="hidden min-h-11 items-center truncate rounded-lg px-2 font-heading text-base font-medium tracking-tight text-on-surface outline-none focus-visible:ring-2 focus-visible:ring-ring m3-exp:inline-flex"
               >
-                Keegan Yao
+                {ownerName}
               </Link>
             )}
             <Link
               to="/"
-              aria-label="Keegan Yao home"
+              aria-label={`${ownerName} home`}
               className="grid size-10 place-items-center rounded-full bg-secondary-container font-heading text-sm font-medium text-on-secondary-container outline-none focus-visible:ring-2 focus-visible:ring-ring m3-exp:hidden"
             >
-              KY
+              {monogram}
             </Link>
             <button
               type="button"
@@ -170,6 +197,38 @@ export function Header() {
               )}
             </button>
           </div>
+
+          {cvMeta && (
+            <a
+              href="/cv.pdf"
+              target="_blank"
+              rel="noreferrer"
+              title={
+                cvMeta.updatedLabel
+                  ? `Curriculum Vitae (Updated ${cvMeta.updatedLabel})`
+                  : "Curriculum Vitae (PDF)"
+              }
+              aria-label="Curriculum Vitae (opens PDF in a new tab)"
+              className={cn(
+                buttonVariants({ variant: "fab", size: "fab" }),
+                expanded &&
+                  "m3-exp:h-14 m3-exp:w-full m3-exp:justify-start m3-exp:gap-3 m3-exp:px-4"
+              )}
+            >
+              <FileText className="size-5 shrink-0" aria-hidden="true" />
+              {expanded && (
+                <>
+                  <span className="hidden truncate text-sm font-medium m3-exp:inline">
+                    Curriculum Vitae
+                  </span>
+                  <ArrowUpRight
+                    className="ml-auto hidden size-4 shrink-0 opacity-70 m3-exp:inline"
+                    aria-hidden="true"
+                  />
+                </>
+              )}
+            </a>
+          )}
         </div>
 
         {/* Center slot: Vertically centered navigation destinations */}

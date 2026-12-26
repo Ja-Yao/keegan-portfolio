@@ -1,0 +1,30 @@
+rules_version = '2';
+
+// Cloud Firestore Security Rules for keegan-portfolio.
+//
+// Security model: complete client lockdown (default deny all).
+//
+// All reads and writes to this database occur exclusively server-side using the
+// Firebase Admin SDK (TanStack Start server functions, the `/cv.pdf` server
+// route, and CLI seed/upload scripts). The browser never loads the Firebase
+// client SDK.
+//
+// The Admin SDK authenticates with a service account and bypasses these rules
+// by design. Denying all client SDK access ensures no unauthenticated or
+// unauthorized direct access is possible to any collection or subcollection:
+//   - site (including site/cv/chunks)
+//   - authors
+//   - venues
+//   - publications
+//   - works
+//   - talks
+//   - posters
+//   - teaching
+//   - education
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
