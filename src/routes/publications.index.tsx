@@ -21,14 +21,19 @@ function PublicationsIndexPane() {
     type: selectedTypes = [],
     topic: selectedTopics = [],
   } = Route.useSearch();
-  const abstracts = useLoaderData({ from: "/publications" });
+  const { publications, abstractsById, authorsById, venueMetaByCode } =
+    useLoaderData({ from: "/publications" });
 
-  const firstMatch = filterPublications({
-    q,
-    venue: selected,
-    type: selectedTypes,
-    topic: selectedTopics,
-  }).at(0);
+  const firstMatch = filterPublications(
+    publications,
+    {
+      q,
+      venue: selected,
+      type: selectedTypes,
+      topic: selectedTopics,
+    },
+    authorsById
+  ).at(0);
 
   if (!firstMatch) {
     return (
@@ -46,11 +51,13 @@ function PublicationsIndexPane() {
     );
   }
 
-  const { newer, older } = getAdjacent(firstMatch.id);
+  const { newer, older } = getAdjacent(publications, firstMatch.id);
   return (
     <PublicationDetailPane
       publication={firstMatch}
-      abstractHtml={abstracts[firstMatch.id] ?? ""}
+      abstractHtml={abstractsById[firstMatch.id] ?? ""}
+      authorsById={authorsById}
+      venueMetaByCode={venueMetaByCode}
       newer={newer}
       older={older}
     />

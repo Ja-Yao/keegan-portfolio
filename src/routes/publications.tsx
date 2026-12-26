@@ -27,16 +27,12 @@ import {
 } from "@/components/ui/input-group";
 import { Separator } from "@/components/ui/separator";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { getPublicationAbstracts } from "@/lib/abstracts.functions";
+import { getPublicationsPageData } from "@/lib/portfolio.functions";
 import {
-  dissertation,
   filterPublications,
   formatShortAuthor,
   matchesEntryFilters,
-  otherManuscripts,
-  OWNER_NAME,
-  topics,
-  venues,
+  resolveAuthors,
   venueSwatchClasses,
   type PublicationLink,
   type VenueType,
@@ -67,15 +63,15 @@ export type PublicationsSearch = {
 
 export const Route = createFileRoute("/publications")({
   validateSearch: (search: Record<string, unknown>): PublicationsSearch => {
-    const validVenues = toStringList(search.venue).filter((v) =>
-      venues.includes(v)
-    );
+    const validVenues = toStringList(search.venue)
+      .map((v) => v.trim())
+      .filter(Boolean);
     const validTypes = toStringList(search.type).filter((t): t is VenueType =>
       VENUE_TYPES.some((item) => item.value === t)
     );
-    const validTopics = toStringList(search.topic).filter((t) =>
-      topics.includes(t)
-    );
+    const validTopics = toStringList(search.topic)
+      .map((t) => t.trim())
+      .filter(Boolean);
 
     return {
       q: typeof search.q === "string" && search.q ? search.q : undefined,
@@ -84,8 +80,8 @@ export const Route = createFileRoute("/publications")({
       topic: validTopics.length ? validTopics : undefined,
     };
   },
-  loader: () => getPublicationAbstracts(),
-  staleTime: Infinity,
+  loader: () => getPublicationsPageData(),
+  staleTime: 5 * 60_000,
   head: () => ({
     meta: [
       { title: "Publications" },
@@ -126,11 +122,21 @@ function EntryLinks({ links }: { links?: PublicationLink[] }) {
 
 function PublicationsLayout() {
   const {
+    publications,
+    dissertation,
+    otherManuscripts,
+    authorsById,
+    venues,
+    topics,
+  } = Route.useLoaderData();
+  const {
     q,
-    venue: selected = [],
+    venue: rawSelected = [],
     type: selectedTypes = [],
-    topic: selectedTopics = [],
+    topic: rawSelectedTopics = [],
   } = Route.useSearch();
+  const selected = rawSelected.filter((v) => venues.includes(v));
+  const selectedTopics = rawSelectedTopics.filter((t) => topics.includes(t));
   const navigate = Route.useNavigate();
   const params = useParams({ strict: false });
   const [query, setQuery] = useState(q ?? "");
@@ -150,24 +156,33 @@ function PublicationsLayout() {
     selected.length + selectedTypes.length + selectedTopics.length;
   const hasFilters = Boolean(query || activeFilterCount);
 
-  const results = filterPublications({
-    q: query,
-    venue: selected,
-    type: selectedTypes,
-    topic: selectedTopics,
-  });
+  const results = filterPublications(
+    publications,
+    {
+      q: query,
+      venue: selected,
+      type: selectedTypes,
+      topic: selectedTopics,
+    },
+    authorsById
+  );
 
   const hasVenueOrTypeFilter = selected.length > 0 || selectedTypes.length > 0;
   const filteredDissertation =
     !hasVenueOrTypeFilter &&
-    matchesEntryFilters(dissertation, { query, selectedTopics })
+    dissertation &&
+    matchesEntryFilters(dissertation, {
+      query,
+      selectedTopics,
+      authorsById,
+    })
       ? dissertation
       : null;
 
   const filteredManuscripts = hasVenueOrTypeFilter
     ? []
     : otherManuscripts.filter((item) =>
-        matchesEntryFilters(item, { query, selectedTopics })
+        matchesEntryFilters(item, { query, selectedTopics, authorsById })
       );
 
   const totalMatchCount =
@@ -464,20 +479,22 @@ function PublicationsLayout() {
                                   : "text-on-surface-variant"
                               )}
                             >
-                              {p.authors.map((a, i) => (
-                                <span key={a}>
-                                  {i > 0 && ", "}
-                                  <span
-                                    className={
-                                      a === OWNER_NAME
-                                        ? "font-medium"
-                                        : undefined
-                                    }
-                                  >
-                                    {formatShortAuthor(a)}
+                              {resolveAuthors(p.authorIds, authorsById).map(
+                                (author, i) => (
+                                  <span key={author.id}>
+                                    {i > 0 && ", "}
+                                    <span
+                                      className={
+                                        author.isOwner
+                                          ? "font-medium"
+                                          : undefined
+                                      }
+                                    >
+                                      {formatShortAuthor(author)}
+                                    </span>
                                   </span>
-                                </span>
-                              ))}
+                                )
+                              )}
                             </p>
                           </Link>
                         </li>

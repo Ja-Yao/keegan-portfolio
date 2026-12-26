@@ -1,8 +1,10 @@
-import { socials } from "@/lib/constants";
+import { SOCIAL_ICONS } from "@/lib/social-icons";
+import { useLoaderData } from "@tanstack/react-router";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 export function CorrespondenceFooter() {
+  const { profile } = useLoaderData({ from: "__root__" });
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const timerRef = useRef<number | null>(null);
 
@@ -51,8 +53,9 @@ export function CorrespondenceFooter() {
         </div>
 
         <dl className="flex flex-col gap-0.5 m3-exp:col-span-6">
-          {socials.map((s) => {
+          {profile.socials.map((s) => {
             const isCopied = copiedKey === s.label;
+            const icon = SOCIAL_ICONS[s.iconKey];
 
             if (!s.copyValue) {
               return (
@@ -67,7 +70,7 @@ export function CorrespondenceFooter() {
                       aria-hidden="true"
                       className="grid size-9 shrink-0 place-items-center rounded-full bg-surface-container text-on-surface-variant"
                     >
-                      {s.icon}
+                      {icon}
                     </span>
                     <div className="min-w-0 flex-1">
                       <dt className="text-xs font-medium text-on-surface-variant">
@@ -95,7 +98,7 @@ export function CorrespondenceFooter() {
                   aria-hidden="true"
                   className="grid size-9 shrink-0 place-items-center rounded-full bg-surface-container text-on-surface-variant"
                 >
-                  {s.icon}
+                  {icon}
                 </span>
                 <div className="min-w-0 flex-1">
                   <dt className="text-xs font-medium text-on-surface-variant">
@@ -132,9 +135,9 @@ export function CorrespondenceFooter() {
 
       {/* Running Colophon Strip */}
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-outline-variant pt-6 pb-2 text-xs text-on-surface-variant">
-        <span>Keegan Yao</span>
-        <span>Computer Science Researcher</span>
-        <span>Burlington, VT</span>
+        <span>{profile.ownerName}</span>
+        <span>{profile.role}</span>
+        <span>{profile.location}</span>
         <span className="tabular-nums">2026</span>
       </div>
     </footer>

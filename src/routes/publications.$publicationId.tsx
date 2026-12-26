@@ -1,19 +1,17 @@
 import { PublicationDetailPane } from "@/components/publication-detail-pane";
 import { buttonVariants } from "@/components/ui/button";
-import { getAdjacent, getPublication } from "@/lib/publications";
-import {
-  createFileRoute,
-  Link,
-  notFound,
-  useLoaderData,
-} from "@tanstack/react-router";
+import { getPublicationDetailData } from "@/lib/portfolio.functions";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/publications/$publicationId")({
-  loader: ({ params }) => {
-    const publication = getPublication(params.publicationId);
-    if (!publication) throw notFound();
-    return { publication, ...getAdjacent(params.publicationId) };
+  loader: async ({ params }) => {
+    const detail = await getPublicationDetailData({
+      data: { id: params.publicationId },
+    });
+    if (!detail) throw notFound();
+    return detail;
   },
+  staleTime: 5 * 60_000,
   head: ({ loaderData }) => ({
     meta: [
       { title: loaderData?.publication.title ?? "Publication" },
@@ -28,12 +26,20 @@ export const Route = createFileRoute("/publications/$publicationId")({
 });
 
 function PublicationPage() {
-  const { publication, newer, older } = Route.useLoaderData();
-  const abstracts = useLoaderData({ from: "/publications" });
+  const {
+    publication,
+    newer,
+    older,
+    abstractHtml,
+    authorsById,
+    venueMetaByCode,
+  } = Route.useLoaderData();
   return (
     <PublicationDetailPane
       publication={publication}
-      abstractHtml={abstracts[publication.id] ?? ""}
+      abstractHtml={abstractHtml}
+      authorsById={authorsById}
+      venueMetaByCode={venueMetaByCode}
       newer={newer}
       older={older}
       showMobileBack

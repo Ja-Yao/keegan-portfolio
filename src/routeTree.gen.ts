@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as CvDotpdfRouteImport } from './routes/cv[.]pdf'
 import { Route as PublicationsRouteImport } from './routes/publications'
 import { Route as PublicationsIndexRouteImport } from './routes/publications.index'
 import { Route as PublicationsPublicationIdRouteImport } from './routes/publications.$publicationId'
@@ -23,6 +24,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CvDotpdfRoute = CvDotpdfRouteImport.update({
+  id: '/cv.pdf',
+  path: '/cv.pdf',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PublicationsRoute = PublicationsRouteImport.update({
@@ -45,6 +51,7 @@ const PublicationsPublicationIdRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/cv.pdf': typeof CvDotpdfRoute
   '/publications': typeof PublicationsRouteWithChildren
   '/publications/$publicationId': typeof PublicationsPublicationIdRoute
   '/publications/': typeof PublicationsIndexRoute
@@ -52,6 +59,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/cv.pdf': typeof CvDotpdfRoute
   '/publications/$publicationId': typeof PublicationsPublicationIdRoute
   '/publications': typeof PublicationsIndexRoute
 }
@@ -59,6 +67,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/cv.pdf': typeof CvDotpdfRoute
   '/publications': typeof PublicationsRouteWithChildren
   '/publications/$publicationId': typeof PublicationsPublicationIdRoute
   '/publications/': typeof PublicationsIndexRoute
@@ -68,15 +77,22 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/cv.pdf'
     | '/publications'
     | '/publications/$publicationId'
     | '/publications/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/publications/$publicationId' | '/publications'
+  to:
+    | '/'
+    | '/about'
+    | '/cv.pdf'
+    | '/publications/$publicationId'
+    | '/publications'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/cv.pdf'
     | '/publications'
     | '/publications/$publicationId'
     | '/publications/'
@@ -85,6 +101,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  CvDotpdfRoute: typeof CvDotpdfRoute
   PublicationsRoute: typeof PublicationsRouteWithChildren
 }
 
@@ -102,6 +119,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cv.pdf': {
+      id: '/cv.pdf'
+      path: '/cv.pdf'
+      fullPath: '/cv.pdf'
+      preLoaderRoute: typeof CvDotpdfRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/publications': {
@@ -145,6 +169,7 @@ const PublicationsRouteWithChildren = PublicationsRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  CvDotpdfRoute: CvDotpdfRoute,
   PublicationsRoute: PublicationsRouteWithChildren,
 }
 export const routeTree = rootRouteImport

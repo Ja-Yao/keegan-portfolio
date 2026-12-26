@@ -2,15 +2,21 @@ import profileImage from "@/assets/profile1.jpeg";
 import { CorrespondenceFooter } from "@/components/correspondence-footer";
 import { VenueTag } from "@/components/publication-parts";
 import { buttonVariants } from "@/components/ui/button";
-import { featuredPublications } from "@/lib/publications";
+import { getHomePageData } from "@/lib/portfolio.functions";
 import { cn } from "@/lib/utils";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useLoaderData } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { useRef } from "react";
 
-export const Route = createFileRoute("/")({ component: App });
+export const Route = createFileRoute("/")({
+  loader: () => getHomePageData(),
+  staleTime: 5 * 60_000,
+  component: App,
+});
 
 function App() {
+  const { profile } = useLoaderData({ from: "__root__" });
+  const { featuredPublications } = Route.useLoaderData();
   const sectionRef = useRef<HTMLElement | null>(null);
 
   return (
@@ -19,7 +25,7 @@ function App() {
       <header className="grid w-full gap-6 rounded-[2rem] bg-hero-surface p-6 text-on-hero-surface m3-md:grid-cols-[minmax(0,1fr)_18rem] m3-md:gap-8 m3-md:rounded-[3rem] m3-md:p-8 m3-exp:grid-cols-12 m3-exp:gap-10">
         <div className="flex flex-col justify-center gap-6 m3-exp:col-span-6 m3-exp:gap-8">
           <h1 className="font-sans text-[clamp(2.25rem,9.5vw,3.25rem)] leading-[1.02] font-normal tracking-[-0.035em] whitespace-nowrap text-on-hero-surface m3-md:text-[clamp(2.125rem,4.5vw,4rem)] m3-md:leading-[0.98] m3-md:tracking-[-0.04em]">
-            Keegan Yao
+            {profile.ownerName}
           </h1>
 
           <p className="max-w-[44ch] text-base leading-[1.65] text-pretty text-on-hero-surface/90 m3-md:text-lg m3-md:leading-[1.62] m3-exp:text-xl m3-exp:leading-[1.58]">
@@ -33,7 +39,7 @@ function App() {
           </p>
 
           <p className="text-base font-medium tracking-tight text-on-hero-surface/75 m3-md:text-lg m3-exp:text-xl">
-            Computer Science Researcher
+            {profile.role}
           </p>
         </div>
 

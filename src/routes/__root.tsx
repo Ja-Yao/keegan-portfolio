@@ -6,14 +6,18 @@ import {
   Scripts,
   createRootRoute,
 } from "@tanstack/react-router";
+import type { ReactNode } from "react";
 
 import { Header } from "@/components/navigation-rail";
 import { getThemeScript, ThemeProvider } from "@/components/theme-provider";
 import { buttonVariants } from "@/components/ui/button";
+import { getSiteShellData } from "@/lib/portfolio.functions";
 import appCss from "../styles.css?url";
 
 export const Route = createRootRoute({
-  head: () => ({
+  loader: () => getSiteShellData(),
+  staleTime: 5 * 60_000,
+  head: ({ loaderData }) => ({
     meta: [
       {
         charSet: "utf-8",
@@ -37,7 +41,7 @@ export const Route = createRootRoute({
         content: "#080b08",
       },
       {
-        title: "Keegan Yao",
+        title: loaderData?.profile.ownerName ?? "Keegan Yao",
       },
     ],
     links: [
@@ -66,9 +70,10 @@ export const Route = createRootRoute({
     </div>
   ),
   shellComponent: RootDocument,
+  component: RootLayout,
 });
 
-function RootDocument() {
+function RootDocument({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -77,15 +82,21 @@ function RootDocument() {
       </head>
       <body>
         <ThemeProvider defaultTheme="system" storageKey="theme">
-          <div className="flex min-h-dvh flex-col bg-surface m3-md:flex-row">
-            <Header />
-            <main className="min-w-0 flex-1 pb-[calc(4rem+env(safe-area-inset-bottom))] m3-md:pb-0">
-              <Outlet />
-            </main>
-          </div>
+          {children}
         </ThemeProvider>
         <Scripts />
       </body>
     </html>
+  );
+}
+
+function RootLayout() {
+  return (
+    <div className="flex min-h-dvh flex-col bg-surface m3-md:flex-row">
+      <Header />
+      <main className="min-w-0 flex-1 pb-[calc(4rem+env(safe-area-inset-bottom))] m3-md:pb-0">
+        <Outlet />
+      </main>
+    </div>
   );
 }
